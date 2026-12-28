@@ -8,6 +8,7 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2.21-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
 [![Release](https://img.shields.io/github/v/release/yhyzgn/autoflow?include_prereleases&label=Release)](https://github.com/yhyzgn/autoflow/releases)
+[![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 > **当前状态说明**：`0.1.0` 为可运行、持续迭代的研发基线版本；完整首版目标（Tasker 6.7.9 全量对等）尚未全部达成，详见[全量方案](docs/TASKER_PARITY.md)。
 
@@ -151,3 +152,13 @@ docs/                 开发设计、Tasker 对等清单与 schema 设计文档
 - [libadb-android](https://github.com/MuntashirAkon/libadb-android)（免 Root 本机无线调试 ADB 客户端）
 - [Conscrypt](https://github.com/google/conscrypt)（Apache-2.0）
 - [BouncyCastle](https://www.bouncycastle.org/)（MIT-style）
+
+---
+
+## 开源协议
+
+本项目采用 **[Apache License 2.0](LICENSE)** 开源。
+
+- 所有核心依赖（Kotlin、Jetpack Compose、Material 3、AndroidX、Conscrypt、kotlinx.serialization）均为 Apache-2.0 许可；
+- `libadb-android` 采用 GPL-3.0-or-later / Apache-2.0 双许可（其包含一个 LGPL 间接依赖，二次商用打包分发时请自行核查合规义务）；
+- `BouncyCastle` 采用 MIT-style（Bouncy Castle Licence）。
