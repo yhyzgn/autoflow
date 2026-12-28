@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 3,
+  "specSchemaVersion": 1,
+  "specs": [],
+  "projects": [],
+  "profiles": [],
+  "tasks": [],
+  "data": [],
+  "scenes": [],
+  "extensions": [],
+  "runs": [],
+  "settings": {
+    "paused": false,
+    "keepScreenOn": true
+  }
+}

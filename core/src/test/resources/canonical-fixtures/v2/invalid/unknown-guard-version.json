@@ -1,0 +1,3 @@
+{
+  "schemaVersion":2,"automations":[{"id":"unknown-guard","name":"Unknown guard version","updatedAt":1,"trigger":{"type":"dev.neo.autoflow.core.Trigger.Manual"},"actions":[{"type":"dev.neo.autoflow.core.Action.Wait","guard":{"version":999,"predicates":[{"operator":"eq","left":"SECRET","right":"operand"}],"connectors":[]}}]}]
+}

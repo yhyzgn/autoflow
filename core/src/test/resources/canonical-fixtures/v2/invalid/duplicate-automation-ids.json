@@ -1,0 +1,6 @@
+{
+  "schemaVersion":2,"automations":[
+    {"id":"duplicate","name":"First automation","updatedAt":1,"trigger":{"type":"dev.neo.autoflow.core.Trigger.Manual"},"actions":[{"type":"dev.neo.autoflow.core.Action.Wait","guard":{"version":2,"predicates":[{"operator":"eq","left":"SECRET","right":"operand"}],"connectors":[]}}]},
+    {"id":"duplicate","name":"Second automation","updatedAt":2,"trigger":{"type":"dev.neo.autoflow.core.Trigger.Manual"},"actions":[{"type":"dev.neo.autoflow.core.Action.Wait"}]}
+  ]
+}

@@ -1,0 +1,37 @@
+name: Bug 反馈 / Bug Report
+description: 反馈崩溃、动作执行异常或界面问题 / Report a crash, action bug, or UI issue
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述 / Summary
+      description: 清晰描述发生了什么，以及你的预期行为 / Describe what happened and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to Reproduce
+      placeholder: |
+        1. 打开...
+        2. 新建或运行...
+        3. 出现...
+    validations:
+      required: true
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: 诊断信息 / Diagnostics
+      description: 请在应用内「设置 → 关于 → 复制诊断信息」后粘贴（不含敏感配置或密钥）
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认 / Checklist
+      options:
+        - label: 我已确认移除任何敏感 URL、Token 或私人信息
+          required: true

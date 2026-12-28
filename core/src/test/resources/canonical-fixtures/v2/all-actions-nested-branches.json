@@ -1,0 +1,18 @@
+{
+  "schemaVersion":2,
+  "automations":[{"id":"all-actions","name":"六种动作与三层分支","description":"Ordered children and both branch arms","enabled":true,"trigger":{"type":"dev.neo.autoflow.core.Trigger.Manual"},"conditions":{"charging":true,"wifi":true,"minimumBattery":77},
+    "actions":[
+      {"type":"dev.neo.autoflow.core.Action.Notify","title":"通知标题","body":"line one\nline two"},
+      {"type":"dev.neo.autoflow.core.Action.Wait","seconds":17},
+      {"type":"dev.neo.autoflow.core.Action.Vibrate","milliseconds":1234},
+      {"type":"dev.neo.autoflow.core.Action.HttpRequest","url":"https://example.invalid/api/${date}","method":"POST","body":"{\"task\":\"${task}\"}","saveAs":"response_text"},
+      {"type":"dev.neo.autoflow.core.Action.SetVariable","name":"mode","value":"focus"},
+      {"type":"dev.neo.autoflow.core.Action.Branch","variable":"mode","equals":"focus",
+        "ifTrue":[{"type":"dev.neo.autoflow.core.Action.Branch","variable":"response_text","equals":"ok",
+          "ifTrue":[{"type":"dev.neo.autoflow.core.Action.Branch","variable":"mode","equals":"focus",
+            "ifTrue":[{"type":"dev.neo.autoflow.core.Action.Notify","title":"第三层","body":"leaf"}],
+            "ifFalse":[{"type":"dev.neo.autoflow.core.Action.Vibrate","milliseconds":1}]}],
+          "ifFalse":[{"type":"dev.neo.autoflow.core.Action.Wait","seconds":1}]}],
+        "ifFalse":[{"type":"dev.neo.autoflow.core.Action.SetVariable","name":"fallback","value":"not selected"}]}
+    ],"exact":true,"updatedAt":1700000000123}]
+}

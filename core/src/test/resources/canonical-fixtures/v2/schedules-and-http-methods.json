@@ -1,0 +1,12 @@
+{
+  "schemaVersion":2,"automations":[
+    {"id":"manual","name":"Manual enabled and exact","enabled":true,"exact":true,"updatedAt":-9223372036854775808,"trigger":{"type":"dev.neo.autoflow.core.Trigger.Manual"},"conditions":{"charging":false,"wifi":false,"minimumBattery":0},"actions":[{"type":"dev.neo.autoflow.core.Action.HttpRequest","url":"https://example.invalid/get","method":"GET","saveAs":"get_result"}]},
+    {"id":"once","name":"Once max epoch","updatedAt":9223372036854775807,"trigger":{"type":"dev.neo.autoflow.core.Trigger.Once","atEpochMillis":9223372036854775807},"actions":[{"type":"dev.neo.autoflow.core.Action.HttpRequest","url":"https://example.invalid/put","method":"PUT","body":"put","saveAs":"put_result"}]},
+    {"id":"daily","name":"Daily unordered day set","enabled":true,"updatedAt":8,"trigger":{"type":"dev.neo.autoflow.core.Trigger.Daily","hour":23,"minute":59,"days":[7,1,3]},"conditions":{"charging":true,"wifi":true,"minimumBattery":100},"actions":[{"type":"dev.neo.autoflow.core.Action.HttpRequest","url":"https://example.invalid/delete","method":"DELETE","saveAs":""}]},
+    {"id":"interval-min","name":"Minimum interval and epoch","updatedAt":9,"trigger":{"type":"dev.neo.autoflow.core.Trigger.Interval","minutes":15,"anchorEpochMillis":1},"actions":[{"type":"dev.neo.autoflow.core.Action.Wait","seconds":300}]},
+    {"id":"interval-max","name":"Maximum interval and anchor","updatedAt":10,"trigger":{"type":"dev.neo.autoflow.core.Trigger.Interval","minutes":525600,"anchorEpochMillis":9223372036854775807},"actions":[{"type":"dev.neo.autoflow.core.Action.Vibrate","milliseconds":5000}]},
+    {"id":"connected","name":"Charging connected","updatedAt":11,"trigger":{"type":"dev.neo.autoflow.core.Trigger.DeviceEvent","event":"CHARGING_CONNECTED"},"actions":[{"type":"dev.neo.autoflow.core.Action.Wait","seconds":1}]},
+    {"id":"disconnected","name":"Charging disconnected","updatedAt":12,"trigger":{"type":"dev.neo.autoflow.core.Trigger.DeviceEvent","event":"CHARGING_DISCONNECTED"},"actions":[{"type":"dev.neo.autoflow.core.Action.Wait","seconds":1}]},
+    {"id":"boot","name":"Boot completed","updatedAt":13,"trigger":{"type":"dev.neo.autoflow.core.Trigger.DeviceEvent","event":"BOOT_COMPLETED"},"actions":[{"type":"dev.neo.autoflow.core.Action.Wait","seconds":1}]}
+  ]
+}
