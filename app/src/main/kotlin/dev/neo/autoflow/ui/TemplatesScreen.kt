@@ -160,7 +160,7 @@ internal val builtInTemplates: List<WorkflowTemplate> = listOf(
         "通知权限 · 白天每小时触发一次",
         Automation(
             name = "整点喝水提醒",
-            description = "先清除简流旧通知，避免通知栏堆积，再发送最新提醒。",
+            description = "先清除默行旧通知，避免通知栏堆积，再发送最新提醒。",
             trigger = Trigger.Interval(minutes = 60),
             conditions = Conditions(timeWindowStart = "09:00", timeWindowEnd = "21:00"),
             actions = listOf(
@@ -782,7 +782,7 @@ internal val builtInTemplates: List<WorkflowTemplate> = listOf(
         "网络事件需要后台监听 · 无需位置权限",
         Automation(
             name = "联网清理旧提醒",
-            description = "重新连上 Wi-Fi 时自动清除简流通知并轻声提示。",
+            description = "重新连上 Wi-Fi 时自动清除默行通知并轻声提示。",
             trigger = Trigger.DeviceEvent(EventKind.WIFI_CONNECTED),
             actions = listOf(
                 Action.CancelNotifications(),

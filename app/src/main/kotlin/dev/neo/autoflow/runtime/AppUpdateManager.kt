@@ -443,7 +443,7 @@ object AppUpdateManager {
         ensureLoaded(context)
         val s = _state.value
         return buildString {
-            appendLine("简流 · AutoFlow 诊断摘要（不含敏感配置或密钥）")
+            appendLine("默行 诊断摘要（不含敏感配置或密钥）")
             appendLine("版本：${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) / ${BuildConfig.BUILD_TYPE}")
             appendLine("包名：${context.packageName}")
             appendLine("系统：Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")

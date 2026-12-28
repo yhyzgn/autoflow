@@ -135,7 +135,7 @@ def main() -> int:
     channel_en = "Pre-release (Pre-release / Dev channel)" if args.prerelease else "Stable Release (Stable channel)"
 
     lines: list[str] = [
-        f"# 简流 · AutoFlow `{args.tag}`",
+        f"# 默行 `{args.tag}`",
         "",
         f"> **发布渠道 / Channel**：{channel_zh} · {channel_en}",
         "",

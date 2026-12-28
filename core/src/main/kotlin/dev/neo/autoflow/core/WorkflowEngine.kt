@@ -401,7 +401,7 @@ class WorkflowEngine(private val monotonicMillis: () -> Long = { System.nanoTime
                             is Action.CloseApp -> driverMessage.ifBlank { "已请求关闭应用" }
                             is Action.GoHome -> "已请求返回桌面"
                             is Action.OpenSystemSettings -> driverMessage.ifBlank { "已打开${action.target.label()}" }
-                            is Action.CancelNotifications -> driverMessage.ifBlank { "已清除简流通知" }
+                            is Action.CancelNotifications -> driverMessage.ifBlank { "已清除默行通知" }
                             is Action.SetAlarm -> "已请求创建 %02d:%02d 系统闹钟".format(action.hour, action.minute)
                             is Action.SetTimer -> "已请求创建 ${action.seconds} 秒系统倒计时"
                             is Action.DialNumber -> "已打开系统拨号盘"

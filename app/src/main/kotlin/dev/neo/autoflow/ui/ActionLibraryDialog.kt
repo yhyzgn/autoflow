@@ -173,7 +173,7 @@ internal val actionCatalogCategories: List<ActionCatalogCategory> = listOf(
         icon = Icons.Default.Notifications,
         items = listOf(
             ActionCatalogEntry("通知", "发送一条可带变量内容的本地通知", Icons.Default.Notifications, "通知权限", "notify notification alert 提醒 推送") { Action.Notify() },
-            ActionCatalogEntry("清除简流通知", "一键清空简流此前发出的通知", Icons.Default.NotificationsOff, "无需权限", "cancel clear notification 清空通知") { Action.CancelNotifications() },
+            ActionCatalogEntry("清除默行通知", "一键清空默行此前发出的通知", Icons.Default.NotificationsOff, "无需权限", "cancel clear notification 清空通知") { Action.CancelNotifications() },
             ActionCatalogEntry("轻提示", "在屏幕底部弹出简短 Toast 提示", Icons.Default.AutoAwesome, "无需权限", "toast flash 提示 浮窗消息") { Action.Toast() },
             ActionCatalogEntry("振动", "触发一次 1–5000 毫秒的设备振动", Icons.Default.Vibration, "振动硬件", "vibrate haptic 震动 触感") { Action.Vibrate() },
             ActionCatalogEntry("提示音", "播放系统提示、确认或告警短音", Icons.Default.MusicNote, "无需权限", "beep tone sound audio 声音 铃音") { Action.Beep() },

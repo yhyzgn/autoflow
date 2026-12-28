@@ -2,7 +2,7 @@
 
 ## Source of truth
 
-- **Status: Active · 2026-12-03.** 本文约束 简流 · AutoFlow的产品界面与交互，不是 UI 或完整首版验收报告。
+- **Status: Active · 2026-12-03.** 本文约束 默行的产品界面与交互，不是 UI 或完整首版验收报告。
 - 产品表面：Android 原生 Compose 应用的自动化、模板、记录、设置，以及上下文编辑器、系统授权和文件选择交接。
 - 行为、隐私和既有回归以 [开发设计](docs/DEVELOPMENT_DESIGN.md) §1–3、§12–13、§16 为准；完整功能与参数范围由 [Tasker 全量方案](docs/TASKER_PARITY.md)及[来源目录](docs/TASKER_PARITY_CATALOG.json)管理。本文件不缩减完整首版范围，也不把目标能力当成现有实现。
 - 实现依据：`app/src/main/kotlin/dev/neo/takt/ui/` 下的 `AutoFlowApp.kt`、`AutoFlowTheme.kt`、`AutomationScreens.kt`、`EditorScreen.kt`、`EditorFields.kt`、`ActionGuardFields.kt`、`LogsScreen.kt`、`SettingsScreen.kt`；交互测试依据为 `app/src/androidTest/kotlin/dev/neo/takt/UiInteractionTest.kt`。

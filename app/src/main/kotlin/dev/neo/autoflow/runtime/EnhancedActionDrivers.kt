@@ -66,7 +66,7 @@ internal suspend fun executeCloseApp(context: Context, action: Action.CloseApp):
         "要关闭的应用包名无效"
     }
     require(action.packageName != context.packageName) {
-        "不能使用关闭应用动作强杀简流自身"
+        "不能使用关闭应用动作强杀默行自身"
     }
     val pm = context.packageManager
     val appInfo = runCatching { pm.getApplicationInfo(action.packageName, 0) }.getOrNull()
@@ -208,7 +208,7 @@ internal fun executeCancelNotifications(context: Context, action: Action.CancelN
         ?: error("此设备不支持通知管理服务")
     val active = runCatching { nm.activeNotifications.size }.getOrDefault(0)
     nm.cancelAll()
-    return if (active > 0) "已清除 $active 条简流通知" else "已清除简流通知"
+    return if (active > 0) "已清除 $active 条默行通知" else "已清除默行通知"
 }
 
 internal fun executeSetAlarm(context: Context, action: Action.SetAlarm): String {

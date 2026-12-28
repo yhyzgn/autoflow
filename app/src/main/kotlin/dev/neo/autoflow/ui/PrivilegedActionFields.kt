@@ -206,7 +206,7 @@ private fun AppEnableStateFields(action: Action.AppEnableState, onChange: (Actio
             enabled = LocalEditorEnabled.current,
         )
     }
-    WirelessAdbHintRow("使用 pm disable-user / pm enable，安全可逆且不清除应用数据；已禁止冻结简流自身。")
+    WirelessAdbHintRow("使用 pm disable-user / pm enable，安全可逆且不清除应用数据；已禁止冻结默行自身。")
     if (pickerOpen) {
         AppPickerDialog(
             selectedPackage = action.packageName,

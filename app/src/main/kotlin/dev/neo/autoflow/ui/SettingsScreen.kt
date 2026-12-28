@@ -314,7 +314,7 @@ internal fun SettingsScreen(
                         Text("保持屏幕常亮", Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
                         Switch(workspace.keepScreenOn, onCheckedChange = null, enabled = !busy)
                     }
-                    Text("仅在简流前台生效，不修改系统息屏超时。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("仅在默行前台生效，不修改系统息屏超时。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
@@ -516,7 +516,7 @@ internal fun SettingsScreen(
         }
         item(key = "footer") {
             Text(
-                "简流 · AutoFlow v${BuildConfig.VERSION_NAME} · 66 类动作 · ${builtInTemplates.size} 套模板 · 14 种设备事件 · Android 8.0+。",
+                "默行 v${BuildConfig.VERSION_NAME} · 66 类动作 · ${builtInTemplates.size} 套模板 · 14 种设备事件 · Android 8.0+。",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 4.dp, vertical = 8.dp),

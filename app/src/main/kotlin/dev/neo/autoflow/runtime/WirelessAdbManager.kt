@@ -440,7 +440,7 @@ internal object WirelessAdbManager {
             return@withLock Result.failure(IllegalArgumentException("应用包名格式不安全"))
         }
         if (packageName == appContext.packageName) {
-            return@withLock Result.failure(IllegalArgumentException("不能强杀简流自身"))
+            return@withLock Result.failure(IllegalArgumentException("不能强杀默行自身"))
         }
         val conn = connectLocked(appContext, null, null, 6_000L)
         if (conn.isFailure) return@withLock conn

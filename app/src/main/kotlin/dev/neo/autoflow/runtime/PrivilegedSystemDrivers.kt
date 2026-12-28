@@ -139,7 +139,7 @@ internal suspend fun executeAppEnableState(context: Context, action: Action.AppE
         "目标应用包名无效"
     }
     require(action.packageName != context.packageName) {
-        "不能冻结或修改简流自身的启用状态"
+        "不能冻结或修改默行自身的启用状态"
     }
     val pm = context.packageManager
     val appLabel = runCatching {

@@ -893,7 +893,7 @@ fun Action.label(): String = when (this) {
     is Action.CloseApp -> "关闭应用 · ${method.label()}"
     is Action.GoHome -> "返回桌面"
     is Action.OpenSystemSettings -> "打开设置 · ${target.label()}"
-    is Action.CancelNotifications -> "清除简流通知"
+    is Action.CancelNotifications -> "清除默行通知"
     is Action.SetAlarm -> "创建闹钟 %02d:%02d".format(hour, minute)
     is Action.SetTimer -> "创建倒计时 ${seconds} 秒"
     is Action.DialNumber -> "打开拨号盘"

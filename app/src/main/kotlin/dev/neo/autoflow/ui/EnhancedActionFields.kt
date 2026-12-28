@@ -56,7 +56,7 @@ internal fun EnhancedActionSpecificFields(
         }
         is Action.OpenSystemSettings -> OpenSystemSettingsFields(action, onChange)
         is Action.CancelNotifications -> {
-            FieldHint("清除简流此前发送的所有通知（不影响其他应用的通知）。")
+            FieldHint("清除默行此前发送的所有通知（不影响其他应用的通知）。")
         }
         is Action.SetAlarm -> SetAlarmFields(action, variables, onChange)
         is Action.SetTimer -> SetTimerFields(action, variables, onChange)
@@ -238,7 +238,7 @@ internal fun EnhancedActionSpecificFields(
                 singleLine = true,
                 error = if (!validSafeFileName(action.fileName)) "文件名格式不合法或包含非法路径字符" else null,
             )
-            FieldHint("仅删除简流应用私有笔记目录中的文件；若文件本就不存在则直接通过。")
+            FieldHint("仅删除默行应用私有笔记目录中的文件；若文件本就不存在则直接通过。")
         }
         is Action.ScreenRotation -> {
             Row(
@@ -362,7 +362,7 @@ private fun OpenSystemSettingsFields(action: Action.OpenSystemSettings, onChange
         EditorTextField(
             value = action.packageName,
             onChange = { onChange(action.copy(packageName = it.trim())) },
-            label = "目标应用包名（留空默认打开简流自身）",
+            label = "目标应用包名（留空默认打开默行自身）",
             singleLine = true,
             error = if (action.packageName.isNotEmpty() && !enhancedPackageRegex.matches(action.packageName)) "包名格式无效" else null,
         )

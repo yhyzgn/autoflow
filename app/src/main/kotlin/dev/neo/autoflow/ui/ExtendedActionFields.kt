@@ -195,7 +195,7 @@ internal fun ExtendedActionSpecificFields(
                 Text("追加到文件末尾（关闭则覆盖原文件）", Modifier.weight(1f))
                 Switch(action.append, onCheckedChange = null, enabled = LocalEditorEnabled.current)
             }
-            Text("安全沙箱：仅读写简流私有目录内的文本文件，无需存储权限，单文件上限 64 KiB。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("安全沙箱：仅读写默行私有目录内的文本文件，无需存储权限，单文件上限 64 KiB。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         is Action.FileRead -> {
             EditorTextField(

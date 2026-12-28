@@ -486,7 +486,7 @@ internal fun AboutSettingsCard(
                 iconSize = 22.dp,
             )
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text("简流 · AutoFlow", style = MaterialTheme.typography.titleMedium)
+                Text("默行", style = MaterialTheme.typography.titleMedium)
                 Text(
                     "v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · ${if (BuildConfig.DEBUG) "Debug" else "Release"}",
                     style = MaterialTheme.typography.bodySmall,
@@ -943,7 +943,7 @@ private fun OpenSourceLicensesSheet(onDismiss: () -> Unit) {
                 IconButton(onClick = onDismiss) { Icon(Icons.Default.Close, "关闭许可说明") }
             }
             Text(
-                "简流 · AutoFlow 基于以下开源组件构建，感谢各位维护者。",
+                "默行 基于以下开源组件构建，感谢各位维护者。",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -8,6 +8,7 @@ import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
 import androidx.core.service.quicksettings.PendingIntentActivityWrapper
 import androidx.core.service.quicksettings.TileServiceCompat
+import dev.neo.autoflow.R
 import kotlinx.coroutines.launch
 
 class WirelessAdbTileService : TileService() {
@@ -70,7 +71,7 @@ class WirelessAdbTileService : TileService() {
 
     private fun updateTile(snapshot: WirelessAdbSnapshot) {
         val tile = qsTile ?: return
-        tile.label = "简流无线调试"
+        tile.label = getString(R.string.tile_wireless_adb)
         tile.state = when (snapshot.state) {
             WirelessAdbState.CONNECTED -> Tile.STATE_ACTIVE
             WirelessAdbState.CONNECTING, WirelessAdbState.PAIRING -> Tile.STATE_UNAVAILABLE

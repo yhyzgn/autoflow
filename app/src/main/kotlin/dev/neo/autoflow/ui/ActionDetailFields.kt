@@ -251,7 +251,7 @@ internal fun actionPreviewSummary(action: Action): String = buildString {
         is Action.CloseApp -> if (action.packageName.isBlank()) "未选择应用" else "${action.packageName} · ${action.method.label()}"
         is Action.GoHome -> "返回系统桌面"
         is Action.OpenSystemSettings -> action.target.label()
-        is Action.CancelNotifications -> "清除简流已发通知"
+        is Action.CancelNotifications -> "清除默行已发通知"
         is Action.SetAlarm -> "%02d:%02d".format(action.hour, action.minute) + if (action.message.isNotBlank()) " · ${action.message.take(16)}" else ""
         is Action.SetTimer -> "${action.seconds} 秒" + if (action.message.isNotBlank()) " · ${action.message.take(16)}" else ""
         is Action.DialNumber -> action.phoneNumber.ifBlank { "未填号码" }
