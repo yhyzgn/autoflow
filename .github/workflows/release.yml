@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       tag_name:
-        description: "Release tag (e.g. v0.2.0 or v0.2.0-beta.1)"
+        description: "Release tag (e.g. v0.1.0 or v0.1.0-beta.1)"
         required: true
         type: string
       version_code:
@@ -22,10 +22,21 @@ jobs:
   build-and-release:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      - name: Checkout (SHA-256 compatible)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REF_NAME: ${{ github.ref }}
+        shell: bash
+        run: |
+          rm -rf ./* .[!.]* ..?* 2>/dev/null || true
+          git init --object-format=sha256
+          git remote add origin "https://github.com/${REPO}.git"
+          AUTH_HEADER="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          trap 'git config --local --unset-all "http.https://github.com/.extraheader" || true' EXIT
+          git config --local "http.https://github.com/.extraheader" "AUTHORIZATION: basic ${AUTH_HEADER}"
+          git fetch --tags origin "$REF_NAME"
+          git checkout --force FETCH_HEAD
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
