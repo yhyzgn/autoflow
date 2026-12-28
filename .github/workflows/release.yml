@@ -24,6 +24,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up JDK 21
         uses: actions/setup-java@v4
@@ -70,7 +72,7 @@ jobs:
       - name: Run unit tests & lint
         run: ./gradlew :core:test :app:lintDebug --console=plain
 
-      - name: Build Release APKs (R8 + ABI splits)
+      - name: Build Release APKs (R8 + all common ABI splits)
         env:
           AUTOFLOW_KEYSTORE_PASSWORD: ${{ secrets.AUTOFLOW_KEYSTORE_PASSWORD }}
           AUTOFLOW_KEY_ALIAS: ${{ secrets.AUTOFLOW_KEY_ALIAS }}
@@ -82,15 +84,34 @@ jobs:
             -PversionCode="${{ steps.meta.outputs.version_code }}" \
             --console=plain
 
-      - name: Collect APKs and generate SHA256SUMS.txt
+      - name: Collect APKs and generate SHA-256 checksums
         shell: bash
         run: |
+          rm -rf dist
           mkdir -p dist
           cp app/build/outputs/apk/release/*.apk dist/
           cd dist
           sha256sum *.apk > SHA256SUMS.txt
+          for apk in *.apk; do
+            sha256sum "$apk" > "$apk.sha256"
+          done
           ls -lh
           cat SHA256SUMS.txt
+
+      - name: Generate bilingual categorized Release notes
+        shell: bash
+        run: |
+          PRERELEASE_FLAG=""
+          if [ "${{ steps.meta.outputs.is_prerelease }}" = "true" ]; then
+            PRERELEASE_FLAG="--prerelease"
+          fi
+          python3 .github/scripts/generate_release_notes.py \
+            --tag "${{ steps.meta.outputs.tag }}" \
+            --repo "${{ github.repository }}" \
+            --dist-dir dist \
+            --output dist/RELEASE_NOTES.md \
+            $PRERELEASE_FLAG
+          cat dist/RELEASE_NOTES.md
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
@@ -98,7 +119,9 @@ jobs:
           tag_name: ${{ steps.meta.outputs.tag }}
           name: "简流 AutoFlow ${{ steps.meta.outputs.tag }}"
           prerelease: ${{ steps.meta.outputs.is_prerelease == 'true' }}
-          generate_release_notes: true
+          generate_release_notes: false
+          body_path: dist/RELEASE_NOTES.md
           files: |
             dist/*.apk
+            dist/*.apk.sha256
             dist/SHA256SUMS.txt

@@ -96,10 +96,11 @@ keyPassword=your_key_password
 
 ## GitHub Actions 自动打包发布
 
-仓库内置 [`.github/workflows/release.yml`](.github/workflows/release.yml)，推送 `v*` 标签（或手动触发 `workflow_dispatch`）时自动执行：
+仓库内置 [`.github/workflows/release.yml`](.github/workflows/release.yml) 与 [`.github/scripts/generate_release_notes.py`](.github/scripts/generate_release_notes.py)，推送 `v*` 标签（或手动触发 `workflow_dispatch`）时自动执行：
 1. 运行 `:core:test` 与 `:app:lintDebug`
-2. 构建带 R8 优化的 `arm64-v8a`、`armeabi-v7a`、`universal` Release APK
-3. 自动生成 `SHA256SUMS.txt` 并发布 GitHub Release（含 `-alpha` / `-beta` / `-rc` / `-dev` 的标签自动标记为 `prerelease`）
+2. 构建带 R8 优化的 `arm64-v8a`、`armeabi-v7a`、`x86_64`、`x86`、`universal` 全常用架构 Release APK
+3. 生成 `SHA256SUMS.txt` 汇总校验文件及每个 APK 对应的 `.apk.sha256` 校验文件
+4. 自动按提交类型生成 **中英文分类更新日志** 并发布 GitHub Release（含 `-alpha` / `-beta` / `-rc` / `-dev` 的标签自动标记为 `prerelease`）
 
 ### 配置签名 Secrets
 在 GitHub 仓库 **Settings → Secrets and variables → Actions** 中添加：

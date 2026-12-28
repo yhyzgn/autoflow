@@ -110,7 +110,7 @@ android {
             isEnable = tasks.any { it.contains("Release", ignoreCase = true) } &&
                 tasks.none { it.contains("Debug", ignoreCase = true) }
             reset()
-            include("arm64-v8a", "armeabi-v7a")
+            include("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
             isUniversalApk = true
         }
     }
