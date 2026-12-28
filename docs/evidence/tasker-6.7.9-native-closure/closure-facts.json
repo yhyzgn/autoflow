@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "scope": "Evidence-only native closure facts and blocker disposition for Tasker 6.7.9; no product, test, build, or shared provenance edits.",
+  "pinnedReference": {
+    "product": "Tasker",
+    "version": "6.7.9",
+    "apkSha256": "4b8122b77b2ab5ce2476764f28b5778fd452ddd28a4331ce646e7649ce35aa06",
+    "nativeWaitCapture": {
+      "serial": "emulator-5562",
+      "api": 30,
+      "source": "docs/evidence/tasker-6.7.9-native-closure/minimal-wait-provenance.json",
+      "limitation": "These UI/export facts are API30-only; they do not establish API26 or API33+ behavior."
+    }
+  },
+  "evidenceBoundary": {
+    "nativeConfiguration": "NativeWaitMinimal and NativeRepresentative were saved/reopened/exported through the Tasker UI. Neither task was executed.",
+    "nativePriorityProbe": "Existing B09 artifacts show task creation, Play/Step/priority capture screens, result screens, and an exported native task. There is no standalone B09 provenance manifest or serial/API record; the sequence is narrow native-screen evidence, not a complete reproducibility record.",
+    "staticRuntime": "ExecuteService evidence is extracted from the pinned classes2.dex and supports static control-flow only. It is not native runtime execution evidence.",
+    "xmlMapping": "The NativeRepresentative mapping below is independently derived from the checked-in XML bytes and current importer source. The importer was not invoked; this is not a generated parser report or an import acceptance claim.",
+    "other": "No APK extraction, build, product/test edit, emulator interaction, or Tasker Wait execution was performed for this task."
+  },
+  "artifacts": [
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/NativeWaitMinimal.tsk.xml","sha256":"1fa3ed5b16f3a7c408af405b82c10dcd1c9b59b5748d5b82fe9e222ad534fff2","role":"authentic native minimal Wait export"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/minimal-wait-provenance.json","sha256":"a562feaae6f1bbacea7eeef4cf266f2cbe7847092bc313577c910594e0e6437b","role":"minimal Wait provenance"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/010-one-second-wait-reopened.xml","sha256":"1fb27bf05dd6b11db1c8680c99c79c538694bc27b0d19d113085a7973dd1eb75","role":"Wait saved and reopened UI state"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/008-wait-untouched-save-attempt.xml","sha256":"97d31037c2cde4202104174acaf508fa6abde879b545f5283583d3d5dd5336e8","role":"zero-value editor remains open; no saved-zero claim"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/015-xml-export-result.xml","sha256":"731f92aaf4029870ef35f765278af3ca2a67eeb7012fd75983f440a30f7b75e3","role":"native export confirmation"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/NativeRepresentative.tsk.xml","sha256":"799338ab95c03ee89344b47c35b1900931043e6b18e000334a139d4be416c15c","role":"authentic representative native task export"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/representative-provenance.json","sha256":"650a357a87af9b81b3a6111b1f65faf7e0f173eaf28efb39a358791f4cc11963","role":"representative task provenance"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/030-representative-wait-reopened-common.xml","sha256":"c698136dd10568391c69e067006d8f37e267bea766d3f8806620d90cb77b5a36","role":"Wait reopened with common If/Label controls"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/027-if-literal-bottom.xml","sha256":"66e9606202f530573f8067013f19e1dc5ea8c4e6237db429d449b9c7f3887cce","role":"saved native If operands/operator and common controls"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/028-label-enabled.xml","sha256":"bfdfa966ea54c96e080ea07f0237781845a22b0147cb12d5a3ef51d8ebc5b8b3","role":"native Label enabled and value entered"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/044-launch-app-reopened.xml","sha256":"c2316e9c576f37ff7b237cc2b80072bd0d74e5b11122ff891b94de1e9b309cb3","role":"Launch App reopened UI fields"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/045-notify-reopened.xml","sha256":"e7b4100a96ee9011968fae5cfe97229bfef1f86239f6a1117a53fc37eccb5537","role":"Notify reopened UI fields"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/049-representative-export-result.xml","sha256":"8466d83059b4c3e7140d3618fef5bef35bedeae8dd4c6929cdc7ef0f8b72a366","role":"representative export confirmation"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/installed-apk.sha256","sha256":"403a34c68e2ad1920e91b100aeb1d47d9e98c96153d730c248993e1de1ca159f","role":"installed APK hash record"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/source/ExecuteService-d4.smali.txt","sha256":"9b9fec6a6da13b638c6af71a649a76353f271b8486ab218dd8eb7a331bb0cdfa","role":"d4 dispatch source excerpt"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/source/ExecuteService-d4.smali.txt.provenance.json","sha256":"aca593c0312f008c748afec98b7ce40c3165f7de71de7aac7151df2a1123044b","role":"d4 extraction provenance"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/source/ExecuteService-P3.smali.txt","sha256":"f5a573e5d4162a14be8e2d02997b40669245433bf664bd891f989b863186aedc","role":"P3 wait scheduling source excerpt"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/source/ExecuteService-P3.smali.txt.provenance.json","sha256":"9092b2678c10eb44268d27aafb3f8f758f4a59ee31a25329a0c50d1d4d3702f9","role":"P3 extraction provenance"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/source/ExecuteService-f5.smali.txt","sha256":"62bcbb73fc21218d85d26b5c0eb9447601cd40a01632a94230902326f9a9f8ed","role":"f5 Wait duration selection source excerpt"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/source/ExecuteService-f5.smali.txt.provenance.json","sha256":"1a3086cecd09696cfd42f6445a90c91a2925154ee7f41dcd4305d80026353c6b","role":"f5 extraction provenance"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/source/ExecuteService-g5.smali.txt","sha256":"7508de0850ef1d6bcca38812b3e9c89ca95c1bb6e67d19c6e5571febd9bd8558","role":"g5 five-field parse and duration sum source excerpt"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/source/ExecuteService-m4.smali.txt","sha256":"1e1d9b19dc12a7ce2bef903b890c8674c6b822f2cfd7d40483936c13091270ab","role":"m4 field-validation wrapper source excerpt"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/source/ExecuteService-m4.smali.txt.provenance.json","sha256":"0632012b3a17a526476c3837105c0c3bd04b962ef4af33cb70e431a1ab869f85","role":"m4 extraction provenance"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/source/ExecuteService-k4.smali.txt","sha256":"2a11e419c10c87c50597881bad5476d861eb2964d88efd09e0c1aafe6b212882","role":"k4 numeric/non-numeric and bounds source excerpt"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/source/ExecuteService-k4.smali.txt.provenance.json","sha256":"1002c93a82d8d1e6240a85325747643b8d9b20332734854574f00468bdecb51b","role":"k4 extraction provenance"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/source/ExecuteService-O3.smali.txt","sha256":"00bb0222662c3ae4e432a801f65f572303048c6a37203ca11ddb320cc22c741a","role":"O3 wait helper source excerpt"},
+    {"path":"docs/evidence/tasker-6.7.9-native-closure/source/ExecuteService-O3.smali.txt.provenance.json","sha256":"1eac9162c2b585a847b06dadac009b76c36d40838f191fceb26fd87877eb2232","role":"O3 extraction provenance"},
+    {"path":"docs/evidence/tasker-6.7.9-b09-native/006-priority-empty.xml","sha256":"312a7111eeebbffd2f3d8d65bd9ec4e4330fbbd286df9da45fe5f209ed2d54c6","role":"new owned task editor capture"},
+    {"path":"docs/evidence/tasker-6.7.9-b09-native/012-untouched-test-priority.xml","sha256":"39e42be4d7d9867e60ea996a5ffaa32aef3ff4efa0cc5ea46ec2e7509ceb1621","role":"untouched task-priority dialog capture"},
+    {"path":"docs/evidence/tasker-6.7.9-b09-native/015-play-captured-100.xml","sha256":"a24553b03f7d1e2dd0c6029030b7c326af06524667c0972880bcda44a11669d5","role":"Play probe result screen"},
+    {"path":"docs/evidence/tasker-6.7.9-b09-native/025-step-100-result.xml","sha256":"a24553b03f7d1e2dd0c6029030b7c326af06524667c0972880bcda44a11669d5","role":"Step probe result screen; byte-identical to Play result screen"},
+    {"path":"docs/evidence/tasker-6.7.9-b09-native/040-priority7-observed.xml","sha256":"3541c67595effc75f7437de3e12f1ebf98bb5813db3a0f0d2043f13c01e2f03d","role":"selected-priority result screen"},
+    {"path":"docs/evidence/tasker-6.7.9-b09-native/NativeB09Priority.tsk.xml","sha256":"15e9ca6e8e6634f5a2d5a9ab24a3d9e17cfe6e4a98310dd2ecde36711cdbea69","role":"native priority task export"},
+    {"path":"docs/evidence/tasker-6.7.9-b09-native/cleanup-profile-disabled.xml","sha256":"1d340628ca5ae8ff8ec8ced8ef00bf7716664baacb3fe6c77e75dbdaaa3af543","role":"existing cleanup state; profile disabled, linked task still present"},
+    {"path":"docs/evidence/tasker-6.7.9-b09-native/051-profile-created.xml","sha256":"ef941ca09578f7f75ff1c644517222a07150fde3e440af57bd5472ef5dbc0685","role":"profile probe creation screen"},
+    {"path":"docs/evidence/tasker-6.7.9-b09-native/052-profile-owned-selection.xml","sha256":"3e71333d951621b03340da479ee1dedebc6db146818bbe8590e350a9c605171b","role":"profile probe selection screen"},
+    {"path":"docs/evidence/tasker-6.7.9-b05-visibility-helper.json","sha256":"0986da1d1b8dac7af5e800941d9385fe7b7db2f46d707a4f42d9bfe02e1fabef","role":"existing Wait visibility/helper analysis and unresolved boundary"},
+    {"path":"docs/evidence/tasker-6.7.9-b08-validation-errors.json","sha256":"51656f2bff43d84a03b42ef23f2a42e5bcd9cd9e5e875425db278e9f0376cf37","role":"existing validation/runtime boundary analysis"},
+    {"path":"docs/evidence/tasker-6.7.9-b07-capability-requirements.json","sha256":"d8dfc4d7e6a6b90845ce3c99703788f0cfd178538881d054b7048d54bb24d515","role":"existing capability requirement status"},
+    {"path":"docs/evidence/tasker-6.7.9-b09-decision-audit.json","sha256":"e7ba170ea6dc5410874cd434c1face59e225d4bd3937232b3183c6fd0ed739f6","role":"existing B09 unresolved decision ledger"},
+    {"path":"docs/evidence/b09-reviewed-compat-contracts.json","sha256":"0d131abcfdae851a6dad1c7235cdbba52801dc861d3f2cf3634229a18d5d9079","role":"B09 reviewed design decisions and remaining priority probe"},
+    {"path":"docs/evidence/canonical-schema-fixtures/README.md","sha256":"8c76b2b020dfdf489e3211677f549dcb0e40de4d5084bd201a1ab01f28f9acef","role":"B12 existing acceptance boundary"},
+    {"path":"core/src/main/kotlin/dev/neo/takt/core/TaskerXmlImport.kt","sha256":"c81807748122bfbc7269cc18f3f7a23dc654d0a5a0948de11b96ab4358fc8898","role":"current bounded importer implementation inspected for static report"},
+    {"path":"core/src/main/kotlin/dev/neo/takt/core/TaskerXmlCommon.kt","sha256":"e5daa24c02b547a424d99643f5a30ca2c50c42fbd97b263701001325a76fde56","role":"current common-field importer implementation inspected for static report"},
+    {"path":"docs/CANONICAL_SCHEMA_DESIGN.md","sha256":"6d2efcfe7af2dd8845468094ef5f9b09957d3b9581a38a4ce1fb4e91a5083d91","role":"current B02/B05/B07/B08/B09/B12 closure criteria"},
+    {"path":"docs/evidence/tasker-6.7.9-b02-config-families.json","sha256":"526958d9d57513c9f55d399e309d7866e75fe53b3959b135c42bda84ec1be413","role":"existing B02 status and remaining scope"}
+  ],
+  "facts": [
+    {
+      "id": "native-wait-minimal-roundtrip-export",
+      "finding": "Tasker 6.7.9 UI saved and reopened a Wait action with literal fields [MS=0, Seconds=1, Minutes=0, Hours=0, Days=0], then formally exported NativeWaitMinimal.tsk.xml. The authentic XML contains one action code 30 and arg0..arg4 Int values [0,1,0,0,0].",
+      "evidence": ["docs/evidence/tasker-6.7.9-native-closure/minimal-wait-provenance.json", "docs/evidence/tasker-6.7.9-native-closure/010-one-second-wait-reopened.xml", "docs/evidence/tasker-6.7.9-native-closure/015-xml-export-result.xml", "docs/evidence/tasker-6.7.9-native-closure/NativeWaitMinimal.tsk.xml"],
+      "limits": ["The attempted untouched all-zero save was not established as a saved action; the editor remained open and no error wording was captured.", "No Wait task execution or XML import is claimed.", "API30 only."]
+    },
+    {
+      "id": "native-representative-configuration",
+      "finding": "The authentic NativeRepresentative export has ordered action codes [30,523,20]. Wait has five integer duration args [0,1,0,0,0], Label NativeLabel, se=false, and one If Condition with lhs %leftleft, op 2 (the UI showed ~), rhs fixture. Reopened UI evidence shows Continue Task After Error checked, Label checked with NativeLabel, the Wait fields, Notify Title NativeEvidence with an application Img resolving to Tasker, and Launch App selecting Tasker with Data Optional and both listed flags unchecked. The evidence proves saved configuration and reopening, not execution or full default schemas.",
+      "evidence": ["docs/evidence/tasker-6.7.9-native-closure/representative-provenance.json", "docs/evidence/tasker-6.7.9-native-closure/NativeRepresentative.tsk.xml", "docs/evidence/tasker-6.7.9-native-closure/027-if-literal-bottom.xml", "docs/evidence/tasker-6.7.9-native-closure/028-label-enabled.xml", "docs/evidence/tasker-6.7.9-native-closure/030-representative-wait-reopened-common.xml", "docs/evidence/tasker-6.7.9-native-closure/044-launch-app-reopened.xml", "docs/evidence/tasker-6.7.9-native-closure/045-notify-reopened.xml", "docs/evidence/tasker-6.7.9-native-closure/049-representative-export-result.xml"],
+      "limits": ["The captured Notify icon is XML Img with Tasker package/class, not an Icon element.", "No Bundle evidence; not a complete action schema.", "No action was executed in this capture.", "API30 only."]
+    },
+    {
+      "id": "wait-visible-field-and-helper-map",
+      "finding": "The saved/reopened minimal Wait UI directly shows all five controls MS, Seconds, Minutes, Hours and Days rendered and enabled in that configuration. The existing static B05 analysis traces generic visibility/enablement and helper pathways; N4's direct action-specific path is guarded to code 130, while the delegated helper path remains possible. No artifact establishes the selected Wait helper, Wait-specific conditional visibility outside this captured state, asynchronous helper mutations, or helper absence. Therefore do not infer that Wait has no helper or that hidden values always survive a complete round-trip.",
+      "evidence": ["docs/evidence/tasker-6.7.9-native-closure/010-one-second-wait-reopened.xml", "docs/evidence/tasker-6.7.9-b05-visibility-helper.json"],
+      "limits": ["Visible/enabled observation applies only to the captured API30 form state.", "Hidden-value save/reopen behavior and concrete Wait helper selection remain unproven."]
+    },
+    {
+      "id": "wait-static-runtime-chain",
+      "finding": "Pinned static source links Task code 30 dispatch in d4 to P3, then f5, g5, m4 and k4. g5 reads indices 0..4 and sums milliseconds + seconds*1000 + minutes*60000 + hours*3600000 + days*86400000. Calls pass the min-check flag true and max-check flag false; k4 applies descriptor min only when its third parameter is true and max only when its fourth is true. k4 has a separate nonnumeric/alternate-field path through i.w(); the numeric parse path can return the MAX_INT sentinel on nonnumeric/extreme input, and g5 converts any such field to Long.MIN_VALUE. P3 detects that sentinel and returns an error status; otherwise it schedules/waits and calls O3. This is static control flow only.",
+      "evidence": ["docs/evidence/tasker-6.7.9-native-closure/source/ExecuteService-d4.smali.txt", "docs/evidence/tasker-6.7.9-native-closure/source/ExecuteService-P3.smali.txt", "docs/evidence/tasker-6.7.9-native-closure/source/ExecuteService-f5.smali.txt", "docs/evidence/tasker-6.7.9-native-closure/source/ExecuteService-g5.smali.txt", "docs/evidence/tasker-6.7.9-native-closure/source/ExecuteService-m4.smali.txt", "docs/evidence/tasker-6.7.9-native-closure/source/ExecuteService-k4.smali.txt", "docs/evidence/tasker-6.7.9-native-closure/source/ExecuteService-O3.smali.txt"],
+      "anchors": {"d4":"sparse-switch 0x1e -> Wait P3 branch: lines 8927-8933; call lines 8576-8584", "P3":"lines 1-399", "f5":"lines 1-40", "g5":"lines 1-100", "m4":"lines 1-9", "k4":"lines 1-245", "O3":"lines 1-130"},
+      "limits": ["No Tasker Wait runtime execution was performed.", "Does not establish all Wait helper semantics, task error behavior, or full runtime acceptance."]
+    },
+    {
+      "id": "priority-probe-existing-capture",
+      "finding": "The native capture sequence shows a new task, an untouched Launched Task Priority dialog displaying 100, a Play result screen displaying %TaktB09PriorityCaptured=100, a Step result screen also displaying 100, then an explicitly selected priority result displaying 7. The formal native task export stores top-level pri=7 and a Variable Set action from %priority to the unique probe variable. This supports a narrow captured Task priority/Play/Step observation and selected-7 result, but the Play and Step result XML files are byte-identical, and the B09 artifact set has no standalone provenance manifest or serial/API record. It does not close profile enter/exit priority, override lifecycle generally, or the B09 gate.",
+      "evidence": ["docs/evidence/tasker-6.7.9-b09-native/006-priority-empty.xml", "docs/evidence/tasker-6.7.9-b09-native/012-untouched-test-priority.xml", "docs/evidence/tasker-6.7.9-b09-native/015-play-captured-100.xml", "docs/evidence/tasker-6.7.9-b09-native/025-step-100-result.xml", "docs/evidence/tasker-6.7.9-b09-native/040-priority7-observed.xml", "docs/evidence/tasker-6.7.9-b09-native/NativeB09Priority.tsk.xml"],
+      "limits": ["The Play/Step output screen bodies are identical; event association depends on the ordered capture sequence and does not have a per-capture provenance sidecar.", "No profile priority dispatch/value probe was executed or evidenced.", "Do not use this slice to infer all Task/Test/Profile priority defaults or general persistence scope."]
+    }
+  ],
+  "nativeRepresentativeMapping": {
+    "reportKind": "source-derived static mapping, not an invoked importer report",
+    "input": "docs/evidence/tasker-6.7.9-native-closure/NativeRepresentative.tsk.xml",
+    "inputSha256": "799338ab95c03ee89344b47c35b1900931043e6b18e000334a139d4be416c15c",
+    "importerSources": ["core/src/main/kotlin/dev/neo/takt/core/TaskerXmlImport.kt", "core/src/main/kotlin/dev/neo/takt/core/TaskerXmlCommon.kt"],
+    "taskPath": "/Task[3]",
+    "expectedMappedWait": {"path":"/Task[3]/Action[0]","nativeCode":30,"canonicalAction":"autoflow.action.wait","seconds":1,"argumentValues":{"arg0":0,"arg1":1,"arg2":0,"arg3":0,"arg4":0}},
+    "expectedNonBlockingOmissions": ["/Task[3]/cdate", "/Task[3]/edate"],
+    "expectedBlockingLosses": [
+      {"path":"/Task[3]/Action[0]/label","code":"UNREPRESENTABLE_COMMON_FIELD","because":"NativeLabel is present; importer rejects present labels."},
+      {"path":"/Task[3]/Action[0]/se","code":"UNREPRESENTABLE_COMMON_FIELD","because":"se=false is not representable."},
+      {"path":"/Task[3]/Action[0]/ConditionList","code":"UNREPRESENTABLE_COMMON_FIELD","because":"A native condition is recognized but not representable in this importer slice."},
+      {"path":"/Task[3]/Action[1]/code","code":"UNSUPPORTED_ACTION","because":"Native action code 523 (Notify) is outside the code-30 Wait mapping."},
+      {"path":"/Task[3]/Action[2]/code","code":"UNSUPPORTED_ACTION","because":"Native action code 20 (Launch App) is outside the code-30 Wait mapping."}
+    ],
+    "expectedOutcome": "Not importable as a whole; no automation should be produced. Unsupported actions/common fields must block rather than be silently dropped.",
+    "executionStatus": "NOT_RUN"
+  },
+  "blockers": {
+    "B02": {"status":"partially_advanced_open","advanced":"Authentic, saved/reopened/exported Wait(1s), plus concrete saved/reopened Wait/Notify/Launch App and If/Label configuration slices.","remaining":"Complete A1 configuration schemas across all actions, contexts, variables/outputs, tasks/profiles/projects/settings, scenes, plugins, and exchange. These examples do not close B02.","source":"docs/evidence/tasker-6.7.9-b02-config-families.json"},
+    "B05": {"status":"partially_advanced_open","advanced":"Direct UI evidence shows the five Wait duration controls visible and enabled in the captured state; static helper/visibility mechanism remains mapped.","remaining":"Per-field conditional visibility/disabled behavior, hidden-value edit/save/reopen, actual Wait helper, async callback mutations and common-field effects. No helper absence is claimed.","source":"docs/evidence/tasker-6.7.9-b05-visibility-helper.json"},
+    "B07": {"status":"partially_advanced_open_no_new_requirement_closure","advanced":"No Tasker permission/API/helper/role requirement matrix fact is added by these configuration/runtime excerpts.","remaining":"Per-capability Tasker and Takt requirement matrix, unimplemented families, API/device conditions and granted/denied/revoked/unsupported runtime evidence.","source":"docs/evidence/tasker-6.7.9-b07-capability-requirements.json"},
+    "B08": {"status":"partially_advanced_open","advanced":"Native all-zero editor attempt did not produce a claimed saved zero action; native 1-second save/reopen/export is proven. Static Wait execution path and five-field parse/error sentinel are now tied to version-pinned source excerpts.","remaining":"Full Wait/helper acceptance and error UI, runtime Continue/error/output/cancel behavior, resolved-value bounds, regex safety and native validation-error fixtures. No Wait execution claim.","source":"docs/evidence/tasker-6.7.9-b08-validation-errors.json"},
+    "B09": {"status":"partially_advanced_open","advanced":"Narrow task-priority capture sequence shows untouched dialog 100, Play/Step probe results named 100, and selected 7 in the result plus native export pri=7; the capture provenance caveat is retained.","remaining":"Profile enter/exit priority dispatch/defaults; complete task priority and override semantics; remaining contradictions and per-item decisions/rename-hint review/locale and regex boundaries. Existing reviewed contracts explicitly leave this decision blocked.","source":"docs/evidence/tasker-6.7.9-b09-decision-audit.json","reviewedSource":"docs/evidence/b09-reviewed-compat-contracts.json"},
+    "B12": {"status":"partially_advanced_open","advanced":"Authentic NativeWaitMinimal XML is a positive-shape configuration fixture for the bounded Wait(1s) mapping. NativeRepresentative static mapping shows Wait(1s) plus path-specific blocking losses for label, se=false, ConditionList, Notify and Launch App.","remaining":"Actual parser/API30 acceptance, full successful authentic import, all other action/Task/Profile/Scene/provider/plugin mappings and broader loss cases. Mapping report above is source-derived and NOT_EXECUTED.","source":"docs/evidence/canonical-schema-fixtures/README.md"}
+  },
+  "overall": {
+    "fullyClosedBlockers": [],
+    "a2Frozen": false,
+    "runtimeAndDeviceClaims": "Only captured native configuration UI and the narrow existing priority result sequence are reported. Static Wait source does not equal execution evidence. No Android importer acceptance is asserted.",
+    "cleanupState": "Inspected existing cleanup-profile-disabled.xml before any possible new probe: the TaktB09ProfileGate switch is off, but it still references NativeB09Priority. No task/profile was started, created, edited, or deleted in this work."
+  }
+}

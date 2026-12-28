@@ -1,0 +1,27 @@
+.method public static Q0(Ljava/lang/String;)Z
+    .registers 2
+
+    invoke-static {p0}, Lnet/dinglisch/android/taskerm/cq;->o1(Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_10
+
+    const-string v0, "("
+
+    invoke-virtual {p0, v0}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_10
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_10
+    const/4 p0, 0x0
+
+    return p0
+.end method
+

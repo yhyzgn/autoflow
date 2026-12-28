@@ -1,0 +1,33 @@
+{
+  "artifact": "NativeWaitMinimal.tsk.xml",
+  "sha256": "1fa3ed5b16f3a7c408af405b82c10dcd1c9b59b5748d5b82fe9e222ad534fff2",
+  "authentic": true,
+  "origin": "Tasker native task long-press > More > Export > XML to Storage; raw adb exec-out cat, no XML rewrite",
+  "remotePath": "/storage/emulated/0/Tasker/tasks/NativeWaitMinimal.tsk.xml",
+  "serial": "emulator-5562",
+  "api": 30,
+  "apkSha256": "4b8122b77b2ab5ce2476764f28b5778fd452ddd28a4331ce646e7649ce35aa06",
+  "steps": [
+    "Create NativeWaitMinimal task",
+    "Add Wait through native picker",
+    "All five literal values initially 0; after one BACK, 008 still shows Action Edit / Wait with all five controls, so navigation did not leave the action editor; no toast/error wording was captured and no saved zero action is claimed",
+    "Tap Seconds plus once",
+    "BACK saves Wait; reopen verifies 0/1/0/0/0",
+    "BACK to task list; long press task; Export XML to Storage"
+  ],
+  "rawEvidence": [
+    "007-wait-untouched-top.xml",
+    "008-wait-untouched-save-attempt.xml",
+    "009-one-second-wait-saved.xml",
+    "010-one-second-wait-reopened.xml",
+    "012-minimal-task-selected.xml",
+    "013-task-export-menu.xml",
+    "014-official-export-formats.xml",
+    "015-xml-export-result.xml"
+  ],
+  "limitations": [
+    "API30 only, not API26/33+ matrix",
+    "Task not executed",
+    "No import of generated XML used"
+  ]
+}

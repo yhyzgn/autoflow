@@ -1,0 +1,3878 @@
+{
+  "schemaVersion": 1,
+  "evidenceVersion": "Tasker 6.7.9",
+  "apkSha256": "4b8122b77b2ab5ce2476764f28b5778fd452ddd28a4331ce646e7649ce35aa06",
+  "scope": "Final independent naming/provenance decisions, not semantic alias decisions or B09/global A2 closure",
+  "decisionVocabulary": [
+    "adopt",
+    "rename",
+    "diverge"
+  ],
+  "policySources": [
+    "docs/TASKER_PARITY.md#5",
+    "docs/TASKER_PARITY.md#6",
+    "docs/TASKER_PARITY.md#8"
+  ],
+  "modernDecisions": [
+    {
+      "code": 314,
+      "nameKey": "an_authentication_dialog",
+      "nameLabel": "Authentication Dialog",
+      "helpToken": "authentication_dialog",
+      "category": {
+        "code": 55,
+        "key": "cn_input",
+        "label": "Input"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.authentication-dialog",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/18",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/0",
+      "reason": "Reviewed code 314 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/0/reasons/0",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 9,
+            "labelKey": "pl_device_credentialAllowed",
+            "label": "Device Credentials Allowed",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 9,
+            "displayLabel": "Device Credentials Allowed",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Device Credentials Allowed' for native index 9; preserve resource key 'pl_device_credentialAllowed' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 820,
+      "nameKey": "an_stay_on_while_plugged_in",
+      "nameLabel": "Stay On",
+      "helpToken": "stay_on",
+      "category": {
+        "code": 40,
+        "key": "cn_display",
+        "label": "Display"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.stay-on-while-plugged-in",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/126",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/1",
+      "reason": "Reviewed code 820 independently: apply the 2 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/1/reasons/0",
+          "fact": {
+            "kind": "nameKey-helpToken-drift",
+            "nameStem": "stay_on_while_plugged_in",
+            "helpToken": "stay_on"
+          },
+          "target": {
+            "stableId": "action.stay-on-while-plugged-in",
+            "displayLabel": "Stay On",
+            "helpToken": "stay_on"
+          },
+          "reason": "Keep code 820 and nameKey 'an_stay_on_while_plugged_in' as identity; record distinct help token 'stay_on' without treating its spelling as another capability or a semantic alias."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/1/reasons/1",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Stay On"
+          },
+          "reason": "Display 'Stay On'; retain native label 'Stay On' and key 'an_stay_on_while_plugged_in'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 313,
+      "nameKey": "an_ringer_mode",
+      "nameLabel": "Sound Mode",
+      "helpToken": "ringer_mode",
+      "category": {
+        "code": 20,
+        "key": "cn_audio",
+        "label": "Audio"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.ringer-mode",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/17",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/2",
+      "reason": "Reviewed code 313 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/2/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Sound Mode"
+          },
+          "reason": "Display 'Sound Mode'; retain native label 'Sound Mode' and key 'an_ringer_mode'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 316,
+      "nameKey": "an_display_density",
+      "nameLabel": "Display Size",
+      "helpToken": "display_density",
+      "category": {
+        "code": 40,
+        "key": "cn_display",
+        "label": "Display"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.display-density",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/19",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/3",
+      "reason": "Reviewed code 316 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/3/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Display Size"
+          },
+          "reason": "Display 'Display Size'; retain native label 'Display Size' and key 'an_display_density'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 317,
+      "nameKey": "an_nfc_status",
+      "nameLabel": "NFC",
+      "helpToken": "nfc_status",
+      "category": {
+        "code": 80,
+        "key": "cn_net",
+        "label": "Net"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.nfc-status",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/20",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/4",
+      "reason": "Reviewed code 317 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/4/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "NFC"
+          },
+          "reason": "Display 'NFC'; retain native label 'NFC' and key 'an_nfc_status'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 318,
+      "nameKey": "an_force_rotation",
+      "nameLabel": "Force Rotation",
+      "helpToken": "force_rotation",
+      "category": {
+        "code": 40,
+        "key": "cn_display",
+        "label": "Display"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.force-rotation",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/21",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/5",
+      "reason": "Reviewed code 318 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/5/reasons/0",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 1,
+            "labelKey": "pl_alternative_method",
+            "label": "Alternative Method (Check Help)",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 1,
+            "displayLabel": "Alternative Method (Check Help)",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Alternative Method (Check Help)' for native index 1; preserve resource key 'pl_alternative_method' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 312,
+      "nameKey": "an_interrupt_mode",
+      "nameLabel": "Interrupt Mode",
+      "helpToken": "interrupt_mode",
+      "category": {
+        "code": 20,
+        "key": "cn_audio",
+        "label": "Audio"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.interrupt-mode",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/16",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/6",
+      "reason": "Reviewed code 312 independently: apply the 2 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/6/reasons/0",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 1,
+            "labelKey": "allow_call_senders",
+            "label": "Allow Callers",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 1,
+            "displayLabel": "Allow Callers",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Allow Callers' for native index 1; preserve resource key 'allow_call_senders' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/6/reasons/1",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 2,
+            "labelKey": "repeat_callers",
+            "label": "Allow Repeat Callers",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 2,
+            "displayLabel": "Allow Repeat Callers",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Allow Repeat Callers' for native index 2; preserve resource key 'repeat_callers' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 321,
+      "nameKey": "an_google_drive_upload_file",
+      "nameLabel": "GD Upload",
+      "helpToken": "google_drive_upload_file",
+      "category": {
+        "code": 51,
+        "key": "cn_google_drive",
+        "label": "Google Drive"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.google-drive-upload-file",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/24",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/7",
+      "reason": "Reviewed code 321 independently: apply the 2 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/7/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Google Drive Upload"
+          },
+          "reason": "Display 'Google Drive Upload'; retain native label 'GD Upload' and key 'an_google_drive_upload_file'. Wording choice does not infer operation equivalence from either string."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/7/reasons/1",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 2,
+            "labelKey": "pl_data_or_file",
+            "label": "Data / File",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 2,
+            "displayLabel": "Data / File",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Data / File' for native index 2; preserve resource key 'pl_data_or_file' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 323,
+      "nameKey": "an_airplane_radios",
+      "nameLabel": "Airplane Radios",
+      "helpToken": "airplane_radios",
+      "category": {
+        "code": 80,
+        "key": "cn_net",
+        "label": "Net"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.airplane-radios",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/26",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/8",
+      "reason": "Reviewed code 323 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/8/reasons/0",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 0,
+            "labelKey": "an_bluetooth_status",
+            "label": "Bluetooth",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 0,
+            "displayLabel": "Bluetooth",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Bluetooth' for native index 0; preserve resource key 'an_bluetooth_status' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 322,
+      "nameKey": "an_data_backup",
+      "nameLabel": "Data Backup",
+      "helpToken": "data_backup",
+      "category": {
+        "code": 110,
+        "key": "cn_tasker",
+        "label": "Tasker"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.data-backup",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/25",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/9",
+      "reason": "Reviewed code 322 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/9/reasons/0",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 2,
+            "labelKey": "pl_include_user_variables",
+            "label": "Include User Vars/Prefs",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 2,
+            "displayLabel": "Include User Vars/Prefs",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Include User Vars/Prefs' for native index 2; preserve resource key 'pl_include_user_variables' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 806,
+      "nameKey": "an_poke_display",
+      "nameLabel": "Turn On",
+      "helpToken": "poke_display",
+      "category": {
+        "code": 40,
+        "key": "cn_display",
+        "label": "Display"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.poke-display",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/125",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/10",
+      "reason": "Reviewed code 806 independently: apply the 2 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/10/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Turn On"
+          },
+          "reason": "Display 'Turn On'; retain native label 'Turn On' and key 'an_poke_display'. Wording choice does not infer operation equivalence from either string."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/10/reasons/1",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 0,
+            "labelKey": "pl_time_block_screen_ms",
+            "label": "Block Time (Check Help)",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 0,
+            "displayLabel": "Block Time (Check Help)",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Block Time (Check Help)' for native index 0; preserve resource key 'pl_time_block_screen_ms' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 326,
+      "nameKey": "an_google_drive_download",
+      "nameLabel": "GD Download",
+      "helpToken": "google_drive_download",
+      "category": {
+        "code": 51,
+        "key": "cn_google_drive",
+        "label": "Google Drive"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.google-drive-download",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/29",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/11",
+      "reason": "Reviewed code 326 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/11/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Google Drive Download"
+          },
+          "reason": "Display 'Google Drive Download'; retain native label 'GD Download' and key 'an_google_drive_download'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 324,
+      "nameKey": "an_google_drive_list",
+      "nameLabel": "GD List",
+      "helpToken": "google_drive_list",
+      "category": {
+        "code": 51,
+        "key": "cn_google_drive",
+        "label": "Google Drive"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.google-drive-list",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/27",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/12",
+      "reason": "Reviewed code 324 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/12/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Google Drive List"
+          },
+          "reason": "Display 'Google Drive List'; retain native label 'GD List' and key 'an_google_drive_list'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 325,
+      "nameKey": "an_google_drive_trash",
+      "nameLabel": "GD Trash",
+      "helpToken": "google_drive_trash",
+      "category": {
+        "code": 51,
+        "key": "cn_google_drive",
+        "label": "Google Drive"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.google-drive-trash",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/28",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/13",
+      "reason": "Reviewed code 325 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/13/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Google Drive Trash"
+          },
+          "reason": "Display 'Google Drive Trash'; retain native label 'GD Trash' and key 'an_google_drive_trash'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 327,
+      "nameKey": "an_google_drive_sign_in",
+      "nameLabel": "GD Sign In",
+      "helpToken": "google_drive_sign_in",
+      "category": {
+        "code": 51,
+        "key": "cn_google_drive",
+        "label": "Google Drive"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.google-drive-sign-in",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/30",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/14",
+      "reason": "Reviewed code 327 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/14/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Google Drive Sign In"
+          },
+          "reason": "Display 'Google Drive Sign In'; retain native label 'GD Sign In' and key 'an_google_drive_sign_in'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 248,
+      "nameKey": "an_accessibility_lock_screen",
+      "nameLabel": "Turn Off",
+      "helpToken": "turn_off_display",
+      "category": {
+        "code": 40,
+        "key": "cn_display",
+        "label": "Display"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.accessibility-lock-screen",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/12",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/15",
+      "reason": "Reviewed code 248 independently: apply the 3 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/15/reasons/0",
+          "fact": {
+            "kind": "nameKey-helpToken-drift",
+            "nameStem": "accessibility_lock_screen",
+            "helpToken": "turn_off_display"
+          },
+          "target": {
+            "stableId": "action.accessibility-lock-screen",
+            "displayLabel": "Turn Off",
+            "helpToken": "turn_off_display"
+          },
+          "reason": "Keep code 248 and nameKey 'an_accessibility_lock_screen' as identity; record distinct help token 'turn_off_display' without treating its spelling as another capability or a semantic alias."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/15/reasons/1",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Turn Off"
+          },
+          "reason": "Display 'Turn Off'; retain native label 'Turn Off' and key 'an_accessibility_lock_screen'. Wording choice does not infer operation equivalence from either string."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/15/reasons/2",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 1,
+            "labelKey": "an_lock",
+            "label": "Lock",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 1,
+            "displayLabel": "Lock",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Lock' for native index 1; preserve resource key 'an_lock' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 337,
+      "nameKey": "an_notification_settings",
+      "nameLabel": "Notification Settings",
+      "helpToken": "notification_settings",
+      "category": {
+        "code": 30,
+        "key": "cn_dialog",
+        "label": "Settings"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.notification-settings",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/37",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/16",
+      "reason": "Reviewed code 337 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/16/reasons/0",
+          "fact": {
+            "kind": "category-key-label-wording-drift",
+            "categoryKey": "cn_dialog",
+            "categoryLabel": "Settings"
+          },
+          "target": {
+            "displayLabel": "Settings",
+            "nativeCategoryCode": 30,
+            "membership": "unchanged"
+          },
+          "reason": "Show observed category label 'Settings' rather than mechanically translating key 'cn_dialog'; preserve category code 30 and membership. Any behavioral/category reclassification, especially cn_dialog, remains outside this wording decision."
+        }
+      ]
+    },
+    {
+      "code": 338,
+      "nameKey": "an_notification_channel_info",
+      "nameLabel": "Notification Category Info",
+      "helpToken": "notification_channel_info",
+      "category": {
+        "code": 30,
+        "key": "cn_dialog",
+        "label": "Settings"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.notification-channel-info",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/38",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/17",
+      "reason": "Reviewed code 338 independently: apply the 2 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/17/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Notification Category Info"
+          },
+          "reason": "Display 'Notification Category Info'; retain native label 'Notification Category Info' and key 'an_notification_channel_info'. Wording choice does not infer operation equivalence from either string."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/17/reasons/1",
+          "fact": {
+            "kind": "category-key-label-wording-drift",
+            "categoryKey": "cn_dialog",
+            "categoryLabel": "Settings"
+          },
+          "target": {
+            "displayLabel": "Settings",
+            "nativeCategoryCode": 30,
+            "membership": "unchanged"
+          },
+          "reason": "Show observed category label 'Settings' rather than mechanically translating key 'cn_dialog'; preserve category code 30 and membership. Any behavioral/category reclassification, especially cn_dialog, remains outside this wording decision."
+        }
+      ]
+    },
+    {
+      "code": 335,
+      "nameKey": "an_test_current_app",
+      "nameLabel": "App Info",
+      "helpToken": "app_info",
+      "category": {
+        "code": 15,
+        "key": "cn_app",
+        "label": "App"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.test-current-app",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/36",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/18",
+      "reason": "Reviewed code 335 independently: apply the 2 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/18/reasons/0",
+          "fact": {
+            "kind": "nameKey-helpToken-drift",
+            "nameStem": "test_current_app",
+            "helpToken": "app_info"
+          },
+          "target": {
+            "stableId": "action.test-current-app",
+            "displayLabel": "App Info",
+            "helpToken": "app_info"
+          },
+          "reason": "Keep code 335 and nameKey 'an_test_current_app' as identity; record distinct help token 'app_info' without treating its spelling as another capability or a semantic alias."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/18/reasons/1",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "App Info"
+          },
+          "reason": "Display 'App Info'; retain native label 'App Info' and key 'an_test_current_app'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 339,
+      "nameKey": "an_http_request",
+      "nameLabel": "HTTP Request",
+      "helpToken": "http_request",
+      "category": {
+        "code": 80,
+        "key": "cn_net",
+        "label": "Net"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.http-request",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/39",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/19",
+      "reason": "Reviewed code 339 independently: apply the 3 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/19/reasons/0",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 7,
+            "labelKey": "pl_file_to_save_with_ouput",
+            "label": "File/Directory To Save With Output",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 7,
+            "displayLabel": "File/Directory To Save With Output",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'File/Directory To Save With Output' for native index 7; preserve resource key 'pl_file_to_save_with_ouput' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/19/reasons/1",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 9,
+            "labelKey": "pl_trust_any_cert",
+            "label": "Trust Any Certificate",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 9,
+            "displayLabel": "Trust Any Certificate",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Trust Any Certificate' for native index 9; preserve resource key 'pl_trust_any_cert' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/19/reasons/2",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 12,
+            "labelKey": "pl_make_output_structure",
+            "label": "Structure Output (JSON, etc)",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 12,
+            "displayLabel": "Structure Output (JSON, etc)",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Structure Output (JSON, etc)' for native index 12; preserve resource key 'pl_make_output_structure' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 351,
+      "nameKey": "an_http_auth",
+      "nameLabel": "HTTP Auth",
+      "helpToken": "http_auth",
+      "category": {
+        "code": 80,
+        "key": "cn_net",
+        "label": "Net"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.http-auth",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/41",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/20",
+      "reason": "Reviewed code 351 independently: apply the 3 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/20/reasons/0",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 4,
+            "labelKey": "pl_endpoint_code",
+            "label": "Endpoint To Get Code",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 4,
+            "displayLabel": "Endpoint To Get Code",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Endpoint To Get Code' for native index 4; preserve resource key 'pl_endpoint_code' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/20/reasons/1",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 5,
+            "labelKey": "pl_endpoint_refresh",
+            "label": "Endpoint To Get Refresh Token",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 5,
+            "displayLabel": "Endpoint To Get Refresh Token",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Endpoint To Get Refresh Token' for native index 5; preserve resource key 'pl_endpoint_refresh' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/20/reasons/2",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 7,
+            "labelKey": "pl_reauthenticate",
+            "label": "Force Re-Authentication",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 7,
+            "displayLabel": "Force Re-Authentication",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Force Re-Authentication' for native index 7; preserve resource key 'pl_reauthenticate' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 360,
+      "nameKey": "an_dialog_input",
+      "nameLabel": "Input Dialog",
+      "helpToken": "dialog_input",
+      "category": {
+        "code": 55,
+        "key": "cn_input",
+        "label": "Input"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.dialog-input",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/44",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/21",
+      "reason": "Reviewed code 360 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/21/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Input Dialog"
+          },
+          "reason": "Display 'Input Dialog'; retain native label 'Input Dialog' and key 'an_dialog_input'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 363,
+      "nameKey": "an_set_mobile_network_type",
+      "nameLabel": "Mobile Network Type",
+      "helpToken": "set_mobile_network_type",
+      "category": {
+        "code": 80,
+        "key": "cn_net",
+        "label": "Net"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.set-mobile-network-type",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/47",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/22",
+      "reason": "Reviewed code 363 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/22/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Mobile Network Type"
+          },
+          "reason": "Display 'Mobile Network Type'; retain native label 'Mobile Network Type' and key 'an_set_mobile_network_type'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 364,
+      "nameKey": "an_query_next_alarm",
+      "nameLabel": "Test Next Alarm",
+      "helpToken": "query_next_alarm",
+      "category": {
+        "code": 104,
+        "key": "cn_system",
+        "label": "System"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.query-next-alarm",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/48",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/23",
+      "reason": "Reviewed code 364 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/23/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Test Next Alarm"
+          },
+          "reason": "Display 'Test Next Alarm'; retain native label 'Test Next Alarm' and key 'an_query_next_alarm'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 365,
+      "nameKey": "an_function",
+      "nameLabel": "Tasker Function",
+      "helpToken": "function",
+      "category": {
+        "code": 110,
+        "key": "cn_tasker",
+        "label": "Tasker"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.function",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/49",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/24",
+      "reason": "Reviewed code 365 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/24/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Tasker Function"
+          },
+          "reason": "Display 'Tasker Function'; retain native label 'Tasker Function' and key 'an_function'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 366,
+      "nameKey": "an_get_current_location",
+      "nameLabel": "Get Location v2",
+      "helpToken": "get_current_location",
+      "category": {
+        "code": 60,
+        "key": "pl_location",
+        "label": "Location"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.get-current-location",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/50",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/25",
+      "reason": "Reviewed code 366 independently: apply the 5 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/25/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Get Location v2"
+          },
+          "reason": "Display 'Get Location v2'; retain native label 'Get Location v2' and key 'an_get_current_location'. Wording choice does not infer operation equivalence from either string."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/25/reasons/1",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 2,
+            "labelKey": "pl_minimum_accuracy",
+            "label": "Minimum Accuracy (meters)",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 2,
+            "displayLabel": "Minimum Accuracy (meters)",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Minimum Accuracy (meters)' for native index 2; preserve resource key 'pl_minimum_accuracy' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/25/reasons/2",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 4,
+            "labelKey": "location_altitude",
+            "label": "Altitude (meters)",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 4,
+            "displayLabel": "Altitude (meters)",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Altitude (meters)' for native index 4; preserve resource key 'location_altitude' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/25/reasons/3",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 7,
+            "labelKey": "pl_get_last_location_if_timeout",
+            "label": "Last Location If Timeout",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 7,
+            "displayLabel": "Last Location If Timeout",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Last Location If Timeout' for native index 7; preserve resource key 'pl_get_last_location_if_timeout' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/25/reasons/4",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 8,
+            "labelKey": "pl_minimum_accuracy_speed",
+            "label": "Min Speed Accuracy (m/s)",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 8,
+            "displayLabel": "Min Speed Accuracy (m/s)",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Min Speed Accuracy (m/s)' for native index 8; preserve resource key 'pl_minimum_accuracy_speed' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 370,
+      "nameKey": "an_shortcut",
+      "nameLabel": "Shortcut",
+      "helpToken": "shortcut",
+      "category": {
+        "code": 15,
+        "key": "cn_app",
+        "label": "App"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.shortcut",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/53",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/26",
+      "reason": "Reviewed code 370 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/26/reasons/0",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 1,
+            "labelKey": "an_shortcut",
+            "label": "Shortcut",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 1,
+            "displayLabel": "Shortcut",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Shortcut' for native index 1; preserve resource key 'an_shortcut' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 375,
+      "nameKey": "an_adb_wifi",
+      "nameLabel": "ADB Wifi",
+      "helpToken": "adb_wifi",
+      "category": {
+        "code": 35,
+        "key": "pl_code",
+        "label": "Code"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.adb-wifi",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/57",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/27",
+      "reason": "Reviewed code 375 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/27/reasons/0",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 5,
+            "labelKey": "pl_toggle_debugging",
+            "label": "Enable Debugging (Check Help)",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 5,
+            "displayLabel": "Enable Debugging (Check Help)",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Enable Debugging (Check Help)' for native index 5; preserve resource key 'pl_toggle_debugging' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 903,
+      "nameKey": "an_get_voice",
+      "nameLabel": "Get Voice",
+      "helpToken": "get_voice",
+      "category": {
+        "code": 55,
+        "key": "cn_input",
+        "label": "Input"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.get-voice",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/127",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/28",
+      "reason": "Reviewed code 903 independently: apply the 2 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/28/reasons/0",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 2,
+            "labelKey": "settings_lang_label",
+            "label": "Language",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 2,
+            "displayLabel": "Language",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Language' for native index 2; preserve resource key 'settings_lang_label' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/28/reasons/1",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 3,
+            "labelKey": "pl_max_results",
+            "label": "Maximum Results",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 3,
+            "displayLabel": "Maximum Results",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Maximum Results' for native index 3; preserve resource key 'pl_max_results' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 433,
+      "nameKey": "an_mobile_data_status_direct",
+      "nameLabel": "Mobile Data",
+      "helpToken": "mobile_data_direct",
+      "category": {
+        "code": 80,
+        "key": "cn_net",
+        "label": "Net"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.mobile-data-status-direct",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/90",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/29",
+      "reason": "Reviewed code 433 independently: apply the 2 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/29/reasons/0",
+          "fact": {
+            "kind": "nameKey-helpToken-drift",
+            "nameStem": "mobile_data_status_direct",
+            "helpToken": "mobile_data_direct"
+          },
+          "target": {
+            "stableId": "action.mobile-data-status-direct",
+            "displayLabel": "Mobile Data",
+            "helpToken": "mobile_data_direct"
+          },
+          "reason": "Keep code 433 and nameKey 'an_mobile_data_status_direct' as identity; record distinct help token 'mobile_data_direct' without treating its spelling as another capability or a semantic alias."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/29/reasons/1",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Mobile Data"
+          },
+          "reason": "Display 'Mobile Data'; retain native label 'Mobile Data' and key 'an_mobile_data_status_direct'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 377,
+      "nameKey": "an_dialog_text_image",
+      "nameLabel": "Text/Image Dialog",
+      "helpToken": "dialog_text",
+      "category": {
+        "code": 55,
+        "key": "cn_input",
+        "label": "Input"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.dialog-text-image",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/58",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/30",
+      "reason": "Reviewed code 377 independently: apply the 6 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/30/reasons/0",
+          "fact": {
+            "kind": "nameKey-helpToken-drift",
+            "nameStem": "dialog_text_image",
+            "helpToken": "dialog_text"
+          },
+          "target": {
+            "stableId": "action.dialog-text-image",
+            "displayLabel": "Text/Image Dialog",
+            "helpToken": "dialog_text"
+          },
+          "reason": "Keep code 377 and nameKey 'an_dialog_text_image' as identity; record distinct help token 'dialog_text' without treating its spelling as another capability or a semantic alias."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/30/reasons/1",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Text/Image Dialog"
+          },
+          "reason": "Display 'Text/Image Dialog'; retain native label 'Text/Image Dialog' and key 'an_dialog_text_image'. Wording choice does not infer operation equivalence from either string."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/30/reasons/2",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 3,
+            "labelKey": "pl_positive_label",
+            "label": "Button 1",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 3,
+            "displayLabel": "Button 1",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Button 1' for native index 3; preserve resource key 'pl_positive_label' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/30/reasons/3",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 4,
+            "labelKey": "pl_negative_label",
+            "label": "Button 2",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 4,
+            "displayLabel": "Button 2",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Button 2' for native index 4; preserve resource key 'pl_negative_label' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/30/reasons/4",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 5,
+            "labelKey": "pl_neutral_label",
+            "label": "Button 3",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 5,
+            "displayLabel": "Button 3",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Button 3' for native index 5; preserve resource key 'pl_neutral_label' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/30/reasons/5",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 9,
+            "labelKey": "pl_max_dimension",
+            "label": "Max Width Or Height",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 9,
+            "displayLabel": "Max Width Or Height",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Max Width Or Height' for native index 9; preserve resource key 'pl_max_dimension' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 378,
+      "nameKey": "an_dialog_list",
+      "nameLabel": "List Dialog",
+      "helpToken": "dialog_list",
+      "category": {
+        "code": 55,
+        "key": "cn_input",
+        "label": "Input"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.dialog-list",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/59",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/31",
+      "reason": "Reviewed code 378 independently: apply the 4 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/31/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "List Dialog"
+          },
+          "reason": "Display 'List Dialog'; retain native label 'List Dialog' and key 'an_dialog_list'. Wording choice does not infer operation equivalence from either string."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/31/reasons/1",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 6,
+            "labelKey": "pl_positive_label",
+            "label": "Button 1",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 6,
+            "displayLabel": "Button 1",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Button 1' for native index 6; preserve resource key 'pl_positive_label' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/31/reasons/2",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 7,
+            "labelKey": "pl_negative_label",
+            "label": "Button 2",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 7,
+            "displayLabel": "Button 2",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Button 2' for native index 7; preserve resource key 'pl_negative_label' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/31/reasons/3",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 8,
+            "labelKey": "pl_neutral_label",
+            "label": "Button 3",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 8,
+            "displayLabel": "Button 3",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Button 3' for native index 8; preserve resource key 'pl_neutral_label' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 126,
+      "nameKey": "an_return",
+      "nameLabel": "Return",
+      "helpToken": "return",
+      "category": {
+        "code": 105,
+        "key": "cn_task_control",
+        "label": "Task"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.return",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/5",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/32",
+      "reason": "Reviewed code 126 independently: apply the 3 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/32/reasons/0",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 3,
+            "labelKey": "pl_local_variable_replace_on_passthrough",
+            "label": "Replace On Passthrough",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 3,
+            "displayLabel": "Replace On Passthrough",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Replace On Passthrough' for native index 3; preserve resource key 'pl_local_variable_replace_on_passthrough' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/32/reasons/1",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 4,
+            "labelKey": "pl_local_variable_passthrough_limit",
+            "label": "Limit Passthrough To",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 4,
+            "displayLabel": "Limit Passthrough To",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Limit Passthrough To' for native index 4; preserve resource key 'pl_local_variable_passthrough_limit' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/32/reasons/2",
+          "fact": {
+            "kind": "category-key-label-wording-drift",
+            "categoryKey": "cn_task_control",
+            "categoryLabel": "Task"
+          },
+          "target": {
+            "displayLabel": "Task",
+            "nativeCategoryCode": 105,
+            "membership": "unchanged"
+          },
+          "reason": "Show observed category label 'Task' rather than mechanically translating key 'cn_task_control'; preserve category code 105 and membership. Any behavioral/category reclassification, especially cn_dialog, remains outside this wording decision."
+        }
+      ]
+    },
+    {
+      "code": 352,
+      "nameKey": "an_query_network_data",
+      "nameLabel": "Get Network Data Usage",
+      "helpToken": "query_network_data",
+      "category": {
+        "code": 80,
+        "key": "cn_net",
+        "label": "Net"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.query-network-data",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/42",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/33",
+      "reason": "Reviewed code 352 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/33/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Get Network Data Usage"
+          },
+          "reason": "Display 'Get Network Data Usage'; retain native label 'Get Network Data Usage' and key 'an_query_network_data'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 379,
+      "nameKey": "an_device_admin_actions",
+      "nameLabel": "Device Admin/Owner",
+      "helpToken": "device_admin_actions",
+      "category": {
+        "code": 104,
+        "key": "cn_system",
+        "label": "System"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.device-admin-actions",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/60",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/34",
+      "reason": "Reviewed code 379 independently: apply the 2 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/34/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Device Admin/Owner"
+          },
+          "reason": "Display 'Device Admin/Owner'; retain native label 'Device Admin/Owner' and key 'an_device_admin_actions'. Wording choice does not infer operation equivalence from either string."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/34/reasons/1",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 6,
+            "labelKey": "dt_permission",
+            "label": "Permission",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 6,
+            "displayLabel": "Permission",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Permission' for native index 6; preserve resource key 'dt_permission' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 391,
+      "nameKey": "an_dialog_progress",
+      "nameLabel": "Progress Dialog",
+      "helpToken": "dialog_progress",
+      "category": {
+        "code": 55,
+        "key": "cn_input",
+        "label": "Input"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.dialog-progress",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/70",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/35",
+      "reason": "Reviewed code 391 independently: apply the 2 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/35/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Progress Dialog"
+          },
+          "reason": "Display 'Progress Dialog'; retain native label 'Progress Dialog' and key 'an_dialog_progress'. Wording choice does not infer operation equivalence from either string."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/35/reasons/1",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 7,
+            "labelKey": "pl_animation_frame_duration",
+            "label": "Frame Duration",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 7,
+            "displayLabel": "Frame Duration",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Frame Duration' for native index 7; preserve resource key 'pl_animation_frame_duration' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 383,
+      "nameKey": "an_settings_panel",
+      "nameLabel": "Settings Panel",
+      "helpToken": "settings_panel",
+      "category": {
+        "code": 30,
+        "key": "cn_dialog",
+        "label": "Settings"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.settings-panel",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/63",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/36",
+      "reason": "Reviewed code 383 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/36/reasons/0",
+          "fact": {
+            "kind": "category-key-label-wording-drift",
+            "categoryKey": "cn_dialog",
+            "categoryLabel": "Settings"
+          },
+          "target": {
+            "displayLabel": "Settings",
+            "nativeCategoryCode": 30,
+            "membership": "unchanged"
+          },
+          "reason": "Show observed category label 'Settings' rather than mechanically translating key 'cn_dialog'; preserve category code 30 and membership. Any behavioral/category reclassification, especially cn_dialog, remains outside this wording decision."
+        }
+      ]
+    },
+    {
+      "code": 384,
+      "nameKey": "an_power_menu_action",
+      "nameLabel": "Device Control (Power Menu Action)",
+      "helpToken": "power_menu_action",
+      "category": {
+        "code": 55,
+        "key": "cn_input",
+        "label": "Input"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.power-menu-action",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/64",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/37",
+      "reason": "Reviewed code 384 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/37/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Device Control (Power Menu Action)"
+          },
+          "reason": "Display 'Device Control (Power Menu Action)'; retain native label 'Device Control (Power Menu Action)' and key 'an_power_menu_action'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 487,
+      "nameKey": "an_clear_quick_setting",
+      "nameLabel": "Clear Quick Setting Tile",
+      "helpToken": "clear_quick_setting",
+      "category": {
+        "code": 110,
+        "key": "cn_tasker",
+        "label": "Tasker"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.clear-quick-setting",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/119",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/38",
+      "reason": "Reviewed code 487 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/38/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Clear Quick Setting Tile"
+          },
+          "reason": "Display 'Clear Quick Setting Tile'; retain native label 'Clear Quick Setting Tile' and key 'an_clear_quick_setting'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 389,
+      "nameKey": "an_set_variables",
+      "nameLabel": "Multiple Variables Set",
+      "helpToken": "set_variables",
+      "category": {
+        "code": 120,
+        "key": "cn_variable",
+        "label": "Variables"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.set-variables",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/68",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/39",
+      "reason": "Reviewed code 389 independently: apply the 3 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/39/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Multiple Variables Set"
+          },
+          "reason": "Display 'Multiple Variables Set'; retain native label 'Multiple Variables Set' and key 'an_set_variables'. Wording choice does not infer operation equivalence from either string."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/39/reasons/1",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 8,
+            "labelKey": "pl_make_output_structure",
+            "label": "Structure Output (JSON, etc)",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 8,
+            "displayLabel": "Structure Output (JSON, etc)",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Structure Output (JSON, etc)' for native index 8; preserve resource key 'pl_make_output_structure' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/39/reasons/2",
+          "fact": {
+            "kind": "category-key-label-wording-drift",
+            "categoryKey": "cn_variable",
+            "categoryLabel": "Variables"
+          },
+          "target": {
+            "displayLabel": "Variables",
+            "nativeCategoryCode": 120,
+            "membership": "unchanged"
+          },
+          "reason": "Show observed category label 'Variables' rather than mechanically translating key 'cn_variable'; preserve category code 120 and membership. Any behavioral/category reclassification, especially cn_dialog, remains outside this wording decision."
+        }
+      ]
+    },
+    {
+      "code": 390,
+      "nameKey": "an_dialog_pick_input",
+      "nameLabel": "Pick Input Dialog",
+      "helpToken": "dialog_pick_input",
+      "category": {
+        "code": 55,
+        "key": "cn_input",
+        "label": "Input"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.dialog-pick-input",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/69",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/40",
+      "reason": "Reviewed code 390 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/40/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Pick Input Dialog"
+          },
+          "reason": "Display 'Pick Input Dialog'; retain native label 'Pick Input Dialog' and key 'an_dialog_pick_input'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 392,
+      "nameKey": "an_set_variable_structure_type",
+      "nameLabel": "Set Variable Structure Type",
+      "helpToken": "set_variable_structure_type",
+      "category": {
+        "code": 120,
+        "key": "cn_variable",
+        "label": "Variables"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.set-variable-structure-type",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/71",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/41",
+      "reason": "Reviewed code 392 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/41/reasons/0",
+          "fact": {
+            "kind": "category-key-label-wording-drift",
+            "categoryKey": "cn_variable",
+            "categoryLabel": "Variables"
+          },
+          "target": {
+            "displayLabel": "Variables",
+            "nativeCategoryCode": 120,
+            "membership": "unchanged"
+          },
+          "reason": "Show observed category label 'Variables' rather than mechanically translating key 'cn_variable'; preserve category code 120 and membership. Any behavioral/category reclassification, especially cn_dialog, remains outside this wording decision."
+        }
+      ]
+    },
+    {
+      "code": 393,
+      "nameKey": "an_arrays_merge",
+      "nameLabel": "Arrays Merge",
+      "helpToken": "arrays_merge",
+      "category": {
+        "code": 120,
+        "key": "cn_variable",
+        "label": "Variables"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.arrays-merge",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/72",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/42",
+      "reason": "Reviewed code 393 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/42/reasons/0",
+          "fact": {
+            "kind": "category-key-label-wording-drift",
+            "categoryKey": "cn_variable",
+            "categoryLabel": "Variables"
+          },
+          "target": {
+            "displayLabel": "Variables",
+            "nativeCategoryCode": 120,
+            "membership": "unchanged"
+          },
+          "reason": "Show observed category label 'Variables' rather than mechanically translating key 'cn_variable'; preserve category code 120 and membership. Any behavioral/category reclassification, especially cn_dialog, remains outside this wording decision."
+        }
+      ]
+    },
+    {
+      "code": 394,
+      "nameKey": "an_format_date_time",
+      "nameLabel": "Parse/Format DateTime",
+      "helpToken": "format_date_time",
+      "category": {
+        "code": 120,
+        "key": "cn_variable",
+        "label": "Variables"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.format-date-time",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/73",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/43",
+      "reason": "Reviewed code 394 independently: apply the 2 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/43/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Parse/Format DateTime"
+          },
+          "reason": "Display 'Parse/Format DateTime'; retain native label 'Parse/Format DateTime' and key 'an_format_date_time'. Wording choice does not infer operation equivalence from either string."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/43/reasons/1",
+          "fact": {
+            "kind": "category-key-label-wording-drift",
+            "categoryKey": "cn_variable",
+            "categoryLabel": "Variables"
+          },
+          "target": {
+            "displayLabel": "Variables",
+            "nativeCategoryCode": 120,
+            "membership": "unchanged"
+          },
+          "reason": "Show observed category label 'Variables' rather than mechanically translating key 'cn_variable'; preserve category code 120 and membership. Any behavioral/category reclassification, especially cn_dialog, remains outside this wording decision."
+        }
+      ]
+    },
+    {
+      "code": 488,
+      "nameKey": "an_format_json",
+      "nameLabel": "Format JSON",
+      "helpToken": "format_json",
+      "category": {
+        "code": 120,
+        "key": "cn_variable",
+        "label": "Variables"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.format-json",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/120",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/44",
+      "reason": "Reviewed code 488 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/44/reasons/0",
+          "fact": {
+            "kind": "category-key-label-wording-drift",
+            "categoryKey": "cn_variable",
+            "categoryLabel": "Variables"
+          },
+          "target": {
+            "displayLabel": "Variables",
+            "nativeCategoryCode": 120,
+            "membership": "unchanged"
+          },
+          "reason": "Show observed category label 'Variables' rather than mechanically translating key 'cn_variable'; preserve category code 120 and membership. Any behavioral/category reclassification, especially cn_dialog, remains outside this wording decision."
+        }
+      ]
+    },
+    {
+      "code": 396,
+      "nameKey": "an_match_regex",
+      "nameLabel": "Simple Match/Regex",
+      "helpToken": "match_regex",
+      "category": {
+        "code": 120,
+        "key": "cn_variable",
+        "label": "Variables"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.match-regex",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/74",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/45",
+      "reason": "Reviewed code 396 independently: apply the 3 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/45/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Simple Match/Regex"
+          },
+          "reason": "Display 'Simple Match/Regex'; retain native label 'Simple Match/Regex' and key 'an_match_regex'. Wording choice does not infer operation equivalence from either string."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/45/reasons/1",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 3,
+            "labelKey": "ml_matches_regex",
+            "label": "Regex",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 3,
+            "displayLabel": "Regex",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Regex' for native index 3; preserve resource key 'ml_matches_regex' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/45/reasons/2",
+          "fact": {
+            "kind": "category-key-label-wording-drift",
+            "categoryKey": "cn_variable",
+            "categoryLabel": "Variables"
+          },
+          "target": {
+            "displayLabel": "Variables",
+            "nativeCategoryCode": 120,
+            "membership": "unchanged"
+          },
+          "reason": "Show observed category label 'Variables' rather than mechanically translating key 'cn_variable'; preserve category code 120 and membership. Any behavioral/category reclassification, especially cn_dialog, remains outside this wording decision."
+        }
+      ]
+    },
+    {
+      "code": 399,
+      "nameKey": "an_variable_map",
+      "nameLabel": "Variable Map",
+      "helpToken": "variable_map",
+      "category": {
+        "code": 120,
+        "key": "cn_variable",
+        "label": "Variables"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.variable-map",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/77",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/46",
+      "reason": "Reviewed code 399 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/46/reasons/0",
+          "fact": {
+            "kind": "category-key-label-wording-drift",
+            "categoryKey": "cn_variable",
+            "categoryLabel": "Variables"
+          },
+          "target": {
+            "displayLabel": "Variables",
+            "nativeCategoryCode": 120,
+            "membership": "unchanged"
+          },
+          "reason": "Show observed category label 'Variables' rather than mechanically translating key 'cn_variable'; preserve category code 120 and membership. Any behavioral/category reclassification, especially cn_dialog, remains outside this wording decision."
+        }
+      ]
+    },
+    {
+      "code": 548,
+      "nameKey": "an_flash",
+      "nameLabel": "Flash",
+      "helpToken": "flash",
+      "category": {
+        "code": 10,
+        "key": "cn_alert",
+        "label": "Alert"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.flash",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/122",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/47",
+      "reason": "Reviewed code 548 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/47/reasons/0",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 6,
+            "labelKey": "pl_back_colour",
+            "label": "Background Colour",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 6,
+            "displayLabel": "Background Colour",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Background Colour' for native index 6; preserve resource key 'pl_back_colour' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 414,
+      "nameKey": "an_get_image_pixel_colors",
+      "nameLabel": "Get Pixel Colors",
+      "helpToken": "get_image_pixel_colors",
+      "category": {
+        "code": 52,
+        "key": "cn_image",
+        "label": "Image"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.get-image-pixel-colors",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/81",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/48",
+      "reason": "Reviewed code 414 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/48/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Get Pixel Colors"
+          },
+          "reason": "Display 'Get Pixel Colors'; retain native label 'Get Pixel Colors' and key 'an_get_image_pixel_colors'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 465,
+      "nameKey": "an_edit_calendar_reminder",
+      "nameLabel": "Edit Calendar Reminder",
+      "helpToken": "edit_calendar_reminder",
+      "category": {
+        "code": 142,
+        "key": "pl_calendar",
+        "label": "Calendar"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.edit-calendar-reminder",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/102",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/49",
+      "reason": "Reviewed code 465 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/49/reasons/0",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 4,
+            "labelKey": "reminder_minutes_prior",
+            "label": "Minutes Prior",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 4,
+            "displayLabel": "Minutes Prior",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Minutes Prior' for native index 4; preserve resource key 'reminder_minutes_prior' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 419,
+      "nameKey": "word_deprecated",
+      "nameLabel": "Deprecated",
+      "helpToken": "battery_saver_mode",
+      "category": {
+        "code": 140,
+        "key": "blank",
+        "label": ""
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.deprecated-native-419",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/83",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/50",
+      "reason": "Reviewed code 419 independently: apply the 3 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/50/reasons/0",
+          "fact": {
+            "kind": "nameKey-helpToken-drift",
+            "nameStem": "word_deprecated",
+            "helpToken": "battery_saver_mode"
+          },
+          "target": {
+            "stableId": "action.deprecated-native-419",
+            "displayLabel": "Battery Saver (native 419)",
+            "helpToken": "battery_saver_mode"
+          },
+          "reason": "Keep code 419 and nameKey 'word_deprecated' as identity; record distinct help token 'battery_saver_mode' without treating its spelling as another capability or a semantic alias."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/50/reasons/1",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Battery Saver (native 419)"
+          },
+          "reason": "Display 'Battery Saver (native 419)'; retain native label 'Deprecated' and key 'word_deprecated'. Wording choice does not infer operation equivalence from either string."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/50/reasons/2",
+          "fact": {
+            "kind": "blank-category-label",
+            "categoryKey": "blank"
+          },
+          "target": {
+            "displayLabel": "Uncategorized",
+            "namespace": "action",
+            "nativeCategoryCode": 140,
+            "membership": "unchanged"
+          },
+          "reason": "Name empty action category 140 'Uncategorized' for display, preserving raw blank key/label; do not merge with event/state categories or infer removal."
+        }
+      ]
+    },
+    {
+      "code": 421,
+      "nameKey": "an_get_screen_info",
+      "nameLabel": "Get Screen Info (Assistant)",
+      "helpToken": "get_screen_info_assistant",
+      "category": {
+        "code": 40,
+        "key": "cn_display",
+        "label": "Display"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.get-screen-info",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/84",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/51",
+      "reason": "Reviewed code 421 independently: apply the 2 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/51/reasons/0",
+          "fact": {
+            "kind": "nameKey-helpToken-drift",
+            "nameStem": "get_screen_info",
+            "helpToken": "get_screen_info_assistant"
+          },
+          "target": {
+            "stableId": "action.get-screen-info",
+            "displayLabel": "Get Screen Info (Assistant)",
+            "helpToken": "get_screen_info_assistant"
+          },
+          "reason": "Keep code 421 and nameKey 'an_get_screen_info' as identity; record distinct help token 'get_screen_info_assistant' without treating its spelling as another capability or a semantic alias."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/51/reasons/1",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Get Screen Info (Assistant)"
+          },
+          "reason": "Display 'Get Screen Info (Assistant)'; retain native label 'Get Screen Info (Assistant)' and key 'an_get_screen_info'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 431,
+      "nameKey": "an_accessibility_services",
+      "nameLabel": "Accessibility Services",
+      "helpToken": "accessibility_services",
+      "category": {
+        "code": 104,
+        "key": "cn_system",
+        "label": "System"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.accessibility-services",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/88",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/52",
+      "reason": "Reviewed code 431 independently: apply the 2 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/52/reasons/0",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 2,
+            "labelKey": "bl_services",
+            "label": "Services",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 2,
+            "displayLabel": "Services",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Services' for native index 2; preserve resource key 'bl_services' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/52/reasons/1",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 3,
+            "labelKey": "bl_services",
+            "label": "Services",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 3,
+            "displayLabel": "Services",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Services' for native index 3; preserve resource key 'bl_services' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 102,
+      "nameKey": "an_view_file",
+      "nameLabel": "Open File",
+      "helpToken": "view_file",
+      "category": {
+        "code": 50,
+        "key": "cn_file",
+        "label": "File"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.view-file",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/2",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/53",
+      "reason": "Reviewed code 102 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/53/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Open File"
+          },
+          "reason": "Display 'Open File'; retain native label 'Open File' and key 'an_view_file'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 432,
+      "nameKey": "an_get_network_info",
+      "nameLabel": "Get Network Info",
+      "helpToken": "get_network_info",
+      "category": {
+        "code": 80,
+        "key": "cn_net",
+        "label": "Net"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.get-network-info",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/89",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/54",
+      "reason": "Reviewed code 432 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/54/reasons/0",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 1,
+            "labelKey": "pl_refresh_cell_info",
+            "label": "Get Cell Info",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 1,
+            "displayLabel": "Get Cell Info",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Get Cell Info' for native index 1; preserve resource key 'pl_refresh_cell_info' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 438,
+      "nameKey": "an_matter_light",
+      "nameLabel": "Matter Light (Experimental)",
+      "helpToken": "matter_light",
+      "category": {
+        "code": 141,
+        "key": "cn_matter_home_automation",
+        "label": "Matter Home Automation (Experimental)"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.matter-light",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/91",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/55",
+      "reason": "Reviewed code 438 independently: apply the 3 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/55/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Matter Light (Experimental)"
+          },
+          "reason": "Display 'Matter Light (Experimental)'; retain native label 'Matter Light (Experimental)' and key 'an_matter_light'. Wording choice does not infer operation equivalence from either string."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/55/reasons/1",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 1,
+            "labelKey": "device_ids_or_names",
+            "label": "Device IDs/Names",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 1,
+            "displayLabel": "Device IDs/Names",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Device IDs/Names' for native index 1; preserve resource key 'device_ids_or_names' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/55/reasons/2",
+          "fact": {
+            "kind": "category-key-label-wording-drift",
+            "categoryKey": "cn_matter_home_automation",
+            "categoryLabel": "Matter Home Automation (Experimental)"
+          },
+          "target": {
+            "displayLabel": "Matter Home Automation (Experimental)",
+            "nativeCategoryCode": 141,
+            "membership": "unchanged"
+          },
+          "reason": "Show observed category label 'Matter Home Automation (Experimental)' rather than mechanically translating key 'cn_matter_home_automation'; preserve category code 141 and membership. Any behavioral/category reclassification, especially cn_dialog, remains outside this wording decision."
+        }
+      ]
+    },
+    {
+      "code": 441,
+      "nameKey": "an_work_profile_private_space",
+      "nameLabel": "Work Profile/Private Space",
+      "helpToken": "work_profile",
+      "category": {
+        "code": 104,
+        "key": "cn_system",
+        "label": "System"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.work-profile-private-space",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/92",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/56",
+      "reason": "Reviewed code 441 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/56/reasons/0",
+          "fact": {
+            "kind": "nameKey-helpToken-drift",
+            "nameStem": "work_profile_private_space",
+            "helpToken": "work_profile"
+          },
+          "target": {
+            "stableId": "action.work-profile-private-space",
+            "displayLabel": "Work Profile/Private Space",
+            "helpToken": "work_profile"
+          },
+          "reason": "Keep code 441 and nameKey 'an_work_profile_private_space' as identity; record distinct help token 'work_profile' without treating its spelling as another capability or a semantic alias."
+        }
+      ]
+    },
+    {
+      "code": 448,
+      "nameKey": "an_array_compare",
+      "nameLabel": "Array Compare",
+      "helpToken": "array_compare",
+      "category": {
+        "code": 120,
+        "key": "cn_variable",
+        "label": "Variables"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.array-compare",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/94",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/57",
+      "reason": "Reviewed code 448 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/57/reasons/0",
+          "fact": {
+            "kind": "category-key-label-wording-drift",
+            "categoryKey": "cn_variable",
+            "categoryLabel": "Variables"
+          },
+          "target": {
+            "displayLabel": "Variables",
+            "nativeCategoryCode": 120,
+            "membership": "unchanged"
+          },
+          "reason": "Show observed category label 'Variables' rather than mechanically translating key 'cn_variable'; preserve category code 120 and membership. Any behavioral/category reclassification, especially cn_dialog, remains outside this wording decision."
+        }
+      ]
+    },
+    {
+      "code": 446,
+      "nameKey": "an_list_file_properties",
+      "nameLabel": "Get Files/Folders Properties",
+      "helpToken": "list_file_properties",
+      "category": {
+        "code": 50,
+        "key": "cn_file",
+        "label": "File"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.list-file-properties",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/93",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/58",
+      "reason": "Reviewed code 446 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/58/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Get Files/Folders Properties"
+          },
+          "reason": "Display 'Get Files/Folders Properties'; retain native label 'Get Files/Folders Properties' and key 'an_list_file_properties'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 460,
+      "nameKey": "an_set_device_effects",
+      "nameLabel": "Set Device Effects",
+      "helpToken": "set_device_effects",
+      "category": {
+        "code": 104,
+        "key": "cn_system",
+        "label": "System"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.set-device-effects",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/97",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/59",
+      "reason": "Reviewed code 460 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/59/reasons/0",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 3,
+            "labelKey": "disable_aod",
+            "label": "Disable Always On Display",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 3,
+            "displayLabel": "Disable Always On Display",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Disable Always On Display' for native index 3; preserve resource key 'disable_aod' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 461,
+      "nameKey": "an_widget_v2",
+      "nameLabel": "Widget v2",
+      "helpToken": "widget_v2",
+      "category": {
+        "code": 110,
+        "key": "cn_tasker",
+        "label": "Tasker"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.widget-v2",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/98",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/60",
+      "reason": "Reviewed code 461 independently: apply the 4 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/60/reasons/0",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 3,
+            "labelKey": "pl_back_colour",
+            "label": "Background Colour",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 3,
+            "displayLabel": "Background Colour",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Background Colour' for native index 3; preserve resource key 'pl_back_colour' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/60/reasons/1",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 15,
+            "labelKey": "nr_of_columns",
+            "label": "Number of Columns",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 15,
+            "displayLabel": "Number of Columns",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Number of Columns' for native index 15; preserve resource key 'nr_of_columns' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/60/reasons/2",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 16,
+            "labelKey": "ask_to_add",
+            "label": "Ask To Add If Not Present",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 16,
+            "displayLabel": "Ask To Add If Not Present",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Ask To Add If Not Present' for native index 16; preserve resource key 'ask_to_add' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/60/reasons/3",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 17,
+            "labelKey": "pl_widgetv2_separator",
+            "label": "Separator",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 17,
+            "displayLabel": "Separator",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Separator' for native index 17; preserve resource key 'pl_widgetv2_separator' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 426,
+      "nameKey": "an_wifi_net_control",
+      "nameLabel": "WiFi Net",
+      "helpToken": "wifi_control",
+      "category": {
+        "code": 80,
+        "key": "cn_net",
+        "label": "Net"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.wifi-net-control",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/86",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/61",
+      "reason": "Reviewed code 426 independently: apply the 2 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/61/reasons/0",
+          "fact": {
+            "kind": "nameKey-helpToken-drift",
+            "nameStem": "wifi_net_control",
+            "helpToken": "wifi_control"
+          },
+          "target": {
+            "stableId": "action.wifi-net-control",
+            "displayLabel": "WiFi Net",
+            "helpToken": "wifi_control"
+          },
+          "reason": "Keep code 426 and nameKey 'an_wifi_net_control' as identity; record distinct help token 'wifi_control' without treating its spelling as another capability or a semantic alias."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/61/reasons/1",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "WiFi Net"
+          },
+          "reason": "Display 'WiFi Net'; retain native label 'WiFi Net' and key 'an_wifi_net_control'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 469,
+      "nameKey": "an_set_keyboard",
+      "nameLabel": "Set Keyboard",
+      "helpToken": "set_keyboard",
+      "category": {
+        "code": 104,
+        "key": "cn_system",
+        "label": "System"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.set-keyboard",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/106",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/62",
+      "reason": "Reviewed code 469 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/62/reasons/0",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 0,
+            "labelKey": "an_keyboard",
+            "label": "Keyboard",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 0,
+            "displayLabel": "Keyboard",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Keyboard' for native index 0; preserve resource key 'an_keyboard' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 470,
+      "nameKey": "an_get_keyboard",
+      "nameLabel": "Get Keyboard Info",
+      "helpToken": "get_keyboard",
+      "category": {
+        "code": 104,
+        "key": "cn_system",
+        "label": "System"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.get-keyboard",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/107",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/63",
+      "reason": "Reviewed code 470 independently: apply the 2 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/63/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Get Keyboard Info"
+          },
+          "reason": "Display 'Get Keyboard Info'; retain native label 'Get Keyboard Info' and key 'an_get_keyboard'. Wording choice does not infer operation equivalence from either string."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/63/reasons/1",
+          "fact": {
+            "kind": "public-constant-nameKey-drift",
+            "publicConstant": "GET_KEYBOARDS",
+            "nameKey": "an_get_keyboard",
+            "note": "Plural public constant versus singular resource key; preserved verbatim."
+          },
+          "target": {
+            "displayLabel": "Get Keyboard Info",
+            "publicConstant": "GET_KEYBOARDS",
+            "nameKey": "an_get_keyboard"
+          },
+          "reason": "Keep 'GET_KEYBOARDS', 'an_get_keyboard' and display 'Get Keyboard Info' separately; plural constant wording does not establish result cardinality or a second identity."
+        }
+      ]
+    },
+    {
+      "code": 473,
+      "nameKey": "an_get_sunrise_sunset",
+      "nameLabel": "Get Sunrise/Sunset Times",
+      "helpToken": "get_sunrise_sunset",
+      "category": {
+        "code": 60,
+        "key": "pl_location",
+        "label": "Location"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.get-sunrise-sunset",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/108",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/64",
+      "reason": "Reviewed code 473 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/64/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Get Sunrise/Sunset Times"
+          },
+          "reason": "Display 'Get Sunrise/Sunset Times'; retain native label 'Get Sunrise/Sunset Times' and key 'an_get_sunrise_sunset'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 113,
+      "nameKey": "an_tether_wifi",
+      "nameLabel": "WiFi Tether (Hotspot)",
+      "helpToken": "tether_wifi",
+      "category": {
+        "code": 80,
+        "key": "cn_net",
+        "label": "Net"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.tether-wifi",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/4",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/65",
+      "reason": "Reviewed code 113 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/65/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "WiFi Tether (Hotspot)"
+          },
+          "reason": "Display 'WiFi Tether (Hotspot)'; retain native label 'WiFi Tether (Hotspot)' and key 'an_tether_wifi'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 474,
+      "nameKey": "an_java_code",
+      "nameLabel": "Java Code",
+      "helpToken": "java_code",
+      "category": {
+        "code": 35,
+        "key": "pl_code",
+        "label": "Code"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.java-code",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/109",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/66",
+      "reason": "Reviewed code 474 independently: apply the 2 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/66/reasons/0",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 1,
+            "labelKey": "an_return",
+            "label": "Return",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 1,
+            "displayLabel": "Return",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Return' for native index 1; preserve resource key 'an_return' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/66/reasons/1",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 2,
+            "labelKey": "pl_make_output_structure",
+            "label": "Structure Output (JSON, etc)",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 2,
+            "displayLabel": "Structure Output (JSON, etc)",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Structure Output (JSON, etc)' for native index 2; preserve resource key 'pl_make_output_structure' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 479,
+      "nameKey": "an_show_scene_v2",
+      "nameLabel": "Show Scene v2",
+      "helpToken": "show_scene_v2",
+      "category": {
+        "code": 103,
+        "key": "cn_scene_v2",
+        "label": "Scene V2"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.show-scene-v2",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/112",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/67",
+      "reason": "Reviewed code 479 independently: apply the 3 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/67/reasons/0",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 1,
+            "labelKey": "pl_name_or_json",
+            "label": "Name/JSON",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 1,
+            "displayLabel": "Name/JSON",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Name/JSON' for native index 1; preserve resource key 'pl_name_or_json' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/67/reasons/1",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 8,
+            "labelKey": "pl_blocking",
+            "label": "Blocking Overlay",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 8,
+            "displayLabel": "Blocking Overlay",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Blocking Overlay' for native index 8; preserve resource key 'pl_blocking' as provenance, not a value/type/default or historical-bug assertion."
+        },
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/67/reasons/2",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 15,
+            "labelKey": "pl_display_id",
+            "label": "Physical Display",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 15,
+            "displayLabel": "Physical Display",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Physical Display' for native index 15; preserve resource key 'pl_display_id' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 481,
+      "nameKey": "an_update_scene_v2",
+      "nameLabel": "Update Scene v2",
+      "helpToken": "update_scene_v2",
+      "category": {
+        "code": 103,
+        "key": "cn_scene_v2",
+        "label": "Scene V2"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.update-scene-v2",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/114",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/68",
+      "reason": "Reviewed code 481 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/68/reasons/0",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 5,
+            "labelKey": "pl_local_variable_passthrough_limit",
+            "label": "Limit Passthrough To",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 5,
+            "displayLabel": "Limit Passthrough To",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Limit Passthrough To' for native index 5; preserve resource key 'pl_local_variable_passthrough_limit' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 482,
+      "nameKey": "an_update_scene_v2_overlay",
+      "nameLabel": "Update Scene v2 Overlay",
+      "helpToken": "update_scene_v2_overlay",
+      "category": {
+        "code": 103,
+        "key": "cn_scene_v2",
+        "label": "Scene V2"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.update-scene-v2-overlay",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/115",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/69",
+      "reason": "Reviewed code 482 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/69/reasons/0",
+          "fact": {
+            "kind": "field-key-label-wording-drift",
+            "index": 5,
+            "labelKey": "pl_blocking",
+            "label": "Blocking Overlay",
+            "note": "Literal wording differs; not proof of a historical bug."
+          },
+          "target": {
+            "nativeIndex": 5,
+            "displayLabel": "Blocking Overlay",
+            "identityRule": "retain nativeIndex; never join by translated label"
+          },
+          "reason": "Use explicit field wording 'Blocking Overlay' for native index 5; preserve resource key 'pl_blocking' as provenance, not a value/type/default or historical-bug assertion."
+        }
+      ]
+    },
+    {
+      "code": 483,
+      "nameKey": "an_get_scene_v2_element_value",
+      "nameLabel": "Get Scene v2 Values",
+      "helpToken": "get_scene_v2_element_value",
+      "category": {
+        "code": 103,
+        "key": "cn_scene_v2",
+        "label": "Scene V2"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.get-scene-v2-element-value",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/116",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/70",
+      "reason": "Reviewed code 483 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/70/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Get Scene v2 Values"
+          },
+          "reason": "Display 'Get Scene v2 Values'; retain native label 'Get Scene v2 Values' and key 'an_get_scene_v2_element_value'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 485,
+      "nameKey": "an_execute_scene_v2_component_action",
+      "nameLabel": "Run Scene v2 Action",
+      "helpToken": "execute_scene_v2_component_action",
+      "category": {
+        "code": 103,
+        "key": "cn_scene_v2",
+        "label": "Scene V2"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.execute-scene-v2-component-action",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/118",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/71",
+      "reason": "Reviewed code 485 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/71/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Run Scene v2 Action"
+          },
+          "reason": "Display 'Run Scene v2 Action'; retain native label 'Run Scene v2 Action' and key 'an_execute_scene_v2_component_action'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 246,
+      "nameKey": "an_long_power",
+      "nameLabel": "Long Power Button",
+      "helpToken": null,
+      "category": {
+        "code": 55,
+        "key": "cn_input",
+        "label": "Input"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.long-power",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/10",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/72",
+      "reason": "Reviewed code 246 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/72/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Long Power Button"
+          },
+          "reason": "Display 'Long Power Button'; retain native label 'Long Power Button' and key 'an_long_power'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 244,
+      "nameKey": "an_toggle_app_dock",
+      "nameLabel": "Toggle Split Screen",
+      "helpToken": "toggle_app_dock",
+      "category": {
+        "code": 15,
+        "key": "cn_app",
+        "label": "App"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.toggle-app-dock",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/8",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/73",
+      "reason": "Reviewed code 244 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/73/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "Toggle Split Screen"
+          },
+          "reason": "Display 'Toggle Split Screen'; retain native label 'Toggle Split Screen' and key 'an_toggle_app_dock'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    },
+    {
+      "code": 219,
+      "nameKey": "an_quick_settings",
+      "nameLabel": "Quick Settings",
+      "helpToken": null,
+      "category": {
+        "code": 30,
+        "key": "cn_dialog",
+        "label": "Settings"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.quick-settings",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/7",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/74",
+      "reason": "Reviewed code 219 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/74/reasons/0",
+          "fact": {
+            "kind": "category-key-label-wording-drift",
+            "categoryKey": "cn_dialog",
+            "categoryLabel": "Settings"
+          },
+          "target": {
+            "displayLabel": "Settings",
+            "nativeCategoryCode": 30,
+            "membership": "unchanged"
+          },
+          "reason": "Show observed category label 'Settings' rather than mechanically translating key 'cn_dialog'; preserve category code 30 and membership. Any behavioral/category reclassification, especially cn_dialog, remains outside this wording decision."
+        }
+      ]
+    },
+    {
+      "code": 249,
+      "nameKey": "an_accessibility_take_screenshot",
+      "nameLabel": "System Screenshot",
+      "helpToken": null,
+      "category": {
+        "code": 55,
+        "key": "cn_input",
+        "label": "Input"
+      },
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "stableId": "action.accessibility-take-screenshot",
+      "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records/13",
+      "hintSource": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/75",
+      "reason": "Reviewed code 249 independently: apply the 1 wording/provenance decisions below; no field schema, runtime behavior, lifecycle or alias is inferred.",
+      "decisions": [
+        {
+          "decision": "rename",
+          "scope": "wording-and-identity-provenance-only",
+          "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename/75/reasons/0",
+          "fact": {
+            "kind": "label-nameKey-wording-drift",
+            "note": "Literal wording differs; no semantic alias or preferred naming inferred."
+          },
+          "target": {
+            "displayLabel": "System Screenshot"
+          },
+          "reason": "Display 'System Screenshot'; retain native label 'System Screenshot' and key 'an_accessibility_take_screenshot'. Wording choice does not infer operation equivalence from either string."
+        }
+      ]
+    }
+  ],
+  "contextFieldDecisions": [
+    {
+      "kind": "event",
+      "code": 2096,
+      "nameKey": "sn_sleeping",
+      "fieldIndex": 0,
+      "labelKey": "pl_output_variables",
+      "label": "Output Variables",
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "target": {
+        "stableId": "event.sleeping",
+        "fieldIdentity": "field-0",
+        "displayLabel": "Output Variables"
+      },
+      "reason": "Use actual event registry namespace for 'sn_sleeping' code 2096; field 0 displays 'Output Variables'. Retain raw key/index; misleading prefix cannot change registry kind. This does not decode provider values or outputs.",
+      "source": "docs/evidence/tasker-6.7.9-event-state-parameter-schema.json#/fields/146"
+    },
+    {
+      "kind": "event",
+      "code": 2096,
+      "nameKey": "sn_sleeping",
+      "fieldIndex": 1,
+      "labelKey": "pl_min_confidence",
+      "label": "Minimum Confidence",
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "target": {
+        "stableId": "event.sleeping",
+        "fieldIdentity": "field-1",
+        "displayLabel": "Minimum Confidence"
+      },
+      "reason": "Use actual event registry namespace for 'sn_sleeping' code 2096; field 1 displays 'Minimum Confidence'. Retain raw key/index; misleading prefix cannot change registry kind. This does not decode provider values or outputs.",
+      "source": "docs/evidence/tasker-6.7.9-event-state-parameter-schema.json#/fields/147"
+    },
+    {
+      "kind": "event",
+      "code": 2096,
+      "nameKey": "sn_sleeping",
+      "fieldIndex": 2,
+      "labelKey": "pl_max_light",
+      "label": "Maximum Light",
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "target": {
+        "stableId": "event.sleeping",
+        "fieldIdentity": "field-2",
+        "displayLabel": "Maximum Light"
+      },
+      "reason": "Use actual event registry namespace for 'sn_sleeping' code 2096; field 2 displays 'Maximum Light'. Retain raw key/index; misleading prefix cannot change registry kind. This does not decode provider values or outputs.",
+      "source": "docs/evidence/tasker-6.7.9-event-state-parameter-schema.json#/fields/148"
+    },
+    {
+      "kind": "event",
+      "code": 2096,
+      "nameKey": "sn_sleeping",
+      "fieldIndex": 3,
+      "labelKey": "pl_max_motion",
+      "label": "Maximum Motion",
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "target": {
+        "stableId": "event.sleeping",
+        "fieldIdentity": "field-3",
+        "displayLabel": "Maximum Motion"
+      },
+      "reason": "Use actual event registry namespace for 'sn_sleeping' code 2096; field 3 displays 'Maximum Motion'. Retain raw key/index; misleading prefix cannot change registry kind. This does not decode provider values or outputs.",
+      "source": "docs/evidence/tasker-6.7.9-event-state-parameter-schema.json#/fields/149"
+    },
+    {
+      "kind": "event",
+      "code": 2104,
+      "nameKey": "cn_scene_v2",
+      "fieldIndex": 0,
+      "labelKey": "pl_output_variables",
+      "label": "Output Variables",
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "target": {
+        "stableId": "event.scene-v2",
+        "fieldIdentity": "field-0",
+        "displayLabel": "Output Variables"
+      },
+      "reason": "Use actual event registry namespace for 'cn_scene_v2' code 2104; field 0 displays 'Output Variables'. Retain raw key/index; misleading prefix cannot change registry kind. This does not decode provider values or outputs.",
+      "source": "docs/evidence/tasker-6.7.9-event-state-parameter-schema.json#/fields/175"
+    },
+    {
+      "kind": "event",
+      "code": 2104,
+      "nameKey": "cn_scene_v2",
+      "fieldIndex": 1,
+      "labelKey": "pl_scene_name",
+      "label": "Scene Name",
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "target": {
+        "stableId": "event.scene-v2",
+        "fieldIdentity": "field-1",
+        "displayLabel": "Scene Name"
+      },
+      "reason": "Use actual event registry namespace for 'cn_scene_v2' code 2104; field 1 displays 'Scene Name'. Retain raw key/index; misleading prefix cannot change registry kind. This does not decode provider values or outputs.",
+      "source": "docs/evidence/tasker-6.7.9-event-state-parameter-schema.json#/fields/176"
+    },
+    {
+      "kind": "event",
+      "code": 2104,
+      "nameKey": "cn_scene_v2",
+      "fieldIndex": 2,
+      "labelKey": "pl_element_id",
+      "label": "Element ID",
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "target": {
+        "stableId": "event.scene-v2",
+        "fieldIdentity": "field-2",
+        "displayLabel": "Element ID"
+      },
+      "reason": "Use actual event registry namespace for 'cn_scene_v2' code 2104; field 2 displays 'Element ID'. Retain raw key/index; misleading prefix cannot change registry kind. This does not decode provider values or outputs.",
+      "source": "docs/evidence/tasker-6.7.9-event-state-parameter-schema.json#/fields/177"
+    },
+    {
+      "kind": "event",
+      "code": 2104,
+      "nameKey": "cn_scene_v2",
+      "fieldIndex": 3,
+      "labelKey": "pl_interaction_type",
+      "label": "Interaction Type",
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "target": {
+        "stableId": "event.scene-v2",
+        "fieldIdentity": "field-3",
+        "displayLabel": "Interaction Type"
+      },
+      "reason": "Use actual event registry namespace for 'cn_scene_v2' code 2104; field 3 displays 'Interaction Type'. Retain raw key/index; misleading prefix cannot change registry kind. This does not decode provider values or outputs.",
+      "source": "docs/evidence/tasker-6.7.9-event-state-parameter-schema.json#/fields/178"
+    },
+    {
+      "kind": "state",
+      "code": 190,
+      "nameKey": "en_any_sensor",
+      "fieldIndex": 0,
+      "labelKey": "pl_output_variables",
+      "label": "Output Variables",
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "target": {
+        "stableId": "state.any-sensor",
+        "fieldIdentity": "field-0",
+        "displayLabel": "Output Variables"
+      },
+      "reason": "Use actual state registry namespace for 'en_any_sensor' code 190; field 0 displays 'Output Variables'. Retain raw key/index; misleading prefix cannot change registry kind. This does not decode provider values or outputs.",
+      "source": "docs/evidence/tasker-6.7.9-event-state-parameter-schema.json#/fields/262"
+    },
+    {
+      "kind": "state",
+      "code": 190,
+      "nameKey": "en_any_sensor",
+      "fieldIndex": 1,
+      "labelKey": "pl_type",
+      "label": "Type",
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "target": {
+        "stableId": "state.any-sensor",
+        "fieldIdentity": "field-1",
+        "displayLabel": "Type"
+      },
+      "reason": "Use actual state registry namespace for 'en_any_sensor' code 190; field 1 displays 'Type'. Retain raw key/index; misleading prefix cannot change registry kind. This does not decode provider values or outputs.",
+      "source": "docs/evidence/tasker-6.7.9-event-state-parameter-schema.json#/fields/263"
+    },
+    {
+      "kind": "state",
+      "code": 190,
+      "nameKey": "en_any_sensor",
+      "fieldIndex": 2,
+      "labelKey": "pl_min_interval",
+      "label": "Interval (ms)",
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "target": {
+        "stableId": "state.any-sensor",
+        "fieldIdentity": "field-2",
+        "displayLabel": "Interval (ms)"
+      },
+      "reason": "Use actual state registry namespace for 'en_any_sensor' code 190; field 2 displays 'Interval (ms)'. Retain raw key/index; misleading prefix cannot change registry kind. This does not decode provider values or outputs.",
+      "source": "docs/evidence/tasker-6.7.9-event-state-parameter-schema.json#/fields/264"
+    },
+    {
+      "kind": "state",
+      "code": 190,
+      "nameKey": "en_any_sensor",
+      "fieldIndex": 3,
+      "labelKey": "pl_min_interval_type",
+      "label": "Interval Type (Check Help)",
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "target": {
+        "stableId": "state.any-sensor",
+        "fieldIdentity": "field-3",
+        "displayLabel": "Interval Type (Check Help)"
+      },
+      "reason": "Use actual state registry namespace for 'en_any_sensor' code 190; field 3 displays 'Interval Type (Check Help)'. Retain raw key/index; misleading prefix cannot change registry kind. This does not decode provider values or outputs.",
+      "source": "docs/evidence/tasker-6.7.9-event-state-parameter-schema.json#/fields/265"
+    },
+    {
+      "kind": "state",
+      "code": 190,
+      "nameKey": "en_any_sensor",
+      "fieldIndex": 4,
+      "labelKey": "convert_orientation",
+      "label": "Convert Orientation",
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "target": {
+        "stableId": "state.any-sensor",
+        "fieldIdentity": "field-4",
+        "displayLabel": "Convert Orientation"
+      },
+      "reason": "Use actual state registry namespace for 'en_any_sensor' code 190; field 4 displays 'Convert Orientation'. Retain raw key/index; misleading prefix cannot change registry kind. This does not decode provider values or outputs.",
+      "source": "docs/evidence/tasker-6.7.9-event-state-parameter-schema.json#/fields/266"
+    },
+    {
+      "kind": "state",
+      "code": 193,
+      "nameKey": "an_matter_light",
+      "fieldIndex": 0,
+      "labelKey": "pl_output_variables",
+      "label": "Output Variables",
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "target": {
+        "stableId": "state.matter-light",
+        "fieldIdentity": "field-0",
+        "displayLabel": "Output Variables"
+      },
+      "reason": "Use actual state registry namespace for 'an_matter_light' code 193; field 0 displays 'Output Variables'. Retain raw key/index; misleading prefix cannot change registry kind. This does not decode provider values or outputs.",
+      "source": "docs/evidence/tasker-6.7.9-event-state-parameter-schema.json#/fields/271"
+    },
+    {
+      "kind": "state",
+      "code": 193,
+      "nameKey": "an_matter_light",
+      "fieldIndex": 1,
+      "labelKey": "device_ids_or_names",
+      "label": "Device IDs/Names",
+      "decision": "rename",
+      "status": "decided",
+      "semanticAlias": false,
+      "target": {
+        "stableId": "state.matter-light",
+        "fieldIdentity": "field-1",
+        "displayLabel": "Device IDs/Names"
+      },
+      "reason": "Use actual state registry namespace for 'an_matter_light' code 193; field 1 displays 'Device IDs/Names'. Retain raw key/index; misleading prefix cannot change registry kind. This does not decode provider values or outputs.",
+      "source": "docs/evidence/tasker-6.7.9-event-state-parameter-schema.json#/fields/272"
+    }
+  ],
+  "semanticContradictions": [
+    {
+      "item": "task priority vs Test priority",
+      "decision": null,
+      "status": "blocked",
+      "reason": "Retain unresolved version-pinned evidence conflict; naming review cannot settle behavior.",
+      "source": "docs/evidence/tasker-6.7.9-b09-decision-audit.json#/unresolvedContradictions/0",
+      "requiredEvidence": "Version-pinned authorized UI/runtime or locale evidence for the specific contradiction; regex also requires terminable execution/cancellation proof."
+    },
+    {
+      "item": "Boolean operator prose count vs named operator list",
+      "decision": null,
+      "status": "blocked",
+      "reason": "Retain unresolved version-pinned evidence conflict; naming review cannot settle behavior.",
+      "source": "docs/evidence/tasker-6.7.9-b09-decision-audit.json#/unresolvedContradictions/1",
+      "requiredEvidence": "Version-pinned authorized UI/runtime or locale evidence for the specific contradiction; regex also requires terminable execution/cancellation proof."
+    },
+    {
+      "item": "legacy global-array event behavior vs newer release notes",
+      "decision": null,
+      "status": "blocked",
+      "reason": "Retain unresolved version-pinned evidence conflict; naming review cannot settle behavior.",
+      "source": "docs/evidence/tasker-6.7.9-b09-decision-audit.json#/unresolvedContradictions/2",
+      "requiredEvidence": "Version-pinned authorized UI/runtime or locale evidence for the specific contradiction; regex also requires terminable execution/cancellation proof."
+    },
+    {
+      "item": "%errmsg claims vs newer release notes",
+      "decision": null,
+      "status": "blocked",
+      "reason": "Retain unresolved version-pinned evidence conflict; naming review cannot settle behavior.",
+      "source": "docs/evidence/tasker-6.7.9-b09-decision-audit.json#/unresolvedContradictions/3",
+      "requiredEvidence": "Version-pinned authorized UI/runtime or locale evidence for the specific contradiction; regex also requires terminable execution/cancellation proof."
+    },
+    {
+      "item": "cn_dialog resource says Settings despite native category label/code conflict",
+      "decision": null,
+      "status": "blocked",
+      "reason": "A naming hint does not authorize semantic/category normalization; prior text explicitly leaves divergence pending A1.",
+      "source": "docs/evidence/tasker-6.7.9-b09-decision-audit.json#/unresolvedContradictions/4",
+      "requiredEvidence": "Version-pinned authorized UI/runtime or locale evidence for the specific contradiction; regex also requires terminable execution/cancellation proof."
+    },
+    {
+      "item": "guide says empty glob matches all; pinned APK matcher returns false",
+      "decision": "adopt",
+      "status": "decided-with-existing-scope",
+      "reason": "Other locales and broader operator compatibility remain unclosed.",
+      "source": "docs/evidence/tasker-6.7.9-b09-decision-audit.json#/unresolvedContradictions/5",
+      "requiredEvidence": "Other locales and broader operator compatibility remain unclosed."
+    },
+    {
+      "item": "guide describes whole-pattern uppercase sensitivity; pinned matcher applies case per alternative",
+      "decision": "adopt",
+      "status": "decided-with-existing-scope",
+      "reason": "Other locale defaults and all contexts remain unclosed.",
+      "source": "docs/evidence/tasker-6.7.9-b09-decision-audit.json#/unresolvedContradictions/6",
+      "requiredEvidence": "Other locale defaults and all contexts remain unclosed."
+    },
+    {
+      "item": "native Label form trims / empty-to-null while XML read can retain explicit empty",
+      "decision": null,
+      "status": "blocked",
+      "reason": "Canonical value-preservation is proposed, but the ledger calls the compatibility divergence a candidate, not a final A1 decision.",
+      "source": "docs/evidence/tasker-6.7.9-b09-decision-audit.json#/unresolvedContradictions/7",
+      "requiredEvidence": "Version-pinned authorized UI/runtime or locale evidence for the specific contradiction; regex also requires terminable execution/cancellation proof."
+    },
+    {
+      "item": "Tasker regex search grammar and safe execution limits",
+      "decision": null,
+      "status": "blocked",
+      "reason": "Static method evidence confirms Matcher.find and PatternSyntaxException handling only; no resource budget/timeout contract is proven.",
+      "source": "docs/evidence/tasker-6.7.9-b09-decision-audit.json#/unresolvedContradictions/8",
+      "requiredEvidence": "Version-pinned authorized UI/runtime or locale evidence for the specific contradiction; regex also requires terminable execution/cancellation proof."
+    },
+    {
+      "item": "sentinel UI initial value vs persisted/event/state value",
+      "decision": "diverge",
+      "status": "decided-with-existing-scope",
+      "reason": "Per-field source defaults and save/reopen evidence remain part of B03/B04, not closed by this audit.",
+      "source": "docs/evidence/tasker-6.7.9-b09-decision-audit.json#/unresolvedContradictions/9",
+      "requiredEvidence": "Per-field source defaults and save/reopen evidence remain part of B03/B04, not closed by this audit."
+    }
+  ],
+  "summary": {
+    "modernNamingDecided": 76,
+    "contextFieldNamingDecided": 15,
+    "semanticBlocked": 7,
+    "b09FullyClosed": false
+  },
+  "validation": {
+    "script": "validate_b09_reviewed_decisions.py",
+    "scope": "Artifact structure, coverage, source facts/pointers and decision vocabulary only; no Android/product execution"
+  }
+}

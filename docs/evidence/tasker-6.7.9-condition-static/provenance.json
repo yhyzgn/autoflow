@@ -1,0 +1,50 @@
+{
+  "taskerVersion": "6.7.9",
+  "officialApk": {
+    "source": "https://tasker.joaoapps.com/releases/playstore/Tasker.6.7.9.apk",
+    "observedLocalPath": "/tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+    "sha256": "4b8122b77b2ab5ce2476764f28b5778fd452ddd28a4331ce646e7649ce35aa06"
+  },
+  "acquisition": "Read-only installed Android SDK apkanalyzer dex code, scoped to named expression/condition methods and the regex compiler helper; aapt2 resource-table output scoped to the two resource IDs used by Expr.a; no APK modification or whole-APK decompilation.",
+  "scope": "Pinned DEX control-flow evidence, not native UI acceptance, task execution, Android regex-engine execution, XML numeric-code mapping, or complete parameter schemas.",
+  "methods": {
+    "net.dinglisch.android.taskerm.r1": ["c(Landroid/content/Context;ZLnet/dinglisch/android/taskerm/Expr$Op;Lnet/dinglisch/android/taskerm/wp;Landroid/os/Bundle;Ljava/lang/String;)Z", "l(Ljava/lang/String;)Ljava/lang/String;"],
+    "net.dinglisch.android.taskerm.Expr": ["a(Landroid/content/res/Resources;Ljava/lang/String;)Ljava/lang/String;", "b(Landroid/content/res/Resources;ZLnet/dinglisch/android/taskerm/Expr$Op;Ljava/lang/String;Ljava/lang/String;)Z", "h(Ljava/lang/String;Ljava/lang/String;)Z", "i(Ljava/lang/String;Ljava/lang/String;)Lnet/dinglisch/android/taskerm/Expr$a;", "k(Ljava/lang/String;Ljava/lang/String;Z)Lnet/dinglisch/android/taskerm/Expr$a;", "l(Ljava/lang/String;Ljava/lang/String;)Z", "m(Ljava/lang/String;Ljava/lang/String;)Z"],
+    "net.dinglisch.android.taskerm.Expr$a": ["<init>()V"],
+    "com.joaomgcd.taskerm.util.fb": ["<clinit>()V", "a(Ljava/lang/String;)Ljava/util/regex/Pattern;", "b(Ljava/lang/String;I)Ljava/util/regex/Pattern;", "c(Ljava/lang/String;IILjava/lang/Object;)Ljava/util/regex/Pattern;"]
+  },
+  "reproduction": "apkanalyzer dex code --class <class> --method '<DEX method signature>' <official APK>; full proprietary excerpts are private research artifacts, not published repository evidence.",
+  "privateResearchDirectory": "/tmp/takt-tasker-reference/condition-static",
+  "privateArtifactHashes": {
+    "condition-dispatch.smali.txt": "9b633eb7993f76b27c8e37d7338bebd37458de3414232975e0da450fb79e76eb",
+    "simple-match.smali.txt": "e1372e5c5ea766ac7d7fce44f4763978bcab8077325b7d265effab294a08bbf4",
+    "regex-match.smali.txt": "0dc09ab0e4d25f819b69cd6021de9be8adb2604decf6a921b9145235cab03612"
+  },
+  "minimalInstructionFacts": [
+    "Expr.l: const/4 v0, 0x0; invoke-static {p0,p1,v0}, Expr.k(String,String,boolean)",
+    "Expr.k: String.toLowerCase(); flags 0x22 or 0x20; Matcher.matches() for find=false",
+    "Expr.i: fb.a(String); Matcher.find(); catch PatternSyntaxException",
+    "fb default compiler flags: 0; wildcard characters: U+002A and U+002B"
+  ],
+  "behaviorContract": "../../TASKER_PARITY.md#pinned-glob-condition-path-matches--not_matches",
+  "conditionValueAliasFacts": {
+    "resourceReproduction": "aapt2 dump resources <official APK>; retain only resource 0x7f131cdf and resource 0x7f131ce0 entries",
+    "englishFallbackResources": [
+      {"id": "0x7f131ce0", "name": "string/word_on", "defaultValue": "On"},
+      {"id": "0x7f131cdf", "name": "string/word_off", "defaultValue": "Off"}
+    ],
+    "comparison": "Case-sensitive String.equals; no trimming or equalsIgnoreCase.",
+    "adapter": "For a nonempty entire RHS: if RHS is not exactly on and equals the localized word_on value, append /on; otherwise if RHS is not exactly off and equals localized word_off, append /off; otherwise return RHS unchanged. No branch inspection or leading-inversion removal precedes this test.",
+    "dispatch": "Both Expr.b Matches and NotMatches call Expr.a(Resources,RHS) before Expr.l/Expr.k; literal-origin RHS is not exempt. EqualsString and NotEqualsString do not use this adapter.",
+    "englishResults": {"On": "On/on", "Off": "Off/off"},
+    "boundary": "Pinned APK static method/resource facts, not native execution evidence or implementation of every locale's resource aliases."
+  },
+  "platformBackendEvidence": {
+    "androidPattern": "https://android.googlesource.com/platform/libcore/+/refs/heads/master/ojluni/src/main/java/java/util/regex/Pattern.java",
+    "icuFullFold": "https://unicode-org.github.io/icu/userguide/strings/regexp.html#case-insensitive-matching",
+    "minimalReferences": ["Pattern.compile(): LITERAL quotes input; PatternNative.create receives supported ICU flags", "ICU4C regex backend documented since API10", "ICU literal strings use full folding; composition boundaries cannot split a target folding expansion"],
+    "boundary": "Primary source/backend contract, not execution on API26/API35 or a Tasker task run."
+  },
+  "nativeTasksExecuted": [],
+  "nativeUiOrDeviceChanges": []
+}

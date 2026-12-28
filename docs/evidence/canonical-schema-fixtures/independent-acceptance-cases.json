@@ -1,0 +1,73 @@
+{
+  "contract": "CANONICAL_SCHEMA_DESIGN sections 2.4, 5.1-5.4, 6.1-6.2; B10-B12",
+  "purpose": "Reusable acceptance inputs and observable outcomes, not execution evidence or freeze approval",
+  "executionStatus": "NOT_EXECUTED",
+  "executionGate": "Await final CanonicalClosure implementation and explicit targeted Android execution instruction; no tests or builds have been run for these cases",
+  "deviceScope": "Owned emulator-5562 only; do not modify Tasker UI or task data",
+  "cases": [
+    {
+      "id": "strict-json-keys",
+      "inputs": ["Repeat schemaVersion with conflicting versions", "Repeat params.seconds", "Repeat one key using its Unicode-escaped equivalent", "Repeat key inside extension configuration and nested structured object"],
+      "expect": "Reject original JSON before map decoding; generic error does not echo supplied secret sentinel"
+    },
+    {
+      "id": "closed-spec-validation",
+      "inputs": ["Known action field with wrong value type", "Missing required field", "Unknown field in project properties, context params, scene component or modifier properties, extension configuration/resultContract/updateContract", "Unknown enum member", "Out-of-domain integer/default", "Template where only literal binding is declared", "Unsupported nested payload/Bundle tag"],
+      "expect": "Reject by exact kind/id/specVersion and declared concrete value schema, including nested values; do not silently accept arbitrary typed maps"
+    },
+    {
+      "id": "strict-version-identity",
+      "inputs": ["Unknown envelope/graph/specSchemaVersion", "Unknown node type or wrong spec kind", "Two valid revisions of same spec ID", "Duplicate task/project/profile/data/scene/extension/run/node/context/component ID", "Duplicate task sourceId or displayOrder"],
+      "expect": "Unknown versions/kinds and ambiguous identities reject; two declared spec revisions resolve by full identity rather than ID-only lookup"
+    },
+    {
+      "id": "graph-reference-closure",
+      "inputs": ["Dangling enter/exit task", "Dangling project membership", "Dangling output binding", "Nested ReferenceValue to nonexistent or wrong-kind object", "Scene event with missing task", "Unknown component/modifier type", "Context family/triggerMode/schedule mismatch", "Reference cycle or excessive depth"],
+      "expect": "Reject complete graph before persistence; no unknown-prefix bypass and no executable unsupported node"
+    },
+    {
+      "id": "explicit-presence-values",
+      "inputs": ["Typed unset", "Typed null", "Empty string", "False", "Integer zero", "Empty array/object", "Hidden field with nondefault value", "Explicit empty label versus null", "Guard hidden RHS"],
+      "expect": "Encode/decode preserves each distinct value; no default fill, trim, hidden-value deletion or unset/null conversion"
+    },
+    {
+      "id": "redaction-all-paths",
+      "inputs": ["Unique sentinel in HTTP URL/body, notification title/body and variable values", "Sentinel in guard operands, labels, names/descriptions and run/step messages", "SECRET declared by spec but instance marked PUBLIC", "Secret default in embedded spec", "Secret hidden field in nested branch, component slot/modifier, extension configuration/result/update and structured value"],
+      "expect": "Default redacted export contains no sentinel, enumerates unambiguous escaped manifest paths, remains explicitly non-restorable; include-secrets export preserves originals; shared default omits private runs"
+    },
+    {
+      "id": "v2-v3-projection",
+      "inputs": ["Every existing valid v2 golden", "All triggers/actions/guard connectors and nested branches", "HTTP empty and nonempty saveAs", "V3-only node label/continue/output bindings, task/profile policies and extra metadata", "Literal string containing ${name} versus template of same text"],
+      "expect": "v2 to v3 to v2 reproduces existing golden bytes without opaque source snapshots; v3-only fields reject downgrade rather than disappear; literal does not become executable interpolation"
+    },
+    {
+      "id": "import-activation-transaction",
+      "inputs": ["Enabled and disabled source tasks with exact precision requested", "Reimport same package", "Process restart", "Re-export while held", "Ordinary edit/manual run", "Explicit user activation confirmation", "Delete imported task"],
+      "expect": "Remap all IDs/references atomically; preserve requested enabled/precision separately from persisted importHold; no scheduling while held; only explicit confirmation releases hold; false requested stays false; delete removes intent/hold; re-export preserves requested values"
+    },
+    {
+      "id": "atomic-import-failures",
+      "inputs": ["Malformed/invalid graph", "Aggregate storage budget exceeded", "Serialization failure", "Injected write failure after startWrite", "Injected failure before atomic finish"],
+      "expect": "Original workspace.json bytes and loaded current state remain unchanged; restart recovers original; revisions/alarms/pending tickets unchanged; no scheduler/provider/network/notification execution; error is safe. A size rejection alone does not prove disk I/O recovery. Use test-owned files only."
+    },
+    {
+      "id": "android-xml-authentic-positive",
+      "fixture": "../tasker-6.7.9-native-closure/NativeWaitMinimal.tsk.xml",
+      "provenance": "../tasker-6.7.9-native-closure/minimal-wait-provenance.json",
+      "sha256": "1fa3ed5b16f3a7c408af405b82c10dcd1c9b59b5748d5b82fe9e222ad534fff2",
+      "expect": "On Android API30 actual SAX provider, exact authentic bytes map to one manual disabled held copy containing Wait(1); only declared metadata omissions; no execution or Tasker UI changes"
+    },
+    {
+      "id": "android-xml-authentic-loss",
+      "fixture": "../tasker-6.7.9-native-closure/NativeRepresentative.tsk.xml",
+      "provenance": "../tasker-6.7.9-native-closure/representative-provenance.json",
+      "sha256": "799338ab95c03ee89344b47c35b1900931043e6b18e000334a139d4be416c15c",
+      "expect": "Path-specific blocking losses for unsupported Wait common fields, Notify 523 and Launch App 20; whole import leaves snapshot unchanged, never silently drops unsupported actions"
+    },
+    {
+      "id": "android-xml-security",
+      "inputs": ["Plain DOCTYPE without entity", "Internal entity", "External file entity to test-owned sentinel file", "External HTTP entity and external parameter DTD", "Oversized/deep/node-heavy XML", "Duplicate Task ID", "Unknown attributes/nested children in known metadata"],
+      "expect": "Reject DTD/entities before file/network resolution; errors do not expose sentinel/location; bounded parsing rejects limits; ambiguous or unsupported structures reject or produce blocking path report; safe authentic positive still succeeds"
+    }
+  ]
+}

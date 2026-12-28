@@ -1,0 +1,117 @@
+{
+  "evidenceVersion": "tasker-6.7.9",
+  "schemaVersion": 1,
+  "blocker": "B07",
+  "status": "partially_advanced_not_closed",
+  "pinnedArtifact": {"product": "Tasker", "version": "6.7.9", "sha256": "4b8122b77b2ab5ce2476764f28b5778fd452ddd28a4331ce646e7649ce35aa06", "minSdk": 27, "targetSdk": 36},
+  "apiFloorDistinction": {
+    "tasker": "The inspected Tasker APK is minSdk 27 / targetSdk 36. It cannot establish Tasker behavior or requirements on API 26, and global manifest metadata cannot be assigned to each action.",
+    "takt": "Takt app declares minSdk 26, compileSdk 36 and targetSdk 36. This is the project floor, not proof that every capability works on API 26.",
+    "source": "Tasker metadata: docs/TASKER_PARITY.md#1-version-and-android-floor-evidence; Takt: app/build.gradle.kts:8-20"
+  },
+  "capabilities": [
+    {
+      "owner": "Takt current baseline",
+      "capability": "Notify action",
+      "providerOrApi": ["NotificationManager", "NotificationChannel", "Notification.Builder"],
+      "apiEvidence": ["NotificationChannel use is in the API26+ app floor", "POST_NOTIFICATIONS is checked at API 33+"],
+      "permissionsAndAccess": ["Manifest declares POST_NOTIFICATIONS", "Runtime permission is required by this implementation on API 33+", "Notifications must be enabled and the channel importance must not be NONE"],
+      "observableUnavailable": "Throws when notifications are disabled, channel is blocked, or API33+ permission is missing.",
+      "unknown": ["Device/runtime acceptance across API26-36", "OEM-specific notification behavior"]
+    },
+    {
+      "owner": "Takt current baseline",
+      "capability": "Vibrate action",
+      "providerOrApi": ["Vibrator", "VibrationEffect.createOneShot"],
+      "apiEvidence": ["The app minSdk is 26; the call is not guarded below that floor."],
+      "permissionsAndAccess": ["Manifest declares android.permission.VIBRATE", "Device must report hasVibrator()"],
+      "observableUnavailable": "Throws when the device has no vibrator.",
+      "unknown": ["OEM/device vibration behavior and hardware acceptance"]
+    },
+    {
+      "owner": "Takt current baseline",
+      "capability": "HTTP request action",
+      "providerOrApi": ["HttpsURLConnection"],
+      "apiEvidence": ["HTTPS-only URI validation; redirects disabled; IO is cancellable with disconnect/timeout handling."],
+      "permissionsAndAccess": ["Manifest declares android.permission.INTERNET", "Manifest also declares ACCESS_NETWORK_STATE; that permission is used by the separate Wi-Fi admission check"],
+      "observableUnavailable": "Invalid/non-HTTPS URLs, HTTP errors, oversized payloads and connection failures become action failures; cancellation propagates.",
+      "unknown": ["Per-device network, certificate and background-execution behavior"]
+    },
+    {
+      "owner": "Takt current baseline",
+      "capability": "Wi-Fi admission condition",
+      "providerOrApi": ["ConnectivityManager.activeNetwork", "NetworkCapabilities.TRANSPORT_WIFI"],
+      "apiEvidence": ["The worker samples active network capabilities at run start."],
+      "permissionsAndAccess": ["Manifest declares android.permission.ACCESS_NETWORK_STATE"],
+      "observableUnavailable": "If active network does not expose Wi-Fi transport, the run is recorded skipped before actions.",
+      "unknown": ["Vendor-specific transport reporting and broader Wi-Fi matching semantics"]
+    },
+    {
+      "owner": "Takt current baseline",
+      "capability": "Wait / SetVariable / Branch",
+      "providerOrApi": ["kotlinx.coroutines.delay", "WorkflowEngine"],
+      "apiEvidence": ["Wait is a coroutine delay; SetVariable and Branch execute in core, not a platform driver."],
+      "permissionsAndAccess": [],
+      "observableUnavailable": "Wait bounds are validated; undefined Branch variables and execution errors fail the action/task; cancellation propagates.",
+      "unknown": ["This is not a Tasker-permission or API compatibility declaration; no per-device parity claim."]
+    },
+    {
+      "owner": "Takt current baseline",
+      "capability": "Exact, inexact and expedited scheduling",
+      "providerOrApi": ["AlarmManager.setExactAndAllowWhileIdle", "AlarmManager.setAndAllowWhileIdle", "WorkManager"],
+      "apiEvidence": ["canUseExact returns true below API31 and checks canScheduleExactAlarms at API31+", "Expedited WorkManager requests are used only at API31+ and fall back to non-expedited work when quota is unavailable"],
+      "permissionsAndAccess": ["Manifest declares SCHEDULE_EXACT_ALARM; API31+ exact requests fail clearly without special access"],
+      "observableUnavailable": "Exact scheduling rejects when access is unavailable; inexact scheduling uses setAndAllowWhileIdle. Alarm dispatch enqueues WorkManager work, so an exact alarm does not mean immediate worker execution.",
+      "unknown": ["API26-30 device/OEM delivery variation", "API31+ user grant/revocation/device acceptance", "all background-start interactions"]
+    },
+    {
+      "owner": "Takt current baseline",
+      "capability": "Boot/time/timezone recovery",
+      "providerOrApi": ["SystemEventReceiver", "BOOT_COMPLETED", "MY_PACKAGE_REPLACED", "TIME_SET", "TIMEZONE_CHANGED", "ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED"],
+      "apiEvidence": ["Manifest receiver and actions are explicit; matching events reschedule clocks and restore power monitoring."],
+      "permissionsAndAccess": ["Manifest declares RECEIVE_BOOT_COMPLETED", "Exact-alarm permission-state broadcasts are handled for rescheduling"],
+      "observableUnavailable": "Receiver work is guarded and bounded to eight seconds; no device test is claimed here.",
+      "unknown": ["OEM boot policy and real reboot/revocation acceptance"]
+    },
+    {
+      "owner": "Takt current baseline",
+      "capability": "Charging connected/disconnected monitoring",
+      "providerOrApi": ["PowerMonitorService foreground service", "ACTION_POWER_CONNECTED", "ACTION_POWER_DISCONNECTED", "dynamic BroadcastReceiver"],
+      "apiEvidence": ["Receiver registration uses RECEIVER_NOT_EXPORTED at API33+", "Foreground-service type SPECIAL_USE is passed at API34+", "Manifest declares special-use service subtype"],
+      "permissionsAndAccess": ["Manifest declares FOREGROUND_SERVICE and FOREGROUND_SERVICE_SPECIAL_USE", "Power-monitor start checks notificationsVisible and maintains an ongoing notification"],
+      "observableUnavailable": "If notification access/channel is disabled or service setup fails, the monitor reports failure and stops.",
+      "unknown": ["API31+ background-start eligibility for every caller", "OEM service survival and device acceptance", "additional current platform policy beyond these source guards"]
+    },
+    {
+      "owner": "Tasker 6.7.9 per-capability baseline",
+      "capability": "All 431 action and 91 event / 52 state records",
+      "providerOrApi": [],
+      "apiEvidence": ["APK-level minSdk 27 / targetSdk 36 only; the parity map lists broad requirement categories but no complete per-capability matrix was recovered in the inspected evidence."],
+      "permissionsAndAccess": [],
+      "observableUnavailable": null,
+      "unknown": ["Per-action API floors and guarded calls", "manifest/runtime permissions", "special roles/access/settings", "helper/plugin/root/ADB/Shizuku requirements", "hardware/provider constraints", "background restrictions/fallbacks", "device-specific support state"],
+      "explicitLimit": "Do not promote APK global manifest presence, help labels, action names, or generic API-category examples into per-capability requirements."
+    }
+  ],
+  "evidenceSources": [
+    "docs/TASKER_PARITY.md#1-version-and-android-floor-evidence",
+    "docs/TASKER_PARITY.md#I-Android-API-floor-and-conditional-capability-matrix",
+    "app/build.gradle.kts:8-20",
+    "app/src/main/AndroidManifest.xml:3-48",
+    "app/src/main/kotlin/dev/neo/takt/runtime/AndroidScheduler.kt:19-71",
+    "app/src/main/kotlin/dev/neo/takt/runtime/Receivers.kt:31-59",
+    "app/src/main/kotlin/dev/neo/takt/runtime/PowerMonitorService.kt:57-106",
+    "app/src/main/kotlin/dev/neo/takt/runtime/PlatformDriver.kt:30-71,74-140",
+    "app/src/main/kotlin/dev/neo/takt/runtime/AutomationWorker.kt:24-95",
+    "core/src/main/kotlin/dev/neo/takt/core/WorkflowEngine.kt:15-70"
+  ],
+  "sourceAnchors": [
+    "AndroidScheduler.canUseExact(), schedule(), enqueue()",
+    "PowerMonitorService.onStartCommand() and receiver registration",
+    "SystemEventReceiver.onReceive()",
+    "PlatformDriver.notify(), execute(), request()",
+    "AutomationWorker.doWork() and unmetCondition()"
+  ],
+  "remainingForB07": ["Tasker per-capability requirement mapping", "Takt unimplemented families and full API26/35 conditional matrix", "runtime/device proof for granted, denied, revoked and unsupported states"],
+  "fullyClosed": false
+}

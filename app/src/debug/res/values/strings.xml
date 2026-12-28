@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">简流 Dev</string>
+    <string name="tile_wireless_adb">简流调试无线</string>
+</resources>

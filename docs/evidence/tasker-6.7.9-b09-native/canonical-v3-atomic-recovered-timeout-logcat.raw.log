@@ -1,0 +1,210 @@
+--------- beginning of system
+12-03 16:50:17.765 13878 13878 I PackageManagerTiming: loadFallbacks
+--------- beginning of main
+12-03 16:50:17.766 13878 13878 D FallbackCategoryProvider: Found 387 fallback categories
+12-03 16:50:17.766 13878 13878 D PackageManagerTiming: loadFallbacks took to complete: 1ms
+12-03 16:50:17.766 13878 13878 I PackageManagerTiming: read user settings
+12-03 16:50:17.766 13878 13878 E PackageManager: Error reading settings: org.xmlpull.v1.XmlPullParserException: unterminated entity ref (position:TEXT @1:74 in java.io.InputStreamReader@1a30dd9) 
+12-03 16:50:17.766 13878 13878 E PackageManager: Error reading package manager settings
+12-03 16:50:17.766 13878 13878 E PackageManager: org.xmlpull.v1.XmlPullParserException: unterminated entity ref (position:TEXT @1:74 in java.io.InputStreamReader@1a30dd9) 
+12-03 16:50:17.766 13878 13878 E PackageManager: 	at com.android.org.kxml2.io.KXmlParser.readEntity(KXmlParser.java:1220)
+12-03 16:50:17.766 13878 13878 E PackageManager: 	at com.android.org.kxml2.io.KXmlParser.readValue(KXmlParser.java:1402)
+12-03 16:50:17.766 13878 13878 E PackageManager: 	at com.android.org.kxml2.io.KXmlParser.next(KXmlParser.java:393)
+12-03 16:50:17.766 13878 13878 E PackageManager: 	at com.android.org.kxml2.io.KXmlParser.next(KXmlParser.java:313)
+12-03 16:50:17.766 13878 13878 E PackageManager: 	at com.android.server.pm.Settings.readLPw(Settings.java:3017)
+12-03 16:50:17.766 13878 13878 E PackageManager: 	at com.android.server.pm.PackageManagerService.<init>(PackageManagerService.java:2994)
+12-03 16:50:17.766 13878 13878 E PackageManager: 	at com.android.server.pm.PackageManagerService.main(PackageManagerService.java:2601)
+12-03 16:50:17.766 13878 13878 E PackageManager: 	at com.android.server.SystemServer.startBootstrapServices(SystemServer.java:851)
+12-03 16:50:17.766 13878 13878 E PackageManager: 	at com.android.server.SystemServer.run(SystemServer.java:590)
+12-03 16:50:17.766 13878 13878 E PackageManager: 	at com.android.server.SystemServer.main(SystemServer.java:408)
+12-03 16:50:17.766 13878 13878 E PackageManager: 	at java.lang.reflect.Method.invoke(Native Method)
+12-03 16:50:17.766 13878 13878 E PackageManager: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-03 16:50:17.766 13878 13878 E PackageManager: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:925)
+12-03 16:50:17.767 13878 13878 E PackageManager: Error reading stopped packages: org.xmlpull.v1.XmlPullParserException: Unexpected token (position:TEXT x���_�������B�...@1:36 in java.io.InputStreamReader@5e2ebaa) 
+12-03 16:50:17.767 13878 13878 E PackageManager: Error reading package manager stopped packages
+12-03 16:50:17.767 13878 13878 E PackageManager: org.xmlpull.v1.XmlPullParserException: Unexpected token (position:TEXT x���_�������B�...@1:36 in java.io.InputStreamReader@5e2ebaa) 
+12-03 16:50:17.767 13878 13878 E PackageManager: 	at com.android.org.kxml2.io.KXmlParser.next(KXmlParser.java:432)
+12-03 16:50:17.767 13878 13878 E PackageManager: 	at com.android.org.kxml2.io.KXmlParser.next(KXmlParser.java:313)
+12-03 16:50:17.767 13878 13878 E PackageManager: 	at com.android.server.pm.Settings.readPackageRestrictionsLPr(Settings.java:1621)
+12-03 16:50:17.767 13878 13878 E PackageManager: 	at com.android.server.pm.Settings.readLPw(Settings.java:3182)
+12-03 16:50:17.767 13878 13878 E PackageManager: 	at com.android.server.pm.PackageManagerService.<init>(PackageManagerService.java:2994)
+12-03 16:50:17.767 13878 13878 E PackageManager: 	at com.android.server.pm.PackageManagerService.main(PackageManagerService.java:2601)
+12-03 16:50:17.767 13878 13878 E PackageManager: 	at com.android.server.SystemServer.startBootstrapServices(SystemServer.java:851)
+12-03 16:50:17.767 13878 13878 E PackageManager: 	at com.android.server.SystemServer.run(SystemServer.java:590)
+12-03 16:50:17.767 13878 13878 E PackageManager: 	at com.android.server.SystemServer.main(SystemServer.java:408)
+12-03 16:50:17.767 13878 13878 E PackageManager: 	at java.lang.reflect.Method.invoke(Native Method)
+12-03 16:50:17.767 13878 13878 E PackageManager: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-03 16:50:17.767 13878 13878 E PackageManager: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:925)
+12-03 16:50:17.767 13878 13878 I Watchdog: Resuming HandlerChecker: main thread for reason: packagemanagermain. Pause count: 0
+12-03 16:50:17.767 13878 13878 E System  : ******************************************
+12-03 16:50:17.767 13878 13878 E System  : ************ Failure starting system services
+12-03 16:50:17.767 13878 13878 E System  : java.lang.IllegalStateException: Failed to read runtime-permissions.xml: /data/misc_de/0/apexdata/com.android.permission/runtime-permissions.xml
+12-03 16:50:17.767 13878 13878 E System  : 	at com.android.permission.persistence.RuntimePermissionsPersistenceImpl.readForUser(RuntimePermissionsPersistenceImpl.java:80)
+12-03 16:50:17.767 13878 13878 E System  : 	at com.android.server.pm.Settings$RuntimePermissionPersistence.readStateForUserSyncLPr(Settings.java:5563)
+12-03 16:50:17.767 13878 13878 E System  : 	at com.android.server.pm.Settings.readLPw(Settings.java:3187)
+12-03 16:50:17.767 13878 13878 E System  : 	at com.android.server.pm.PackageManagerService.<init>(PackageManagerService.java:2994)
+12-03 16:50:17.767 13878 13878 E System  : 	at com.android.server.pm.PackageManagerService.main(PackageManagerService.java:2601)
+12-03 16:50:17.767 13878 13878 E System  : 	at com.android.server.SystemServer.startBootstrapServices(SystemServer.java:851)
+12-03 16:50:17.767 13878 13878 E System  : 	at com.android.server.SystemServer.run(SystemServer.java:590)
+12-03 16:50:17.767 13878 13878 E System  : 	at com.android.server.SystemServer.main(SystemServer.java:408)
+12-03 16:50:17.767 13878 13878 E System  : 	at java.lang.reflect.Method.invoke(Native Method)
+12-03 16:50:17.767 13878 13878 E System  : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-03 16:50:17.767 13878 13878 E System  : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:925)
+12-03 16:50:17.767 13878 13878 E System  : Caused by: org.xmlpull.v1.XmlPullParserException: Unexpected token (position:TEXT .-'2�Q�#�U]jltʈ̶...@1:87 in java.io.InputStreamReader@aee8e77) 
+12-03 16:50:17.767 13878 13878 E System  : 	at com.android.org.kxml2.io.KXmlParser.next(KXmlParser.java:432)
+12-03 16:50:17.767 13878 13878 E System  : 	at com.android.org.kxml2.io.KXmlParser.next(KXmlParser.java:313)
+12-03 16:50:17.767 13878 13878 E System  : 	at com.android.permission.persistence.RuntimePermissionsPersistenceImpl.parseXml(RuntimePermissionsPersistenceImpl.java:90)
+12-03 16:50:17.767 13878 13878 E System  : 	at com.android.permission.persistence.RuntimePermissionsPersistenceImpl.readForUser(RuntimePermissionsPersistenceImpl.java:75)
+12-03 16:50:17.767 13878 13878 E System  : 	... 10 more
+12-03 16:50:17.767 13878 13878 D SystemServerTiming: StartPackageManagerService took to complete: 11ms
+12-03 16:50:17.767 13878 13878 E Zygote  : System zygote died with exception
+12-03 16:50:17.767 13878 13878 E Zygote  : java.lang.IllegalStateException: Failed to read runtime-permissions.xml: /data/misc_de/0/apexdata/com.android.permission/runtime-permissions.xml
+12-03 16:50:17.767 13878 13878 E Zygote  : 	at com.android.permission.persistence.RuntimePermissionsPersistenceImpl.readForUser(RuntimePermissionsPersistenceImpl.java:80)
+12-03 16:50:17.767 13878 13878 E Zygote  : 	at com.android.server.pm.Settings$RuntimePermissionPersistence.readStateForUserSyncLPr(Settings.java:5563)
+12-03 16:50:17.767 13878 13878 E Zygote  : 	at com.android.server.pm.Settings.readLPw(Settings.java:3187)
+12-03 16:50:17.767 13878 13878 E Zygote  : 	at com.android.server.pm.PackageManagerService.<init>(PackageManagerService.java:2994)
+12-03 16:50:17.767 13878 13878 E Zygote  : 	at com.android.server.pm.PackageManagerService.main(PackageManagerService.java:2601)
+12-03 16:50:17.767 13878 13878 E Zygote  : 	at com.android.server.SystemServer.startBootstrapServices(SystemServer.java:851)
+12-03 16:50:17.767 13878 13878 E Zygote  : 	at com.android.server.SystemServer.run(SystemServer.java:590)
+12-03 16:50:17.767 13878 13878 E Zygote  : 	at com.android.server.SystemServer.main(SystemServer.java:408)
+12-03 16:50:17.767 13878 13878 E Zygote  : 	at java.lang.reflect.Method.invoke(Native Method)
+12-03 16:50:17.767 13878 13878 E Zygote  : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-03 16:50:17.767 13878 13878 E Zygote  : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:925)
+12-03 16:50:17.767 13878 13878 E Zygote  : Caused by: org.xmlpull.v1.XmlPullParserException: Unexpected token (position:TEXT .-'2�Q�#�U]jltʈ̶...@1:87 in java.io.InputStreamReader@aee8e77) 
+12-03 16:50:17.767 13878 13878 E Zygote  : 	at com.android.org.kxml2.io.KXmlParser.next(KXmlParser.java:432)
+12-03 16:50:17.767 13878 13878 E Zygote  : 	at com.android.org.kxml2.io.KXmlParser.next(KXmlParser.java:313)
+12-03 16:50:17.767 13878 13878 E Zygote  : 	at com.android.permission.persistence.RuntimePermissionsPersistenceImpl.parseXml(RuntimePermissionsPersistenceImpl.java:90)
+12-03 16:50:17.767 13878 13878 E Zygote  : 	at com.android.permission.persistence.RuntimePermissionsPersistenceImpl.readForUser(RuntimePermissionsPersistenceImpl.java:75)
+12-03 16:50:17.767 13878 13878 E Zygote  : 	... 10 more
+12-03 16:50:17.767 13878 13878 D AndroidRuntime: Shutting down VM
+--------- beginning of crash
+12-03 16:50:17.767 13878 13878 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-03 16:50:17.767 13878 13878 E AndroidRuntime: java.lang.IllegalStateException: Failed to read runtime-permissions.xml: /data/misc_de/0/apexdata/com.android.permission/runtime-permissions.xml
+12-03 16:50:17.767 13878 13878 E AndroidRuntime: 	at com.android.permission.persistence.RuntimePermissionsPersistenceImpl.readForUser(RuntimePermissionsPersistenceImpl.java:80)
+12-03 16:50:17.767 13878 13878 E AndroidRuntime: 	at com.android.server.pm.Settings$RuntimePermissionPersistence.readStateForUserSyncLPr(Settings.java:5563)
+12-03 16:50:17.767 13878 13878 E AndroidRuntime: 	at com.android.server.pm.Settings.readLPw(Settings.java:3187)
+12-03 16:50:17.767 13878 13878 E AndroidRuntime: 	at com.android.server.pm.PackageManagerService.<init>(PackageManagerService.java:2994)
+12-03 16:50:17.767 13878 13878 E AndroidRuntime: 	at com.android.server.pm.PackageManagerService.main(PackageManagerService.java:2601)
+12-03 16:50:17.767 13878 13878 E AndroidRuntime: 	at com.android.server.SystemServer.startBootstrapServices(SystemServer.java:851)
+12-03 16:50:17.767 13878 13878 E AndroidRuntime: 	at com.android.server.SystemServer.run(SystemServer.java:590)
+12-03 16:50:17.767 13878 13878 E AndroidRuntime: 	at com.android.server.SystemServer.main(SystemServer.java:408)
+12-03 16:50:17.767 13878 13878 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-03 16:50:17.767 13878 13878 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:592)
+12-03 16:50:17.767 13878 13878 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:925)
+12-03 16:50:17.767 13878 13878 E AndroidRuntime: Caused by: org.xmlpull.v1.XmlPullParserException: Unexpected token (position:TEXT .-'2�Q�#�U]jltʈ̶...@1:87 in java.io.InputStreamReader@aee8e77) 
+12-03 16:50:17.767 13878 13878 E AndroidRuntime: 	at com.android.org.kxml2.io.KXmlParser.next(KXmlParser.java:432)
+12-03 16:50:17.767 13878 13878 E AndroidRuntime: 	at com.android.org.kxml2.io.KXmlParser.next(KXmlParser.java:313)
+12-03 16:50:17.767 13878 13878 E AndroidRuntime: 	at com.android.permission.persistence.RuntimePermissionsPersistenceImpl.parseXml(RuntimePermissionsPersistenceImpl.java:90)
+12-03 16:50:17.767 13878 13878 E AndroidRuntime: 	at com.android.permission.persistence.RuntimePermissionsPersistenceImpl.readForUser(RuntimePermissionsPersistenceImpl.java:75)
+12-03 16:50:17.767 13878 13878 E AndroidRuntime: 	... 10 more
+12-03 16:50:17.768 13878 13878 E AndroidRuntime: Error reporting crash
+12-03 16:50:17.768 13878 13878 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke interface method 'void android.app.IActivityManager.handleApplicationCrash(android.os.IBinder, android.app.ApplicationErrorReport$ParcelableCrashInfo)' on a null object reference
+12-03 16:50:17.768 13878 13878 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:158)
+12-03 16:50:17.768 13878 13878 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1073)
+12-03 16:50:17.768 13878 13878 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1068)
+12-03 16:50:17.768 13878 13878 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:2203)
+12-03 16:50:17.768 13878 13878 I Process : Sending signal. PID: 13878 SIG: 9
+12-03 16:50:17.835  8673  8673 I ServiceManager: Waiting for service 'package_native' on '/dev/binder'...
+12-03 16:50:17.877 13821 13821 E Zygote  : Zygote failed to write to system_server FD: Connection refused
+12-03 16:50:17.877 13821 13821 I Zygote  : Process 13878 exited due to signal 9 (Killed)
+12-03 16:50:17.877 13821 13821 E Zygote  : Exit zygote because system server (pid 13878) has terminated
+--------- beginning of kernel
+12-03 16:50:18.003     0     0 I init    : Service 'zygote' (pid 13821) received signal 9
+12-03 16:50:18.004     0     0 I init    : Sending signal 9 to service 'zygote' (pid 13821) process group...
+12-03 16:50:18.006     0     0 I libprocessgroup: Successfully killed process cgroup uid 0 pid 13821 in 0ms
+12-03 16:50:18.007     0     0 E init    : updatable process 'zygote' exited 4 times before boot completed
+12-03 16:50:18.008     0     0 I init    : starting service 'exec 246 (/system/bin/vdc volume abort_fuse)'...
+12-03 16:50:18.010     0     0 I init    : Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 0ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
+12-03 16:50:18.013     0     0 I init    : Sending signal 9 to service 'audioserver' (pid 13825) process group...
+12-03 16:50:17.894 13823 13866 I r_submix: adev_close()
+12-03 16:50:18.021     0     0 I libprocessgroup: Successfully killed process cgroup uid 1041 pid 13825 in 6ms
+12-03 16:50:18.022     0     0 I init    : Sending signal 9 to service 'cameraserver' (pid 13813) process group...
+12-03 16:50:18.029     0     0 I libprocessgroup: Successfully killed process cgroup uid 1047 pid 13813 in 5ms
+12-03 16:50:18.031     0     0 I init    : Sending signal 9 to service 'media' (pid 13814) process group...
+12-03 16:50:18.037     0     0 I libprocessgroup: Successfully killed process cgroup uid 1013 pid 13814 in 5ms
+12-03 16:50:18.039     0     0 I init    : Sending signal 9 to service 'netd' (pid 13822) process group...
+12-03 16:50:18.045     0     0 I libprocessgroup: Successfully killed process cgroup uid 0 pid 13822 in 5ms
+12-03 16:50:18.046     0     0 I init    : Sending signal 9 to service 'wificond' (pid 13815) process group...
+12-03 16:50:18.053     0     0 I libprocessgroup: Successfully killed process cgroup uid 1010 pid 13815 in 5ms
+12-03 16:50:18.054     0     0 I init    : Service 'cameraserver' (pid 13813) received signal 9
+12-03 16:50:17.936  8673  8673 I ServiceManager: Waiting for service 'package_native' on '/dev/binder'...
+12-03 16:50:18.056     0     0 I init    : Service 'media' (pid 13814) received signal 9
+12-03 16:50:18.057     0     0 I init    : Service 'wificond' (pid 13815) received signal 9
+12-03 16:50:18.058     0     0 I init    : Service 'netd' (pid 13822) received signal 9
+12-03 16:50:18.059     0     0 I init    : Sending signal 9 to service 'zygote_secondary' (pid 13824) process group...
+12-03 16:50:18.068     0     0 I libprocessgroup: Successfully killed process cgroup uid 0 pid 13824 in 7ms
+12-03 16:50:18.070     0     0 I init    : Service 'zygote_secondary' (pid 13824) received signal 9
+12-03 16:50:18.071     0     0 I init    : Service 'audioserver' (pid 13825) received signal 9
+12-03 16:50:18.072     0     0 I init    : Service 'exec 246 (/system/bin/vdc volume abort_fuse)' (pid 13925) exited with status 0 oneshot service took 0.062000 seconds in background
+12-03 16:50:18.074     0     0 I init    : Sending signal 9 to service 'exec 246 (/system/bin/vdc volume abort_fuse)' (pid 13925) process group...
+12-03 16:50:18.076     0     0 I libprocessgroup: Successfully killed process cgroup uid 1000 pid 13925 in 0ms
+12-03 16:50:18.077     0     0 I init    : Untracked pid 13843 received signal 9
+12-03 16:50:18.078     0     0 I init    : Untracked pid 13826 received signal 9
+12-03 16:50:18.079     0     0 I init    : Untracked pid 13827 received signal 9
+12-03 16:50:18.080     0     0 I init    : processing action (sys.init.updatable_crashing=1) from (/system/etc/init/flags_health_check.rc:10)
+12-03 16:50:18.082     0     0 I init    : starting service 'exec 247 (/system/bin/flags_health_check UPDATABLE_CRASHING)'...
+12-03 16:50:17.963 13928 13928 I flags_health_check: ServerConfigurableFlagsReset reset_mode value: 1
+12-03 16:50:17.963 13928 13928 I flags_health_check: ServerConfigurableFlagsReset updatable crashing detected, resetting flags.
+12-03 16:50:18.083     0     0 I init    : SVC_EXEC service 'exec 247 (/system/bin/flags_health_check UPDATABLE_CRASHING)' pid 13928 (uid 1000 gid 1000+0 context default) started; waiting...
+12-03 16:50:18.086     0     0 I init    : Service 'exec 247 (/system/bin/flags_health_check UPDATABLE_CRASHING)' (pid 13928) exited with status 0 waiting took 0.002000 seconds
+12-03 16:50:18.088     0     0 I init    : Sending signal 9 to service 'exec 247 (/system/bin/flags_health_check UPDATABLE_CRASHING)' (pid 13928) process group...
+12-03 16:50:18.090     0     0 I libprocessgroup: Successfully killed process cgroup uid 1000 pid 13928 in 0ms
+12-03 16:50:18.091     0     0 I init    : processing action (init.svc.media=*) from (/system/etc/init/mediaserver.rc:1)
+12-03 16:50:18.093     0     0 I init    : processing action (init.svc.media=*) from (/system/etc/init/mediaserver.rc:1)
+12-03 16:50:18.094     0     0 I init    : processing action (sys.audio.restart.hal=1) from (/system/etc/init/audioserver.rc:39)
+12-03 16:50:18.096     0     0 I init    : Sending signal 9 to service 'vendor.audio-hal' (pid 13823) process group...
+12-03 16:50:18.102     0     0 I libprocessgroup: Successfully killed process cgroup uid 1041 pid 13823 in 5ms
+12-03 16:50:18.104     0     0 I init    : Service 'vendor.audio-hal' (pid 13823) received signal 9
+12-03 16:50:18.105     0     0 I init    : Command 'restart vendor.audio-hal-4-0-msd' action=sys.audio.restart.hal=1 (/system/etc/init/audioserver.rc:41) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
+12-03 16:50:18.107     0     0 I init    : Command 'restart vendor.audio-hal-2-0' action=sys.audio.restart.hal=1 (/system/etc/init/audioserver.rc:43) took 0ms and failed: service vendor.audio-hal-2-0 not found
+12-03 16:50:18.110     0     0 I init    : Command 'restart audio-hal-2-0' action=sys.audio.restart.hal=1 (/system/etc/init/audioserver.rc:44) took 0ms and failed: service audio-hal-2-0 not found
+12-03 16:50:18.036  8673  8673 I ServiceManager: Waiting for service 'package_native' on '/dev/binder'...
+12-03 16:50:18.161     0     0 I init    : starting service 'cameraserver'...
+12-03 16:50:18.162     0     0 I init    : starting service 'media'...
+12-03 16:50:18.163     0     0 W libprocessgroup: Failed to open /dev/cpuset/camera-daemon/tasks: No such file or directory: No such file or directory
+12-03 16:50:18.164     0     0 I init    : starting service 'wificond'...
+12-03 16:50:18.165     0     0 W libprocessgroup: Failed to apply CameraServiceCapacity task profile: No such file or directory
+12-03 16:50:18.067 13931 13931 I wificond: wificond is starting up...
+12-03 16:50:18.189     0     0 I init    : processing action (init.svc.media=*) from (/system/etc/init/mediaserver.rc:1)
+12-03 16:50:18.191     0     0 I init    : processing action (init.svc.mediadrm=running) from (/vendor/etc/init/android.hardware.drm@1.3-service.widevine.rc:1)
+12-03 16:50:18.071 13931 13931 I HidlServiceManagement: Registered android.system.wifi.keystore@1.0::IKeystore/default (start delay of 18ms)
+12-03 16:50:18.081 13930 13930 I mediaserver: ServiceManager: 0xf3580930
+12-03 16:50:18.081 13930 13930 D mediaserver: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-03 16:50:18.081 13930 13930 D mediaserver: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+12-03 16:50:18.081 13930 13930 W BatteryNotifier: batterystats service unavailable!
+12-03 16:50:18.081 13930 13930 W BatteryNotifier: batterystats service unavailable!
+12-03 16:50:18.092 13929 13929 I cameraserver: ServiceManager: 0xea340810
+12-03 16:50:18.092 13929 13929 I CameraService: CameraService started (pid=13929)
+12-03 16:50:18.092 13929 13929 I CameraService: CameraService process starting
+12-03 16:50:18.093 13929 13929 W BatteryNotifier: batterystats service unavailable!
+12-03 16:50:18.093 13929 13929 W BatteryNotifier: batterystats service unavailable!
+12-03 16:50:18.093 13929 13929 I CameraProviderManager: Connecting to new camera provider: internal/0, isRemote? 1
+12-03 16:50:18.093 13929 13929 I CameraProviderManager: Enumerating new camera device: device@3.5/internal/1
+12-03 16:50:18.094   284  5131 I EmulatedCameraDeviceHwlImpl: Create: Created EmulatedCameraDeviceHwlImpl for camera 1
+12-03 16:50:18.094   284  5131 I GCH_CameraDevice: Create: Created a camera device for public(1)
+12-03 16:50:18.094 13929 13929 I CameraProviderManager: Camera provider internal/0 ready with 1 camera devices
+12-03 16:50:18.094 13929 13929 I CameraProviderManager: Connecting to new camera provider: legacy/0, isRemote? 1
+12-03 16:50:18.094 13929 13929 I CameraProviderManager: Camera provider legacy/0 ready with 0 camera devices
+12-03 16:50:18.094 13929 13935 W CameraProviderManager: addProviderLocked: Camera provider HAL with name 'internal/0' already registered
+12-03 16:50:18.094 13929 13929 I CameraService: onDeviceStatusChanged: Status changed for cameraId=1, newStatus=1
+12-03 16:50:18.094 13929 13929 I CameraService: onDeviceStatusChanged: Unknown camera ID 1, a new camera is added
+12-03 16:50:18.094 13929 13934 W CameraProviderManager: addProviderLocked: Camera provider HAL with name 'legacy/0' already registered
+12-03 16:50:18.094 13929 13929 I cameraserver: Waiting for activity service
+12-03 16:50:18.136  8673  8673 I ServiceManager: Waiting for service 'package_native' on '/dev/binder'...
+12-03 16:50:19.840  8673  8673 I chatty  : uid=1071(iorapd) /system/bin/iorapd identical 17 lines
+12-03 16:50:19.940  8673  8673 I ServiceManager: Waiting for service 'package_native' on '/dev/binder'...
+12-03 16:50:19.995   160   160 I servicemanager: Notifying apexservice they have clients: 1
+12-03 16:50:19.997   160   160 I servicemanager: Notifying apexservice they have clients: 0
+12-03 16:50:20.117     0     0 I AidlLazyServiceRegistrar: Process has 1 (of 1 available) client(s) in use after notification android.apex.IApexService has clients: 1
+12-03 16:50:20.119     0     0 I AidlLazyServiceRegistrar: Process has 0 (of 1 available) client(s) in use after notification android.apex.IApexService has clients: 0
+12-03 16:50:20.121     0     0 I AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+12-03 16:50:20.000   160   160 I BpBinder: onLastStrongRef automatically unlinking death recipients: <uncached descriptor>
+12-03 16:50:20.122     0     0 I AidlLazyServiceRegistrar: Unregistered all clients and exiting
+12-03 16:50:20.124     0     0 I init    : Service 'apexd' (pid 13904) exited with status 0 oneshot service took 2.361000 seconds in background
+12-03 16:50:20.125     0     0 I init    : Sending signal 9 to service 'apexd' (pid 13904) process group...
+12-03 16:50:20.127     0     0 I libprocessgroup: Successfully killed process cgroup uid 0 pid 13904 in 0ms
+12-03 16:50:20.041  8673  8673 I ServiceManager: Waiting for service 'package_native' on '/dev/binder'...
+12-03 16:50:20.442  8673  8673 I chatty  : uid=1071(iorapd) /system/bin/iorapd identical 4 lines
+12-03 16:50:20.542  8673  8673 I ServiceManager: Waiting for service 'package_native' on '/dev/binder'...
+12-03 16:50:20.642  8673  8673 W ServiceManager: Service package_native didn't start. Returning NULL
+12-03 16:50:20.642  8673  8673 E iorapd  : Cannot get package manager service!

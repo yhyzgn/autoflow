@@ -1,0 +1,3 @@
+{
+  "schemaVersion":999,"automations":[{"id":"future-version","name":"Future workspace version","updatedAt":1,"trigger":{"type":"dev.neo.autoflow.core.Trigger.Manual"},"actions":[{"type":"dev.neo.autoflow.core.Action.Wait","guard":{"version":2,"predicates":[{"operator":"eq","left":"SECRET","right":"operand"}],"connectors":[]}}]}]
+}

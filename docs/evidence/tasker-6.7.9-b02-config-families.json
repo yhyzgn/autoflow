@@ -1,0 +1,129 @@
+{
+  "evidenceVersion": "tasker-6.7.9",
+  "schemaVersion": 1,
+  "blocker": "B02",
+  "status": "partially_advanced_not_closed",
+  "pinnedArtifact": {
+    "product": "Tasker",
+    "version": "6.7.9",
+    "sha256": "4b8122b77b2ab5ce2476764f28b5778fd452ddd28a4331ce646e7649ce35aa06",
+    "evidenceBoundary": "Static APK records and source-specific catalog facts; no Tasker execution or new APK extraction. Public guide sources remain unversioned."
+  },
+  "inventory": [
+    {
+      "family": "native_actions",
+      "stableRegistryRecords": 431,
+      "staticArgumentTuples": 1382,
+      "composition": {"legacy": {"records": 299, "fields": 792}, "modern": {"records": 132, "fields": 590, "layers": {"tq.e.c": 6, "uq.t.p": 126}}, "sumChecked": true},
+      "recoverable": "Native identities and raw tuple data are inventoried. Field tuples are not complete UI forms: conditional visibility, disabled rules, all defaults/options, output contracts, capability requirements, and complete save/reopen semantics remain per-field blockers.",
+      "concreteSlices": [
+        {"action": "Wait", "nativeCode": 30, "schema": "Five rawType-0 integer controls: MS 0..999 default 0; Seconds 0..59 default 0; Minutes 0..59 default 0; Hours 0..23 default 0; Days 0..60 default 0. The independent save gate rejects all five literal values zero, but the helper validation and actual visibility remain unresolved.", "evidence": "docs/evidence/tasker-6.7.9-defaults-and-enums.json#/anchors/waitCode30; docs/evidence/tasker-6.7.9-action-schema-static/provenance.json#/waitCode30BoundaryFacts"},
+        {"action": "Notify", "nativeCode": 523, "schema": "Static argument/resource facts and the API30 captured form establish Title, Text, Icon, Permanent, Priority, Repeat Alert, LED Colour and LED Rate as visible fields in that captured state; this is not a complete schema, does not provide a universal default, and does not map the whole UI to native indexes.", "evidence": "docs/TASKER_PARITY_CATALOG.json#/currentEvidence/nativeFormObservations/observations; docs/evidence/tasker-6.7.9-action-schema-static/provenance.json#/notifyCode523Facts"}
+      ]
+    },
+    {
+      "family": "events_and_states",
+      "stableRegistryRecords": {"events": 91, "states": 52},
+      "staticArgumentTuples": 273,
+      "recoverable": "Event/state tuple schemas have control/descriptor decoding and 35 context option lists (28 resource arrays plus 7 synthetic lists), but remain incomplete for defaults, provider-specific choices, variable input, output semantics and save validation.",
+      "concreteSlices": [
+        {"record": "Shake", "kind": "event", "nativeCode": 3001, "fields": ["Axis -> axis enum", "Sensitivity -> five_grades enum", "Duration -> five_lengths enum"], "limit": "Exact list values are sourced from the E enum records; descriptor bounds/defaults are absent and must not be synthesized.", "evidence": "docs/evidence/tasker-6.7.9-event-state-parameter-schema.json#/fields; /enums"},
+        {"record": "Variable Value", "kind": "special_state", "status": "outside the 273-field upstream legacy registry scope; not a zero-parameter State", "evidence": "docs/evidence/tasker-6.7.9-event-state-parameter-schema.json#/unknowns/5; docs/CANONICAL_SCHEMA_DESIGN.md#9-B02"}
+      ]
+    },
+    {
+      "family": "profile_context_families",
+      "count": 6,
+      "sourceBoundary": "Partial field lists from unversioned official Userguide pages, not 6.7.9 versioned schemas.",
+      "families": [
+        {"id": "application", "knownFields": ["selected applications (app/activity multi-selection)", "App toggle (foreground matching)", "Services toggle", "Invert toggle", "All picker filter (does not affect execution)"], "unknown": ["current stable detection method/options", "defaults", "selection serialization"]},
+        {"id": "time", "knownFields": ["From Time (enabled time or global-variable reference; omitted value 00:00)", "To Time (enabled time or global-variable reference; omitted value 23:59; inclusive specified minute)", "Repeat (hours/minutes interval)"], "knownRules": ["at least one enabled component", "equal From/To or each repeat is an instantaneous event", "invalid variable time deactivates"], "unknown": ["complete interval bounds/defaults", "current stable UI controls"]},
+        {"id": "day", "knownFields": ["months multi-selection", "week days multi-selection", "month days multi-selection"], "knownRules": ["empty sets mean all", "selected weekday and month-day constraints both must match"], "unknown": ["complete selector enum", "serialized values/defaults"]},
+        {"id": "location", "knownFields": ["latitude", "longitude", "radius selector", "Net provider toggle", "GPS provider toggle", "Address geocoding input", "Get Fix / Stop acquisition control"], "unknown": ["radius values/units/defaults", "coordinate constraints", "modern provider and permission behavior"]},
+        {"id": "state", "knownFields": ["State Name selector", "Invert toggle", "per-state parameter configuration"], "knownRules": ["text parameters use pattern-match semantics"], "unknown": ["complete per-state schemas/defaults"]},
+        {"id": "event", "knownFields": ["Event Name selector", "Priority choice for relevant events", "Stop Event toggle for relevant events", "per-event parameters"], "knownOutputs": ["%evtprm array ordered by event parameters"], "unknown": ["priority enum/default", "stop-event default", "complete per-event schemas"]}
+      ],
+      "evidence": "docs/TASKER_PARITY_CATALOG.json#/currentEvidence/profileContextSchemas"
+    },
+    {
+      "family": "action_common_fields_and_flow",
+      "knownFacts": ["If, Label and Continue Task After Error are source-backed common action fields; Wait code 30 exposes all three in the normal ActionEdit mode.", "The official Flow Control page enumerates 14 condition operators: Equals, Doesn't Equal, Matches, Not Matches, Matches Regex, Doesn't Match Regex, Maths Less/Greater/Equals/Isn't Equal, Is Even, Is Odd, Is Set, Isn't Set."],
+      "unknown": ["full per-action applicability outside the inspected slices", "all operator operand visibility and defaults", "task-level control-flow parameter schemas and execution/error behavior"],
+      "evidence": "docs/evidence/tasker-6.7.9-action-schema-static/provenance.json#/commonFieldFacts; docs/TASKER_PARITY_CATALOG.json#/conditionOperators"
+    },
+    {
+      "family": "task_profile_project_properties",
+      "inventorySurfaces": ["Task General", "Task Edit", "Flow Control", "Task Widgets / Shortcuts", "Widget Configuration"],
+      "recoverable": "Surface names are indexed; this evidence set does not establish a complete Task, Profile, Project, task-widget or shortcut property schema. Profile contexts are separately partial above.",
+      "knownConflict": "Task priority versus Test priority differs across guide pages; no decision is recorded here.",
+      "evidence": "docs/TASKER_PARITY_CATALOG.json#/taskSurfaces; docs/TASKER_PARITY.md#6"
+    },
+    {
+      "family": "variables_arrays_and_structured_values",
+      "recoverable": "The current catalog has 79 built-in-variable label records with identity-only status and 76 shared-schema groups/196 field identities. The action registry includes variable/array/JSON actions, but those inventories do not complete variable declarations, scopes/lifetimes, escaping, structured values, input support or outputs.",
+      "specialScope": "The 79 built-in-variable records are a bounded identity set, not a complete stable variable schema. E marks all 273 context fields' variable-input support unknown.",
+      "evidence": "docs/TASKER_PARITY_CATALOG.json#/currentEvidence/builtInVariables; /sharedSchemas; docs/evidence/tasker-6.7.9-event-state-parameter-schema.json#/unknowns"
+    },
+    {
+      "family": "legacy_scenes",
+      "typeInventory": "16 element types",
+      "knownSceneProperties": ["UI type Overlay/Dialog/Activity", "portrait/landscape geometry", "orientation", "action-bar style/title/subtitle/icon", "tab labels", "action-bar items (icon,label,task)", "Key key-set/Stop Event, Home Tap and Tab Tap event tabs"],
+      "knownElementProperties": ["UI", "Items (Menu/Spinner selection, icon, label, task)", "Background", "13 named event families including Text Changed, Change, Focus, Tap/Long Tap, Value Selected, Item Tap/Long Tap, Stroke, Item Select, Link Tap, Page Loaded and Video"],
+      "unknown": ["per-element UI/content/background/geometry defaults and enums", "all event task bindings and validation"],
+      "evidence": "docs/TASKER_PARITY_CATALOG.json#/sceneElementTypes; /sceneSchemas"
+    },
+    {
+      "family": "scenes_v2",
+      "componentIdentities": 34,
+      "schemaTableRows": 339,
+      "bridgeMethods": 92,
+      "bridgeTypedFields": 204,
+      "recoverable": "Published component/property/default/enum/slot/modifier/screen/action/event table rows and typed WebView bridge declarations are concrete partial schemas. Bridge types are not native action forms; no claim is made that every component, modifier, event and runtime requirement is closed.",
+      "evidence": "docs/TASKER_PARITY_CATALOG.json#/currentEvidence/scenesV2; /webViewBridgeSignatures"
+    },
+    {
+      "family": "plugins_extensions",
+      "knownProtocol": ["Action edit intent com.twofortyfouram.locale.intent.action.EDIT_SETTING with versioned config payload and success/output/error result", "Event edit intent net.dinglisch.android.tasker.ACTION_EDIT_EVENT with trigger/update/result contract", "State edit intent com.twofortyfouram.locale.intent.action.EDIT_CONDITION with satisfied/unsatisfied/update result"],
+      "unknown": ["per-plugin payload fields, protocol versions and capability requirements; plugin list is not exhaustive"],
+      "evidence": "docs/TASKER_PARITY_CATALOG.json#/pluginProtocol"
+    },
+    {
+      "family": "settings_sharing_and_exchange",
+      "recoverable": "TaskerIntent documents argument transport overloads but not per-action schemas. Tasker XML storage/import-export codec, complete preference selectors/defaults, shared configuration field schemas, and export loss behavior are not established by this evidence set.",
+      "evidence": "docs/TASKER_PARITY.md#1; #6; #B12; docs/TASKER_PARITY_CATALOG.json#/currentEvidence/developerArgumentEvidence"
+    }
+  ],
+  "freezeAssessment": {
+    "completeNativeFormSchemas": 0,
+    "status": "B02 remains open: inventory counts and the partial slices above are not parameter-complete schemas.",
+    "remaining": ["all missing native action form details", "Variable Value state", "task/profile/project/settings/preferences", "full variable/output contracts", "legacy scenes and Scenes V2 completion", "plugin payloads", "share/import/export and Tasker XML schema"]
+  },
+  "sourceAnchors": [
+    "a1.A0()[Lnet/dinglisch/android/taskerm/z0; (legacy action registry constructor table)",
+    "tq.e.<clinit>()V and uq.t.p()Luq/v; (modern action registry sources)",
+    "fn.C.events and j2.P.states (event/state static identity tables)",
+    "fn.M(Landroid/content/res/Resources;IILnet/dinglisch/android/taskerm/gn;)[Ljava/lang/String; and j2.V(Landroid/content/res/Resources;IILnet/dinglisch/android/taskerm/k2;)[Ljava/lang/String; (context option consumers)",
+    "ActionEdit.Q4()V / ActionEdit.D5()Z (Wait example only)"
+  ],
+  "sourceFiles": [
+    "docs/TASKER_PARITY_CATALOG.json#/currentEvidence/profileContextSchemas",
+    "docs/TASKER_PARITY_CATALOG.json#/sceneSchemas",
+    "docs/TASKER_PARITY_CATALOG.json#/currentEvidence/scenesV2",
+    "docs/TASKER_PARITY_CATALOG.json#/currentEvidence/sharedSchemas",
+    "docs/TASKER_PARITY_CATALOG.json#/pluginProtocol",
+    "docs/evidence/tasker-6.7.9-legacy-action-registry.json#/counts",
+    "docs/evidence/tasker-6.7.9-legacy-action-registry.json#/records",
+    "docs/evidence/tasker-6.7.9-modern-action-registry.json#/counts",
+    "docs/evidence/tasker-6.7.9-modern-action-registry.json#/records",
+    "docs/evidence/tasker-6.7.9-legacy-event-state-registry.json#/counts",
+    "docs/evidence/tasker-6.7.9-legacy-event-state-registry.json#/events",
+    "docs/evidence/tasker-6.7.9-legacy-event-state-registry.json#/states",
+    "docs/evidence/tasker-6.7.9-event-state-parameter-schema.json#/counts",
+    "docs/evidence/tasker-6.7.9-event-state-parameter-schema.json#/fields",
+    "docs/evidence/tasker-6.7.9-event-state-parameter-schema.json#/enums",
+    "docs/evidence/tasker-6.7.9-event-state-parameter-schema.json#/unknowns",
+    "docs/evidence/tasker-6.7.9-action-schema-static/provenance.json#/waitCode30Facts",
+    "docs/evidence/tasker-6.7.9-action-schema-static/provenance.json#/waitCode30BoundaryFacts",
+    "docs/evidence/tasker-6.7.9-action-schema-static/provenance.json#/commonFieldFacts"
+  ]
+}

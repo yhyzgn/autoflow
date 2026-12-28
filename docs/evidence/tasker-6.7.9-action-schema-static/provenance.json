@@ -1,0 +1,3412 @@
+{
+  "taskerVersion": "6.7.9",
+  "officialApk": {
+    "source": "https://tasker.joaoapps.com/releases/playstore/Tasker.6.7.9.apk",
+    "observedLocalPath": "/tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+    "sha256": "4b8122b77b2ab5ce2476764f28b5778fd452ddd28a4331ce646e7649ce35aa06"
+  },
+  "acquisition": "Read-only installed Android SDK apkanalyzer extraction scoped to named action-schema/common-editor classes and methods, with aapt2 resource-table joins for referenced labels; no APK modification or proprietary implementation copied into the repository.",
+  "scope": "STATIC pinned DEX control-flow and resource facts, not native execution, native UI acceptance, or a complete action schema; Wait variableInputSupport, category display meaning, saveValidation, full visibility and outputs remain unknown. Save gating is partially closed; declared outputs & post-bind helper effects remain unknown. Notify code 523 field descriptors and its LED Colour options are added; per-field variableInputSupport, string-field values/enums, category display meaning, saveValidation, full visibility and outputs remain unknown.",
+  "methods": {
+    "defaultsAndEnumFacts": ["b.d(String)","b.e(String)","b.f(String)","ActionEdit.X4(I)","ActionEdit.W4(IIII)","a1.O0(II)","ActionEdit.Q4()","ActionEdit.b4(II)","c.u1(II)","i.J(I)","i.d0(I)","ui.T(String,String)","ui.c0()","EventEdit.U2(I)","StateEdit.Y2(I)","nu.b.c(II)","nu.b.d(II)","yx.e.c(II)","fn.L(IIZ)","EventEdit.T2()","StateEdit.X2()","HasArgsEdit.a2(I,String[],I)","HasArgsEdit.c1(I)","CameraProxy.k(Resources,String,int[])","b.h(String)","b.g(String)","cu.a0.N(I)","yu.r.N(I)","a1.P0(Resources,int,int,c)","a1.I1(int,int)","a1.E0(int,int)","l1.n()"],
+    "modernActionRegistry": ["uq.t.p()Luq/v;","tq.e.<clinit>()V","cu.c.b(Lcu/a0;)Lcu/a0;","cu.c.g()Ljava/util/List;","cu.c.h()Ljava/util/List;","uq.j.<clinit>()V","uq.j.<init>(IIILjava/lang/String;[Ljava/lang/Object;Ld10/l;)V","uq.j.<init>(IIILjava/lang/String;[Ljava/lang/Object;Ld10/l;ILkotlin/jvm/internal/m;)V","br.k.<init>()V","fr.a.<init>()V","hv.d.<init>()V","hv.c.<init>()V","hv.f.<init>()V","hv.b.<init>()V","hv.e.<init>()V","hv.g.<init>()V","hv.h.<init>()V","br.d.<init>()V","com.joaomgcd.taskerm.action.net.v.<init>()V","br.g.<init>()V","br.e.<init>()V","kr.l.<init>()V","com.joaomgcd.taskerm.action.net.w.<init>()V","zq.h.<init>()V","dr.f.<init>()V","com.joaomgcd.taskerm.action.net.c.<init>()V","mr.c.<init>()V","br.o.<init>()V","dr.a.<init>()V","dr.b.<init>()V","dr.d.<init>()V","dr.c.<init>()V","fr.o.<init>()V","fr.q.<init>()V","com.joaomgcd.taskerm.action.net.t.<init>()V","wq.d.<init>()V","br.n.<init>()V","com.joaomgcd.taskerm.action.setting.d.<init>()V","zq.j.<init>()V","zq.b.<init>()V","com.joaomgcd.taskerm.action.net.d.<init>()V","com.joaomgcd.taskerm.action.net.e.<init>()V","com.joaomgcd.taskerm.action.net.j.<init>()V","com.joaomgcd.taskerm.action.net.h.<init>()V","fr.b.<init>()V","br.c.<init>()V","fr.n.<init>()V","kr.e0.<init>()V","com.joaomgcd.taskerm.action.net.y.<init>()V","kr.v.<init>()V","mr.d.<init>()V","hr.a.<init>()V","xq.b.<init>()V","hr.c.<init>()V","kr.k0.<init>()V","xq.d.<init>()V","kr.d0.<init>()V","kr.l0.<init>()V","kr.c.<init>()V","fr.m.<init>()V","com.joaomgcd.taskerm.action.net.s.<init>()V","com.joaomgcd.taskerm.action.net.b.<init>()V","fr.k.<init>()V","fr.d.<init>()V","ir.e.<init>()V","lr.a.<init>()V","xq.c.<init>()V","com.joaomgcd.taskerm.action.net.x.<init>()V","br.m.<init>()V","kr.i.<init>()V","com.joaomgcd.taskerm.action.net.q.<init>()V","fr.i.<init>()V","com.joaomgcd.taskerm.action.setting.e.<init>()V","fr.w.<init>()V","mr.b.<init>()V","mr.a.<init>()V","ir.a.<init>()V","ir.i.<init>()V","zq.a.<init>()V","com.joaomgcd.taskerm.action.variable.n.<init>()V","fr.g.<init>()V","com.joaomgcd.taskerm.action.variable.k.<init>()V","com.joaomgcd.taskerm.action.variable.c.<init>()V","com.joaomgcd.taskerm.action.variable.f.<init>()V","com.joaomgcd.taskerm.action.variable.h.<init>()V","com.joaomgcd.taskerm.action.variable.i.<init>()V","kr.t.<init>()V","com.joaomgcd.taskerm.action.net.f.<init>()V","com.joaomgcd.taskerm.action.variable.p.<init>()V","wq.a.<init>()V","kr.i0.<init>()V","kr.r.<init>()V","fr.u.<init>()V","fl.a.<init>()V","fr.l.<init>()V","ar.k.<init>()V","ar.g.<init>()V","ar.c.<init>()V","ar.e.<init>()V","ar.m.<init>()V","ar.b.<init>()V","ar.i.<init>()V","kr.p.<init>()V","kr.u.<init>()V","kr.q.<init>()V","mr.i.<init>()V","kr.d.<init>()V","cr.e.<init>()V","com.joaomgcd.taskerm.action.net.g.<init>()V","fr.p.<init>()V","kr.n0.<init>()V","com.joaomgcd.taskerm.action.variable.a.<init>()V","cr.d.<init>()V","mr.k.<init>()V","mr.j.<init>()V","fl.b.<init>()V","fl.h.<init>()V","com.joaomgcd.taskerm.action.net.z.<init>()V","mr.f.<init>()V","kr.j0.<init>()V","kr.s.<init>()V","hr.b.<init>()V","com.joaomgcd.taskerm.action.net.a0.<init>()V","gr.a.<init>()V","zq.e.<init>()V","mr.l.<init>()V","jr.d.<init>()V","jr.a.<init>()V","jr.g.<init>()V","jr.h.<init>()V","jr.c.<init>()V","jr.i.<init>()V","jr.b.<init>()V","jr.f.<init>()V"],
+    "variableInputSupport": ["cu.a0.M(Landroid/content/res/Resources;ILnet/dinglisch/android/taskerm/u4;)Ljava/lang/Integer;", "cu.c.p(ILandroid/content/res/Resources;ILnet/dinglisch/android/taskerm/u4;)I", "net.dinglisch.android.taskerm.ActionEdit.Q4()V", "net.dinglisch.android.taskerm.ActionEdit.X4(I)V", "net.dinglisch.android.taskerm.EventEdit.T2()V", "net.dinglisch.android.taskerm.EventEdit.U2(I)V", "net.dinglisch.android.taskerm.HasArgsEdit.D1(Lnet/dinglisch/android/taskerm/u4;I)V", "net.dinglisch.android.taskerm.HasArgsEdit.E1(Lnet/dinglisch/android/taskerm/u4;I)V", "net.dinglisch.android.taskerm.HasArgsEdit.r2(I)V", "net.dinglisch.android.taskerm.HasArgsEdit.x1(Lnet/dinglisch/android/taskerm/u4;ILjava/lang/String;Z)V", "net.dinglisch.android.taskerm.StateEdit.X2()V", "net.dinglisch.android.taskerm.StateEdit.Y2(I)V", "net.dinglisch.android.taskerm.a1.P0(Landroid/content/res/Resources;IILnet/dinglisch/android/taskerm/c;)[Ljava/lang/String;", "net.dinglisch.android.taskerm.fn.L(IIZ)Z", "net.dinglisch.android.taskerm.fn.M(Landroid/content/res/Resources;IILnet/dinglisch/android/taskerm/gn;)[Ljava/lang/String;", "net.dinglisch.android.taskerm.j2.V(Landroid/content/res/Resources;IILnet/dinglisch/android/taskerm/k2;)[Ljava/lang/String;"],
+    "net.dinglisch.android.taskerm.a1": [
+      "A0()[Lnet/dinglisch/android/taskerm/z0;",
+      "d0(II)I",
+      "c0(II)I",
+      "b0(II)I",
+      "O0(II)Z",
+      "X0(II)Z",
+      "H(I)I",
+      "f1(I)Z",
+      "P0(Landroid/content/res/Resources;IILnet/dinglisch/android/taskerm/c;)[Ljava/lang/String;",
+      "M(I)Ljava/lang/Integer;",
+      "a(I)Z",
+      "b(I)Z",
+      "<clinit>()V",
+      "P(I)I",
+      "Q(Landroid/content/res/Resources;I)Ljava/lang/String;",
+      "f(I)Z",
+      "g(I)Z",
+      "h(I)Z",
+      "I1(II)Z",
+      "t(III)I"
+    ],
+    "net.dinglisch.android.taskerm.z0": [
+      "<init>(IIIILjava/lang/String;[Ljava/lang/Object;)V",
+      "t()Z",
+      "u()Z",
+      "v()Z",
+      "w()Z",
+      "x()Z"
+    ],
+    "net.dinglisch.android.taskerm.an": [
+      "<init>(IIILjava/lang/String;I[Ljava/lang/Object;)V",
+      "o()I"
+    ],
+    "net.dinglisch.android.taskerm.zm": [
+      "<init>(I[Ljava/lang/Object;)V",
+      "m(IIILjava/lang/String;III)V"
+    ],
+    "net.dinglisch.android.taskerm.b": [
+      "d(Ljava/lang/String;)I",
+      "e(Ljava/lang/String;)I",
+      "f(Ljava/lang/String;)I",
+      "b(I)Ljava/lang/String;"
+    ],
+    "net.dinglisch.android.taskerm.ActionEdit": [
+      "<init>()V",
+      "V3(ILjava/lang/String;)V",
+      "W4(IIII)V",
+      "X4(I)V",
+      "G0()Z",
+      "Q4()V",
+      "S4()V",
+      "onCreate(Landroid/os/Bundle;)V",
+      "D5()Z",
+      "M4()Z"
+    ],
+    "net.dinglisch.android.taskerm.HasArgsEdit": [
+      "C0(Lnet/dinglisch/android/taskerm/r1;Lnet/dinglisch/android/taskerm/s1$a;Z)V",
+      "F0()Z",
+      "G1(Lnet/dinglisch/android/taskerm/s1;)V",
+      "H1(I)V",
+      "K1(Lnet/dinglisch/android/taskerm/u4;)V",
+      "M1(Landroid/view/ViewGroup;Lnet/dinglisch/android/taskerm/r1;)V",
+      "O1()V",
+      "S0()Lnet/dinglisch/android/taskerm/s1;",
+      "E1(Lnet/dinglisch/android/taskerm/u4;I)V",
+      "x2(ILjava/lang/String;)Z"
+    ],
+    "net.dinglisch.android.taskerm.c": [
+      "<init>()V",
+      "<init>(I)V",
+      "<init>(Lnet/dinglisch/android/taskerm/ui;)V",
+      "H0()Ljava/lang/String;",
+      "I0()I",
+      "G1(Z)V",
+      "I1()Z",
+      "S0()Z",
+      "T(Lnet/dinglisch/android/taskerm/s1;)V",
+      "d0(I)Lnet/dinglisch/android/taskerm/ui;",
+      "j()Lnet/dinglisch/android/taskerm/s1;",
+      "u()Z",
+      "v0()Ljava/lang/String;",
+      "w1(Ljava/lang/String;)V"
+    ],
+    "net.dinglisch.android.taskerm.r1": [
+      "<clinit>()V",
+      "<init>()V",
+      "<init>(Lnet/dinglisch/android/taskerm/Expr$Op;Ljava/lang/String;Ljava/lang/String;)V",
+      "<init>(Lnet/dinglisch/android/taskerm/ui;)V",
+      "f()Ljava/lang/String;",
+      "g()Lnet/dinglisch/android/taskerm/Expr$Op;",
+      "j()Ljava/lang/String;"
+    ],
+    "net.dinglisch.android.taskerm.s1": [
+      "<init>()V",
+      "<init>(Ljava/util/List;Ljava/util/List;)V",
+      "<init>(Lnet/dinglisch/android/taskerm/r1;)V",
+      "<init>(Lnet/dinglisch/android/taskerm/ui;)V",
+      "P(Lnet/dinglisch/android/taskerm/ui;)Lnet/dinglisch/android/taskerm/s1;",
+      "k0()Ljava/lang/String;",
+      "d0(I)Lnet/dinglisch/android/taskerm/ui;"
+    ],
+    "net.dinglisch.android.taskerm.Settings": [
+      "r1(Landroid/content/SharedPreferences;)Z"
+    ],
+    "net.dinglisch.android.taskerm.vp": [
+      "l1(Landroid/widget/TextView;)Ljava/lang/String;",
+      "Z(Landroid/content/Context;I[Ljava/lang/Object;)Z",
+      "a0(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/Object;)Z"
+    ],
+    "net.dinglisch.android.taskerm.ui": [
+      "<init>(Landroid/os/Bundle;)V",
+      "<init>(Ljava/io/InputStream;)V",
+      "<init>(Ljava/lang/String;)V",
+      "<init>(Ljava/lang/String;I)V",
+      "<init>(Lzu/d;)V",
+      "c(Ljava/lang/Appendable;Landroid/os/Bundle;Ljava/lang/String;ZI)V",
+      "J(Ljava/lang/String;Z)V",
+      "S(Ljava/lang/String;Lnet/dinglisch/android/taskerm/ui;)V",
+      "T(Ljava/lang/String;Ljava/lang/String;)V",
+      "i(Ljava/lang/String;)Z",
+      "j(Ljava/lang/String;Z)Z"
+    ],
+    "yq.g": [
+      "c(ILnet/dinglisch/android/taskerm/c;)[Z"
+    ],
+    "yq.h": [
+      "<init>(Lyq/b;)V",
+      "<init>(Lyq/b;ILkotlin/jvm/internal/m;)V",
+      "b(ILjava/util/List;Ld10/l;Ld10/l;)Ljava/util/List;"
+    ],
+    "yq.d": [
+      "a(Lyq/b;ILjava/util/List;)Ljava/util/List;"
+    ],
+    "yq.c": [
+      "a(II)Ljava/util/List;"
+    ],
+    "cw.u$b": [
+      "j(I)Lcw/x;",
+      "k(II)Lcw/y;"
+    ],
+    "yq.a": [
+      "b()Z"
+    ],
+    "gv.w0": [
+      "v2(ILnet/dinglisch/android/taskerm/c;)V"
+    ],
+    "cu.a0": [
+      "H(Landroid/content/Context;Ljava/lang/Object;)[Ljava/lang/String;",
+      "P()Lcom/joaomgcd/taskerm/structuredoutput/k;"
+    ],
+    "gv.c0": [
+      "N4(ILjava/lang/String;)V",
+      "W4(Lnet/dinglisch/android/taskerm/c;Ljava/lang/String;)Lkotlin/Unit;"
+    ],
+    "com.joaomgcd.taskerm.helper.k": [
+      "u3(Lnet/dinglisch/android/taskerm/u4;Ljava/lang/String;)Lkotlin/Unit;",
+      "l3(I)V",
+      "n3(I)Z",
+      "f4()Z"
+    ],
+    "com.joaomgcd.taskerm.helper.p": [
+      "K0(Lnet/dinglisch/android/taskerm/u4;Ljava/lang/String;)V",
+      "Z0(Ljava/util/List;Ljava/lang/String;)V",
+      "E0(I)Z"
+    ],
+    "net.dinglisch.android.taskerm.l": [
+      "C(ZZI)V"
+    ],
+    "net.dinglisch.android.taskerm.l$c": [
+      "getItemId(I)J"
+    ],
+    "net.dinglisch.android.taskerm.j2": [
+      "q(I)I",
+      "<clinit>()V",
+      "t(Landroid/content/res/Resources;I)Ljava/lang/String;",
+      "c(I)Z",
+      "Q()Ljava/util/Set;",
+      "b(I)Z"
+    ],
+    "net.dinglisch.android.taskerm.d2$b": [
+      "getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;"
+    ],
+    "net.dinglisch.android.taskerm.fn": [
+      "j(I)I",
+      "<clinit>()V",
+      "m(Landroid/content/res/Resources;I)Ljava/lang/String;"
+    ],
+    "net.dinglisch.android.taskerm.cn$b": [
+      "getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;"
+    ],
+    "net.dinglisch.android.taskerm.EventEdit": [
+      "U2(I)V"
+    ],
+    "net.dinglisch.android.taskerm.MonitorService": [
+      "k9()V",
+      "f8(ILnet/dinglisch/android/taskerm/k2;)V",
+      "g8(Landroid/content/IntentFilter;ZI)V"
+    ],
+    "net.dinglisch.android.taskerm.ReceiverDynamic": [
+      "<init>(ZLnet/dinglisch/android/taskerm/oo;Landroid/content/IntentFilter;I)V",
+      "onReceive(Landroid/content/Context;Landroid/content/Intent;)V"
+    ],
+    "net.dinglisch.android.taskerm.i2": [
+      "t()Z",
+      "w()Z"
+    ]
+  },
+  "reproduction": [
+    "Defaults/enums: reuse cached resources-full.txt without rerunning aapt2; interpret named pinned-APK DEX methods with /tmp/takt-action-schema-static/defaults-enums-research.py and assemble-defaults-enums.py. Run python /tmp/takt-action-schema-static/assemble-defaults-enums.py; copy defaults-and-enums.output.json to the named evidence output. Validate JSON, 380 unique int fields, 217 enum fields including 45 context usages of 35 lists, anchors, SHA-256s and absence of bytecode text. No Tasker/device/test execution.",
+    "Modern registry: reuse existing uq.t/tq.e/tq.a/cu.c/a1 and resources-full.txt; run apkanalyzer dex code only for named classes and missing constructors listed in modern-registration-classes.json. Interpret five-column z0 tuples, uq.j default mask 0x10 and kr.n0 spread fields with private parse-modern-action-registry.py. Assemble with assemble-modern-action-registry.py; exact code/key coverage only; validate JSON, listed SHA-256 files, absence of bytecode text, and numeric/nameKey anchors. Do not execute Tasker.",
+    "apkanalyzer dex code --class <class> --method '<DEX method signature>' <official APK>",
+    "aapt2 dump resources <official APK>; join only the resource IDs identified in these facts",
+    "sha256sum <private artifact>; private source excerpts remain outside the repository",
+    "Reproduce waitCode30BoundaryFacts.evidence with the listed class/method descriptors and private source ranges; trace save gating, visibility dependencies and delegated binding hooks separately, without executing Tasker or treating missing Wait-specific metadata as empty outputs.",
+    "For Notify code 523, reuse existing /tmp/takt-action-schema-static/a1.A0.smali.txt:454-702 and shared decoder/bounds extracts; only a1.H(I)I and a1.f1(I)Z were newly extracted here. Resolve the action/field labels and LED-colour array with aapt2 dump resources; apply a1.P0's mapping for code 523, index 7.",
+    "For categoryAndFlagFacts, reuse existing z0/an/M and a1.<clinit> extracts; follow ActionEdit.c5 -> l.C -> a1.Q, and join a1.i category-map resource IDs against existing resources-full.txt (do not redump resources). Extract only missing named wrapper/chooser methods with the apkanalyzer command above. Verify a1.f/g/h and I1 branches and ActionEdit common-field consumers; unknown individual mask 1/2 domain names must stay unknown. Validate JSON and all cited private-file SHA-256 values; no runtime execution.",
+    "apkanalyzer dex code --class net.dinglisch.android.taskerm.j2 /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+    "apkanalyzer dex code --class net.dinglisch.android.taskerm.fn /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+    "apkanalyzer dex code --class net.dinglisch.android.taskerm.i2 /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+    "apkanalyzer dex code --class net.dinglisch.android.taskerm.en /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+    "apkanalyzer dex code --class net.dinglisch.android.taskerm.an /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+    "apkanalyzer dex code --class 'net.dinglisch.android.taskerm.d2$b' /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+    "apkanalyzer dex code --class 'net.dinglisch.android.taskerm.cn$b' /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+    "apkanalyzer dex code --class net.dinglisch.android.taskerm.ReceiverDynamic /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+    "apkanalyzer dex code --class net.dinglisch.android.taskerm.EventEdit --method 'U2(I)V' /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+    "apkanalyzer dex code --class net.dinglisch.android.taskerm.MonitorService --method 'f8(ILnet/dinglisch/android/taskerm/k2;)V' /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+    "apkanalyzer dex code --class net.dinglisch.android.taskerm.MonitorService --method 'g8(Landroid/content/IntentFilter;ZI)V' /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+    "apkanalyzer dex code --class net.dinglisch.android.taskerm.MonitorService --method 'k9()V' /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+    "apkanalyzer dex code --class net.dinglisch.android.taskerm.zm --method '<init>(I[Ljava/lang/Object;)V' /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+    "Resolve the resource IDs inserted into each actual map against existing resources-full.txt default () English entries, not by guessing from labels.",
+    "python3 /tmp/takt-action-schema-static/project-variable-input-support.py",
+    "python3 /tmp/takt-action-schema-static/assemble-variable-input-support.py"
+  ],
+  "privateResearchDirectory": [
+    "/tmp/takt-action-schema-static",
+    "/tmp/takt-boolean-static"
+  ],
+  "privateArtifactHashes": {
+    "/tmp/takt-action-schema-static/USBHandler.parameter.dex.txt": "be90e10880c9b17165fe7261e10be8a1eaeee2e1baa3bba8ff79487b5c19664d",
+    "/tmp/takt-action-schema-static/all-defined-classes.txt": "cca9a396c9fb6a793b9217f5ffffdba6d2dcff2fda6e1089ca8ae01c630d083d",
+    "/tmp/takt-action-schema-static/assemble-defaults-enums.py": "edd18d463617066aa75b742815289347fa3769ef3be22b8095c63071add68e3c",
+    "/tmp/takt-action-schema-static/defaults-CameraProxy.k.dex.txt": "0b72553a4c2cfc19515c896cc18ab2fa78bf7bc9584eced42032d28c3120e888",
+    "/tmp/takt-action-schema-static/defaults-a1.E0.dex.txt": "832269d4596221f9d59b6861c9cc939623e226ae01f3d744ba33a85d29a7a602",
+    "/tmp/takt-action-schema-static/defaults-a1.I1.dex.txt": "1dd3f3c693d763c18323d15bc02d78c2d455b8221192e94e053713b107aaf206",
+    "/tmp/takt-action-schema-static/defaults-br_d.dex.txt": "912c5103499d9ef92108a4528756545f6322e450e0ff2fd3076b26fc1f9dfa9a",
+    "/tmp/takt-action-schema-static/defaults-br_e.dex.txt": "fef28b60a8e1d3bfe6dbca8766f479f57ef5e564d80721292dbe0928fa01001b",
+    "/tmp/takt-action-schema-static/defaults-br_k.dex.txt": "bff0c350ef76da241839be96e4aeacd77b441d52f48179bec307ea86a81c0a40",
+    "/tmp/takt-action-schema-static/defaults-br_m.dex.txt": "7bb294dfe45ed6a070cfbbbd23702c0dc33c45ad7e5dbb5251a551cc96ed9711",
+    "/tmp/takt-action-schema-static/defaults-c.u1.dex.txt": "3f52519232f2a85b4f3bb65cb08ce18167de4fd7fad28ec6c18019fb68997f02",
+    "/tmp/takt-action-schema-static/defaults-com_joaomgcd_taskerm_action_net_d.dex.txt": "e3dc2003ccee4d30da40b522bad0bcdbba0f88c29608c219508efff3076b8774",
+    "/tmp/takt-action-schema-static/defaults-com_joaomgcd_taskerm_action_net_e.dex.txt": "6f1861ea70d5b2092ce87b2718a283d89389ebc4940f98431de279c72299b964",
+    "/tmp/takt-action-schema-static/defaults-com_joaomgcd_taskerm_action_net_h.dex.txt": "07d4c7f9c93f481e99a49217ca9a48cbde1ffad9daa0e172206d64c45b0815a3",
+    "/tmp/takt-action-schema-static/defaults-com_joaomgcd_taskerm_action_net_j.dex.txt": "0247a8da28221eb36f02cd3ddf9f9972e35953d977e1d34e6542f92159dc799c",
+    "/tmp/takt-action-schema-static/defaults-com_joaomgcd_taskerm_action_net_q.dex.txt": "f6dff3c660364d2b890c152b66102bac5fb41ac6f54c55b1d80cc22c6f400976",
+    "/tmp/takt-action-schema-static/defaults-com_joaomgcd_taskerm_action_net_x.dex.txt": "00873a0a4358aff64a3c6335c3d0edd570aed0d2b4ce212b75ff34576a59a26f",
+    "/tmp/takt-action-schema-static/defaults-com_joaomgcd_taskerm_action_net_y.dex.txt": "61d2d762d988a60f044b54d777f08572a0bb8fc1256cc485208d8fe953109d9f",
+    "/tmp/takt-action-schema-static/defaults-com_joaomgcd_taskerm_action_net_z.dex.txt": "49ee90f4326dee68a0036a77fb6b376d390b8207b0d69d341f3aeaf7284e7714",
+    "/tmp/takt-action-schema-static/defaults-com_joaomgcd_taskerm_action_setting_e.dex.txt": "de749a95d6ca4aa71a4514fc0cacad4a17582cc9e1a12f8ac1684bd715a598ce",
+    "/tmp/takt-action-schema-static/defaults-com_joaomgcd_taskerm_action_variable_c.dex.txt": "cc20b7fdeafca9dc862cccaac62ba94759051643fd8642dac3db6d8181d43820",
+    "/tmp/takt-action-schema-static/defaults-com_joaomgcd_taskerm_action_variable_f.dex.txt": "25ce2bf69731d7802aaddf1b8ba05a7a8d0120d1f91dc8c584f38b0f7796c3da",
+    "/tmp/takt-action-schema-static/defaults-com_joaomgcd_taskerm_action_variable_i.dex.txt": "38f07c2a81fc95884a4f72d49b3d203994f573b53c16f97baf0f4648e95f1f13",
+    "/tmp/takt-action-schema-static/defaults-com_joaomgcd_taskerm_helper_p.dex.txt": "cda3b79c9e244d158197c29d1fa5bd1910357e6e422099325f90d25266d124c6",
+    "/tmp/takt-action-schema-static/defaults-cu_g1.dex.txt": "00c8a576634f429aa01d81ea2c1633dccacbcc06642f7aa495fb68c158ea262c",
+    "/tmp/takt-action-schema-static/defaults-cu_u.dex.txt": "29cf0c2de0a9d91cf9509c6f45e72beac066e27b2f9ce33f0e91e0db0c4e07f7",
+    "/tmp/takt-action-schema-static/defaults-dr_a.dex.txt": "f50b3fd521ea6109dceebf778323ccb15cf4efd799ce6e4768d181058df58231",
+    "/tmp/takt-action-schema-static/defaults-dr_b.dex.txt": "93f4ab3e598b2f55ace017d1ee0bb85d540272a155a9028911335fe675480d66",
+    "/tmp/takt-action-schema-static/defaults-dr_d.dex.txt": "05863dec151e95726e57a98dbdc15cb87f2a1c6ff870cf6aaf45cb9bbc378040",
+    "/tmp/takt-action-schema-static/defaults-enums-research-artifacts.json": "0105b6651d1d54c0f1012158b3d1cdd4db76a2ad700d353458f885203644ac57",
+    "/tmp/takt-action-schema-static/defaults-enums-research.py": "25ca1dd730bab6940a3e38cc87416db7a6307ce6685b6c5d16beb31a65fae78c",
+    "/tmp/takt-action-schema-static/defaults-enums-resolution.json": "bc1837645596faee7eec2710b8f1256c25fa31171047f323d51fb91fe365aada",
+    "/tmp/takt-action-schema-static/defaults-fr_a.dex.txt": "fc405fdb761688993c4f3633347cd8b9940aafd3fa22d560bec3c8f507be70d5",
+    "/tmp/takt-action-schema-static/defaults-fr_d.dex.txt": "593c38a88c5df15f4092536b57430a2a8f0e372de48e751a56bbe2ffbcb08ace",
+    "/tmp/takt-action-schema-static/defaults-fr_i.dex.txt": "c2b658a8fa002ed266bb4ff0b737370c25d3b255a9746c6d60e0e7ed73724522",
+    "/tmp/takt-action-schema-static/defaults-fr_m.dex.txt": "e80deb6b3bd026237f28f6db2be4b7eb23e89fa915414ea7fea3c4f9cfeb5e62",
+    "/tmp/takt-action-schema-static/defaults-fr_w.dex.txt": "a65401b985c118c1173683490aacacf147314e3da4f795d1c5aaf2c4e64178de",
+    "/tmp/takt-action-schema-static/defaults-gv_c0.dex.txt": "535e94dcc252caf9560259d83102cecebb46bcabaee5c44f515b5432eef61c29",
+    "/tmp/takt-action-schema-static/defaults-hr_c.dex.txt": "fb43166baea9c068ffce0b3c7d68f4da724d46e48e6d5cc03cd09e87ee35709c",
+    "/tmp/takt-action-schema-static/defaults-hv_g.dex.txt": "0d41d8e04bb8391304d9431c7f0c5dad4ec58a6c94b931438b49d96c6b9b0f08",
+    "/tmp/takt-action-schema-static/defaults-ir_a.dex.txt": "f6dca7458d3df2d67ae381eae24a3675c18e05eb9b8a5680a407abd552e4431d",
+    "/tmp/takt-action-schema-static/defaults-kr_d.dex.txt": "d7d6e12fa495ee091333c964943ede5b512f210104644d9ef6dbe2f4c21969b6",
+    "/tmp/takt-action-schema-static/defaults-kr_i.dex.txt": "6c861a0fe57cdf3e8fb38b077cc06340f116c44c98d0948433de722e30e9dfe7",
+    "/tmp/takt-action-schema-static/defaults-mr_f.dex.txt": "a3b0265e12364c353455d83bdda57832162397adc21bf426b724f222093efed9",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_MyVpnService.clinit.dex.txt": "12538ef6bcf3df5a7d957fb98c46f9a56e27cd3b36f54d73911f3b9353a38704",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_MyVpnService.l.dex.txt": "563c91d9d465be76df84e75d50a2dbbfecff1d55eb36409900c3439430971603",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_Settings.B1.dex.txt": "4e37be9c0340a03aa391c606381feedb1ffc07be9669e8868d7112eefe73b860",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_Settings.clinit.dex.txt": "5d85253f9a6368264cf6c97e3b5279f28561ceff71e0ff777b23f3dbf8e9dc61",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_Settings.o2.dex.txt": "611c7ef9e22c71ff2d5628a387ad36f627576328b365c825fb9a07a8dff59afa",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_Settings.r2.dex.txt": "d54abed818c7ce65d09aba16765a3222c876d6650ff0bf6035654fbee778da7d",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_a1.K.dex.txt": "ed748ee25092f4f3703d735354ab469f6a1e1174325dcc664908584f277c8211",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_a4.clinit.dex.txt": "edf53cbd203b96a7c8a6dbae6248698924f6b4dc225a6642083e51a33d970a72",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_a4.x.dex.txt": "b7cf868bbc61abdd7b8cb293d4c7013af2f228c1095cd9f161645e03f7a989ac",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_bk$k.clinit.dex.txt": "6f4df67a0f1219b891a3d661df16324c2b7d69c419852451461ede71ef7a8617",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_bk.B2.dex.txt": "0a9c9497b13eca8758d3332bb0cfd020a250548bd014c5ad34f8f5409f8543d4",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_bk.C1.dex.txt": "b60e364b246d454615e065de2696d119c9e799753bd3612b9fff7fd69f318a4f",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_bk.clinit.dex.txt": "6805f87a1e8acbbcf4609c7a42e682e844ed09de6ecb0ccb693afbf49b58d12e",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_bk.f1.dex.txt": "d8dd2a6e180ad6a182d3198c64647fc06c423c0ceac2c5ea8c27d0ba1bfaef23",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_bk.k1.dex.txt": "fe7a0525037f91acfded87e45cef2097bfd0bcf973e5fde5e37dd3c1e3005c91",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_bk.l1.dex.txt": "47b962f81d098c34aa9c9f4587ee202b0047027b3f438eceec2a78c8dddc9b21",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_cp.clinit.dex.txt": "f26fb3c2dbc7f4968adce9ac2ec969414d1a9f79e9d1f9ad97acd20aae47862b",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_cp.e1.dex.txt": "4d6b06ebe223eb529fba2c83b9b65df1fc9442e3abbbf37b02d46a3928220acb",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_dj.clinit.dex.txt": "f75453876c25c02310942d211bf8fa813699200cddf17633037c5540d50db55f",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_dj.d.dex.txt": "eb0a4574716eec07232d9235af8f67315c771650842f06f9f221aff5893fd38d",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_dj.e.dex.txt": "57d3feecf77e57ab64fba36b85e6e0348990eb6f6fb4314c7ca597084334be1c",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_dj.h.dex.txt": "5500f58d5310fe0ae8d8f1cfec4554abcd4b00de9da78f6328cb9a7a6db79b15",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_dj.i.dex.txt": "975d3fe25a2416d42bbdeb2a8383ed6efcfbaf3f032f1cabfc7598129d9af743",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_dl.clinit.dex.txt": "d2b9d9a5a2f84c3c9c5656b50020bc98ec47056cfba8c1fd9374b4b2d2626e7e",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_dl.o4.dex.txt": "8b98403453a751504d9a3064bf3fe161e7dee5b80cee97b194899687945f546e",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_fl$e.clinit.dex.txt": "16dea2fba5740ffe556590a677586f8657b159792599738fa6c82ee6ce6ba404",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_fl.clinit.dex.txt": "c648a333c80b2effb861aab700028c762e2109f3bb216953b225399129740eca",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_fl.y4.dex.txt": "6c206c93494d560fdf0e64a0ce3e9b85deb25fc4aeb64154a200466f47769a68",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_il.clinit.dex.txt": "5a83796c1d23d99980fde4d9aafeabb9d9f560709ea18470f862181f2ca678dc",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_il.w4.dex.txt": "e9c46da73fed6bc1de4c96def6883d2b4f2552425324f16f0fdc4e35d35cc9bb",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_l1.clinit.dex.txt": "b91e45c6ee852297fe953522acaa2139b5e9030e1bcb2087e230bd0a667e011b",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_l1.n.dex.txt": "6e93c428c81b989b2c66c9f571f91ed9f6036ac16d557c7d0a41caa0022c6bf4",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_nr.clinit.dex.txt": "978442f094db3fed327514a651a3d57e2359af070e276606737e58acc4c72f03",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_nr.e.dex.txt": "65d4048bd5a620c72d92bd1e314fcde0c09523a6da416188065ed75373fbb6d6",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_oi.clinit.dex.txt": "b4f8b15e5100f63cc20239e731d9daf2c6edca960c664e36906315b7a1f4b4a7",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_oi.f.dex.txt": "553724e7409018d0245fbefc748a6fe79a1b48837b5bbd73d9724842973c3ad4",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_oi.g.dex.txt": "536f7f63c480e2779568cbba96ee8e4f058621e626041566e31859dbad97d5b7",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_qo$a.c.dex.txt": "bd7e0d6ded36c9000267670bf6bf065755c6d520915b6b233024b63228945a14",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_qo$a.clinit.dex.txt": "bfee18dbdebe5eaa087272b7557d42d376f2a655fed8c495a3e05a1ab7a2c552",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_qo$b.a.dex.txt": "42c787caaeb388fcde97c16ce5162aad38fa68f844001d7b39eec7e80dc614e4",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_qo$b.clinit.dex.txt": "cedbe58e1b21dcd1098187a00d63424eb7a3f059b5e0aec36171bef0fa34cbf7",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_qo$c.a.dex.txt": "9d05fb952baf3762f5d9c5f13b6ca2d9da2b2c59115984bf84fcaddc18671017",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_qo$c.clinit.dex.txt": "405fb4b010271e8003ce3b578ca91d3dbb3622e0b925e22dd85d207cd3c63f6d",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_qo$d.a.dex.txt": "d3ce4b7ae9b2b8e180e158106cfd8341c3fee6469f3c0208cc3762de4b8cf22c",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_qo$d.clinit.dex.txt": "38d7b9d03b44845462e56555ea2cface0c6905aca5428e25f383ebe71141665b",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_qo$e.b.dex.txt": "5e43371f67778148f2312183c7bb535bc7f3488d139f2926f839c6e71301bd5b",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_qo$e.clinit.dex.txt": "c1b1618b2d8bac41217b7cb8b1d56bf5754cef035f3df55fe62904631e0f529a",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_qo$f.a.dex.txt": "e1a225bd3f641a3d896a5a6821aaeb0e9e9deb5542df70a8a5a9312eef7b5e9e",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_qo$f.clinit.dex.txt": "dd0a70eb2fe0e9f4c9ef047db2894401520a6644791aa89e9b325e604ad13e7f",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_qo$g.a.dex.txt": "74ca3877ed00bbc0621c0f470108cc97c31824a7e7a50a8919fb04f190b880f7",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_qo$g.clinit.dex.txt": "c35b7cae2372f0902e2a0c43b5ebe34f8f9528b6225a9c97eb6d356a30876543",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_qo$h.a.dex.txt": "f630d140daa1fbde1d00981b12e4261edc94f2b3bb35a2995420fe98d6a3c3ef",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_qo$h.clinit.dex.txt": "0b1f427deb1d27812bdeeb56c21e37713a66875c2396c557139425dd018684b6",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_qo$i.a.dex.txt": "ad3e7ec3ff84d828af9f3998b321008187dccc1f244d7fd6bde9b1f10fc52542",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_qo$i.clinit.dex.txt": "5810efd49a37468cff3f2095587910c76d03e1538f228f211f5303ef5980c85a",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_tk.clinit.dex.txt": "963c8d00e5d3e050725a95dcfd7cc022ae4201e420f68e2f140e5306973cc488",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_tk.x4.dex.txt": "d80429245960262fe9932d5924b1ea871310ed29181cbb6799b083a4c05cf355",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_tn.c.dex.txt": "90eb86b7cb35892a1e43e463f2523091e633fab292b8b27540bce2c74aab2158",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_tn.clinit.dex.txt": "865a65d4df76e69cb9f87921419727b457b345fbd77a263f4a5a334aad1db6c7",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_vp.R1.dex.txt": "a429a609301b00dd8e396530f4f2b69bd6cd04500d25b6346f6520c270d1c2e4",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_vp.g.dex.txt": "ad34412ec99fb1e6164a658ceb0a647cdd964c0414ed2d1539eb8c9d09f9ee1e",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_xj$e.clinit.dex.txt": "eb040a7f2ff31616b9737ebf769b239863decfa34342f4f3feb4aee120440e70",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_xj.R1.dex.txt": "1e45f01e4438f14d54a60c44093d83f274b1d37a2f230ec88cc04827478f4148",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_xj.T0.dex.txt": "5e862e9e6078b79c6b71ff41ea992c5f7263465cf457c59a56038787e0cd2d68",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_xj.b1.dex.txt": "f588f8ee3bb288fd668a5fff51716b991a49132618dcf7fa7ebc6e16e82754fd",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_xj.clinit.dex.txt": "ed88a21dc2ec0864c9bcb6cf5e0d5ca13461a7af1238169acc670a05d870c593",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_yd.b.dex.txt": "8ce6aa53e0d1f634d95bc9f17a35d0ba0299d305e6406d56f0e34767f7551217",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_yd.clinit.dex.txt": "077b2f5050e7506a0d956711156bbf931ecf08ba06b156631f1d736f110cbd54",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_yd.d.dex.txt": "14704ffd57f1ec13d2570f66d065f1a489dbf949dd3f2823c315d5a981595377",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_yh.clinit.dex.txt": "3ec848675f2c8ed215c66d319b8d923744930d6433d2ec09b6b649a57dbb7c84",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_yh.q.dex.txt": "045f67085c4624cb5386519ba9e2e5081198081368511d2c8a1f45944730414d",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_z5.E.dex.txt": "da28f9990f6e2a596eb8c725b5b618a1f24f63f8608412610cb743b507074b73",
+    "/tmp/takt-action-schema-static/defaults-net_dinglisch_android_taskerm_z5.clinit.dex.txt": "3e1f8f689cf5b8ed60a39f8e139ed00dd077bcdd87206782cbf2c83b15eb60d2",
+    "/tmp/takt-action-schema-static/defaults-ui.T.dex.txt": "f25efc1b358586fc75fcb7ab54ccdc7cbb3b7877875f65b6ec9fe1a372fe51ab",
+    "/tmp/takt-action-schema-static/defaults-ui.c0.dex.txt": "817d5cdb72d46734891ff0a3b16c37f782ec4540f54c45b11909190a71fd124a",
+    "/tmp/takt-action-schema-static/defaults-uq_b.dex.txt": "dbdf4c1ae718ceb0d9d7192dd09c5a57db39b7b4f8361004ce956d6d80b72513",
+    "/tmp/takt-action-schema-static/defaults-uq_j.dex.txt": "9fb468a653058cdac3a082fcdf3289f6ff1f5aac31f301644f7d7a99e7d005d3",
+    "/tmp/takt-action-schema-static/defaults-wq_d.dex.txt": "7fd8a1cad8014cc6e7bec86735134ffaae0103781f401c3e6c5fa6c97b78856a",
+    "/tmp/takt-action-schema-static/defaults-zq_h.dex.txt": "dc8a6e295f599adae9c08f81b439296638203b47674856abd3bd22cc290c67cb",
+    "/tmp/takt-action-schema-static/e.dex.txt": "0fdaa33f98880487b3855dfe34684a93d317c4f7cb69155210cd481a4ce16346",
+    "/tmp/takt-action-schema-static/event-extension-uu_e.dex.txt": "d471e5cddb0d0fc596d589d045b560c8ecc40abc31888c02555f8a2833f2e246",
+    "/tmp/takt-action-schema-static/event-extension-xu_c.dex.txt": "8e1cd5b038cc7bc59815d96639478cdc5986eed2b926b05a73682f3aef36d110",
+    "/tmp/takt-action-schema-static/event-extension-xu_l.dex.txt": "843b70a7926d9ab4f3fc1302f5b68359cda1ad9124987aeb64266b271259bc15",
+    "/tmp/takt-action-schema-static/event-extension-yu_r.dex.txt": "f3d3b431eb4e6ed1953684829f9941523be609655c83d734f399a2c86415a603",
+    "/tmp/takt-action-schema-static/i.dex.txt": "ea76563acd35197214b7c022935a7f0b8481ee0a329614ab46e6eb471987a10e",
+    "/tmp/takt-action-schema-static/j1.parameter.dex.txt": "822d14ea079720bc0a26b6d412ea5053e699ce651b80c0cf4da40ccc9910d643",
+    "/tmp/takt-action-schema-static/nu.b.parameter.dex.txt": "052f9f2dee789066cf458138695e038f4010be441741c07ebe4fc6cc929b8c98",
+    "/tmp/takt-action-schema-static/state-extension-ey_p.dex.txt": "e4932ed963df5e20c0eb71bacd21a2ade35f462936ad8a9e02df6d4be8df0e02",
+    "/tmp/takt-action-schema-static/state-extension-ey_x.dex.txt": "87f50bef14c9d7573663f4cf3fda716b934e559a503d3a858b0b9d00402f65f1",
+    "/tmp/takt-action-schema-static/tn.parameter.dex.txt": "8afaa99f75a3e1cdba724b401b70021faacb1f8d9c83224cc6143d8b233b5f3c",
+    "/tmp/takt-action-schema-static/yx.e.parameter.dex.txt": "8d918b210ca6122894883d42c2820604e03ccc8b1ece846769c1556e4fa71753",
+    "/tmp/takt-action-schema-static/zm.createDefaults.smali.txt": "b498692453153cbfec0c7a50ff51c6069296c000c8b12c54b651336dbd22df4c",
+    "/tmp/takt-action-schema-static/assemble-modern-action-registry.py": "5d4a15350b704e04566804d1c5d617d5f3866f97ad9b52437556011b0d5da60a",
+    "/tmp/takt-action-schema-static/cuc.class.smali.txt": "f1e65f9c98346e45e02c39778ad4720372d1318ec4bae223c761ea15097fb81e",
+    "/tmp/takt-action-schema-static/extract-modern-constructors.py": "4ba6cafa12bc183a3d0c75e4b0a6cd1939fec07689f42f236dc1f2a893bcef91",
+    "/tmp/takt-action-schema-static/modern-a1_x.dex.txt": "0e7f987ce10737fc3d65ae3a27b8e9cc6b6040833a3af7c0d54f4ccb351d3a75",
+    "/tmp/takt-action-schema-static/modern-a1_z0.dex.txt": "f772e039d2d9ef47dc67bf94e49dc99497e9b9c59c8ff175395579dc7ffaa124",
+    "/tmp/takt-action-schema-static/modern-ar_b.init.dex.txt": "904245737f71dd07d9eab0f8b7e953754334a57368d7ec6e7ed4a2fa7c8b1d15",
+    "/tmp/takt-action-schema-static/modern-ar_c.init.dex.txt": "351d46f6c9cdd644dd2fa0d598bb9a0c82e3d1595511f8abc74d5803f84f23c7",
+    "/tmp/takt-action-schema-static/modern-ar_e.init.dex.txt": "e570f3ed6204fb392a59349067ee0d824634d050f28b1033d01dcf0a46fae164",
+    "/tmp/takt-action-schema-static/modern-ar_g.init.dex.txt": "0b26226d1f5e848ca3e3e042084cf8fe12d215aec20b31550bdbbf7f19cecc97",
+    "/tmp/takt-action-schema-static/modern-ar_i.init.dex.txt": "50dfad681d96dcb2921c6f3ed1c6633767d12100640b1e58bb824042efd748d9",
+    "/tmp/takt-action-schema-static/modern-ar_k.init.dex.txt": "38ec3525d4fd4389336ff8491b4a655028d8de7832e9fe31b4d3ec2658098db3",
+    "/tmp/takt-action-schema-static/modern-ar_m.init.dex.txt": "a32c046bb3f5361d81de6f4629620ddee3ec891f396c88fd6ce6d0d08a993ef8",
+    "/tmp/takt-action-schema-static/modern-br_c.init.dex.txt": "f42de6aae572c3a0e4b44732e73e0e9d6dbcd34eae36f640110c17946b51f674",
+    "/tmp/takt-action-schema-static/modern-br_d.init.dex.txt": "504db070c7e99ca6123d5fa1b01ee7285eeeae12ae2efc8f91560f6b6bbf1bb7",
+    "/tmp/takt-action-schema-static/modern-br_e.init.dex.txt": "3fa5e796743fd90a48a561604fc4ee957666c46ba55332b5064e06a58634abae",
+    "/tmp/takt-action-schema-static/modern-br_g.init.dex.txt": "bb94e2d0043916d2b2afc38883c15c37d96946191af2fc8d90ec0ff194540566",
+    "/tmp/takt-action-schema-static/modern-br_k.init.dex.txt": "c1a22e43988e011bba28d1a29665c3cdf105c41bfe1cbb374faaecb2657ff4b0",
+    "/tmp/takt-action-schema-static/modern-br_m.init.dex.txt": "50dd57ee0e93eff454a403b4c9292e623e20718ee1699d24f4be06fde0353f87",
+    "/tmp/takt-action-schema-static/modern-br_n.init.dex.txt": "66736ba47e009382144cf53df0b339f03b85e7ccbc05795d926c905e09779214",
+    "/tmp/takt-action-schema-static/modern-br_o.init.dex.txt": "fa3232c05f3962188a5535f570e235d6e17d2b09ff44ed5c8d67094576d916bf",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_net_a0.init.dex.txt": "01470b76017c81ec030d1b99698b3236376aed743659c278b12a5d699db64554",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_net_b.init.dex.txt": "3040cbedfe621355c237f9f9c2fafb808458e44631901068e2069028812126ad",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_net_c.init.dex.txt": "bb427d9413fa6b09e285b1df761982ca0369e20c25f6f69159a2e9f399aab071",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_net_d.init.dex.txt": "0868de642203364b8cc72f413417c063012ceb35670a4a503e5af200b4e52e73",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_net_e.init.dex.txt": "87b9e3f06ae11376b962f337235751b6510012aee2780fa61de3006df6016bdd",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_net_f.init.dex.txt": "0ec53075ad1afcbdd93ad899414c5c2348668646cd7f9589d1744f50490dcc77",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_net_g.init.dex.txt": "d71690998a4396bcd46ddecaf49a8895ad19d7460e77db8709876269c7ecf741",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_net_h.init.dex.txt": "dc3089dd525f9f89301dbad0f370d515b470fe26bb2169638e450fa5b17f6047",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_net_j.init.dex.txt": "4ac5208bac7c5a76db83eab0934baa5667ff2ea3a68589c6f7c5836e8d3710af",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_net_q.init.dex.txt": "1060e0eaa33bb3324fd7693e6325ed2c6aa225552be4104038dbff6c2cfb6406",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_net_s.init.dex.txt": "06872fc836a18c0c58935f52724ba7ccd32d94ae421ab873f646c31bd26e470c",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_net_t.init.dex.txt": "b0b8df605fb0e444111be1038e3bedd0098a82a745e01a2413338551cc0033f2",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_net_v.init.dex.txt": "3b0ed7680df7f1a7b6e046323419a49be44b2c3000223b69b35a1a1782568d13",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_net_w.init.dex.txt": "a0e3e38a7aa0e953f6876a085b83e9b5ac01e22c563f177ce75954b7da985ae6",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_net_x.init.dex.txt": "e60e8eb22fba67dadf58451ef856c76f13a33df052338dd6c40d837b22f448fd",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_net_y.init.dex.txt": "c855e728b25838074a16a86e93535d5d0c2277e4f5d7abc223c1ed23a102596e",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_net_z.init.dex.txt": "3c3ecf2d8859698bc3ec4830f060f596f6724925adf243553075ba9a57233ac9",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_setting_d.init.dex.txt": "b1e78c51e533e09e9bc41148c44a291fcfd2e2acfeb8a69fbaf20f22b6a297df",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_setting_e.init.dex.txt": "33efff39492bcf9d9607916a738e80b819df30de9501fc418640ad931738e181",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_variable_a.init.dex.txt": "e994f5dda371d2fb2561006fc29a56602be00d283c9ec02eabefa97d23bc674f",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_variable_c.init.dex.txt": "9eb1745774fe2074742308d48dad93f75670e315c1a047791b8f9deefa1dbdf3",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_variable_f.init.dex.txt": "b5084443c43de08a1361e71a6495074890811a4057fc7126c80b84732f4ccb78",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_variable_h.init.dex.txt": "e9df08b04815213345a300060a60b60334a57f682a0ee946cca44bb52236db23",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_variable_i.init.dex.txt": "43c5dfd6e8dc457db3159edc0f16c70f96c9022152d2ae16408697e29e41552e",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_variable_k.init.dex.txt": "e05b5f4443d006d4b1cac2d5eb7ca5e74c40b6753562ab228afb7531dfefa3f4",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_variable_n.init.dex.txt": "4535c1f5b5f68a58309f3b53c37d472f9f885c42b5ba29b1fc657667e5527b9b",
+    "/tmp/takt-action-schema-static/modern-com_joaomgcd_taskerm_action_variable_p.init.dex.txt": "e40bb37e9790d8e8274414974e89d092e647347bea9f0a7ee1d55bd090b0aa85",
+    "/tmp/takt-action-schema-static/modern-cr_d.init.dex.txt": "5735a4c78c9dc017d830ef92ff269c0a7c9d39e82243f1f4989ece0f85eecbca",
+    "/tmp/takt-action-schema-static/modern-cr_e.init.dex.txt": "d580b4e2329a1cdb6cd92e4962ed4901da35a4336e9ade37d7c9e5ca141f968a",
+    "/tmp/takt-action-schema-static/modern-dr_a.init.dex.txt": "c6a0c53088cbfdb96068d7041eaa71d8bbcb15404d09c40cf3827ef42c494864",
+    "/tmp/takt-action-schema-static/modern-dr_b.init.dex.txt": "9c2085495f4d261b51f09e64278dd10ab1c33b6b91f6d80005ff789a4643c872",
+    "/tmp/takt-action-schema-static/modern-dr_c.init.dex.txt": "f0a5742150c4ad40511dbfaad4590e68f39555ac0bd82b0c9f2bfb74b3fe9b15",
+    "/tmp/takt-action-schema-static/modern-dr_d.init.dex.txt": "9dd5e6c9a98f75e7cb204059d9b148908e1eb8e2754b0d5279a7bd5ce632c581",
+    "/tmp/takt-action-schema-static/modern-dr_f.init.dex.txt": "2926a04dbad78c5ac1c267ff82060a1c72084f95763135343e8b08666d1dc86a",
+    "/tmp/takt-action-schema-static/modern-fl_a.init.dex.txt": "be0dc8ad5054309db60f9e89abe188569da1ed8d529ec85fd13af7df17d2202b",
+    "/tmp/takt-action-schema-static/modern-fl_b.init.dex.txt": "f0781476ea3507ca2d3a61654c606899b6dd9e24a30c9dee132d4baad674deb2",
+    "/tmp/takt-action-schema-static/modern-fl_h.init.dex.txt": "97201c9723fc9448c5c59f99c1d53fdbc540f4b526d486f091e84dbb00a6d684",
+    "/tmp/takt-action-schema-static/modern-fr_a.init.dex.txt": "8e88257d29c47856cc498d95a14c04ccb7a9e8770c268dddd35d37b13a373fc5",
+    "/tmp/takt-action-schema-static/modern-fr_b.init.dex.txt": "6123bcda5981b9a54f6031c56de4c69708daa054d042af6fc8d1d9eaa0334cee",
+    "/tmp/takt-action-schema-static/modern-fr_d.init.dex.txt": "d24383055171ceea486e088a16c4ceaca9fa86961caef8bb928d71ffa809563b",
+    "/tmp/takt-action-schema-static/modern-fr_g.init.dex.txt": "764ab108375f79c88cc4878e5ef47bf5669f81b939be0e0ac7d0d3a2ebbc3681",
+    "/tmp/takt-action-schema-static/modern-fr_i.init.dex.txt": "6731dc9114b7e522ed3c5ff23043cd3418bf87089391a68b3198e79d8785ba41",
+    "/tmp/takt-action-schema-static/modern-fr_k.init.dex.txt": "8d9ccffaaf7f2b63a167693214d7d880be512d90f8259d2f9d29f73171e2744d",
+    "/tmp/takt-action-schema-static/modern-fr_l.init.dex.txt": "af1e599d4b80b0fe5af130e32aaf680eb2df79a62e038eadf463b197cfae1d3f",
+    "/tmp/takt-action-schema-static/modern-fr_m.init.dex.txt": "6f5a6261fb7b022a2e6e0a6e8621f51b4854ac2df4a9232f5a8bb99971dbb597",
+    "/tmp/takt-action-schema-static/modern-fr_n.init.dex.txt": "a59b6d7b590cf144706ac3c8d14e520d6db4ddeb30e98068348f6245d6c7bdda",
+    "/tmp/takt-action-schema-static/modern-fr_o.init.dex.txt": "e80b7867267c417aaf5d74778ef6fd8ec3cfb4f0c32d7c8fdb01e0af0265126a",
+    "/tmp/takt-action-schema-static/modern-fr_p.init.dex.txt": "d7ebedd3d19283431cbd9224d436152f960a2dd570218c0158fede164c261e5f",
+    "/tmp/takt-action-schema-static/modern-fr_q.init.dex.txt": "cced634592723b4f4dccd60a20f38f2b1cc1f9da7b2deddb82863997b40fd1e3",
+    "/tmp/takt-action-schema-static/modern-fr_u.init.dex.txt": "bd9bf4abc791734f2c612d83c3a28ea0cb657cab507339766f5ece53c17c41b9",
+    "/tmp/takt-action-schema-static/modern-fr_w.init.dex.txt": "2cc4acc4ee8719455d2301ab82fc03226c95dd51dd300f4f8db70724f711e2d3",
+    "/tmp/takt-action-schema-static/modern-gap-rows.json": "fa9e6083257e541730ceea3a1de1d6bd119fc395a64432989bc921828d262030",
+    "/tmp/takt-action-schema-static/modern-gr_a.init.dex.txt": "20f57f1b36d6710ca33c8c99451d3b76e82e2a4e8962939bfabf54df7626f462",
+    "/tmp/takt-action-schema-static/modern-hr_a.init.dex.txt": "4a7fc870606747364b73b3e4a5d7b40343d5c88cfa9f54e87d12a5701f059765",
+    "/tmp/takt-action-schema-static/modern-hr_b.init.dex.txt": "978adf3ac41ecd61a88b351637e9c44a36d1981e802025706ab3261a67ab7d1f",
+    "/tmp/takt-action-schema-static/modern-hr_c.init.dex.txt": "6d7efb0a5383a5fef66e29d14ad36148443d82aa8ce151355bd01f64521c3459",
+    "/tmp/takt-action-schema-static/modern-hv_b.init.dex.txt": "63fcc119dc7278404d9d42df89a1a05b8b17388d15246fb954a96a11efd7416b",
+    "/tmp/takt-action-schema-static/modern-hv_c.init.dex.txt": "ddf34d285c82bd9bb509a9ee7af967d252ee910b7ecba2f3d6611e75aa0bca3a",
+    "/tmp/takt-action-schema-static/modern-hv_d.init.dex.txt": "65d230a810bcd6c3f944a4141cae620da91f4d388c2c1a696790a960958ca404",
+    "/tmp/takt-action-schema-static/modern-hv_e.init.dex.txt": "679fb7178912503eb80c1f560347aa0c0929ca8c4d8f7ca3227e657283b30e29",
+    "/tmp/takt-action-schema-static/modern-hv_f.init.dex.txt": "8f74ef286273a51d83f95f2cf88285eeabd4707963bba65c1432ed631e1c4322",
+    "/tmp/takt-action-schema-static/modern-hv_g.init.dex.txt": "b1900abce09357c69e32b7c8862c18daa80c435d15e61ccd3478c474159ec5b6",
+    "/tmp/takt-action-schema-static/modern-hv_h.init.dex.txt": "bc239f86071314dbb64974481b211d3d196ca9290191d21a3140bf7ae1cb0907",
+    "/tmp/takt-action-schema-static/modern-ir_a.init.dex.txt": "769054528537f47b9f1a99955621f2c0988f094155771f71c3da8c97c66ad30d",
+    "/tmp/takt-action-schema-static/modern-ir_e.init.dex.txt": "d014e396d73cf52d931d8e4be568f849c75860fda25a78a4d4a0958bb11be3ef",
+    "/tmp/takt-action-schema-static/modern-ir_i.init.dex.txt": "829e394f3132bfafdde7a701a41d79bc189f92243513f83352fa50f6f3ca6811",
+    "/tmp/takt-action-schema-static/modern-jr_a.init.dex.txt": "a6a4cf65db0b953bcde9f21be54c5dd16ad30a798a1e87217effaade3be88527",
+    "/tmp/takt-action-schema-static/modern-jr_b.init.dex.txt": "641ce8ff777b204aef40237d7b22ae8d624bea4c5f54ad6a91d1d5254a7dc45d",
+    "/tmp/takt-action-schema-static/modern-jr_c.init.dex.txt": "24b53e6a6c50eea3c6adbe825137e47b6dd4eb24c42a0b49d4114c0fd78b495b",
+    "/tmp/takt-action-schema-static/modern-jr_d.init.dex.txt": "32fe22554b4652472fe8ace9557e7f72e68f172019470df2fb6be09db47fbb1f",
+    "/tmp/takt-action-schema-static/modern-jr_f.init.dex.txt": "34c4fb02e671b990c731ec6a476d703a2308da22662c911e48642d8371ad03d6",
+    "/tmp/takt-action-schema-static/modern-jr_g.init.dex.txt": "cc17f2814d45710531a04150a3e82a88078d1d1c2e45100550cd55411af4b120",
+    "/tmp/takt-action-schema-static/modern-jr_h.init.dex.txt": "0919101ada9acc1ba32c5b791512d58d909b91b1fc520b5f6ffa8e438ae24314",
+    "/tmp/takt-action-schema-static/modern-jr_i.init.dex.txt": "2c34ae440f744c18ef2fb96ce3ffe8706fbcc3ff6b9cfd33bed85da980360148",
+    "/tmp/takt-action-schema-static/modern-kr_c.init.dex.txt": "87b98a516cc910594f6a202ed7fbbeb4f391408cb945f6f60c87590b5fb76063",
+    "/tmp/takt-action-schema-static/modern-kr_d.init.dex.txt": "a471212d01b7ed845c245c04dd325d841995d209a5cf4286556ae4766dfa275e",
+    "/tmp/takt-action-schema-static/modern-kr_d0.init.dex.txt": "0a83e388df20ce55194bb0c2d7f62aead40d5df4d6d1836cd6492cbbf659e583",
+    "/tmp/takt-action-schema-static/modern-kr_e0.init.dex.txt": "41f7e4db98ce338eedaf2b8602e9c06bed8162b7f7bf9dc998517884aba000b1",
+    "/tmp/takt-action-schema-static/modern-kr_i.init.dex.txt": "29646d22367c891549aff2f0004a38b452c26237b80e9440d9887022ec8b3b9a",
+    "/tmp/takt-action-schema-static/modern-kr_i0.init.dex.txt": "34e6e45beb32fd8333c18751706178d500c2899c93d70df2329fdad456fbf7cb",
+    "/tmp/takt-action-schema-static/modern-kr_j0.init.dex.txt": "4864200a252302a5200460177b8449c9d0c2491cf0d5c294db168f63a829c9df",
+    "/tmp/takt-action-schema-static/modern-kr_k0.init.dex.txt": "5f96d40b88da77553743cea1a4a8f6db7f63bab7765dccd1a60136ddf2fe43c8",
+    "/tmp/takt-action-schema-static/modern-kr_l.init.dex.txt": "6e0b934173a21cdddf1b843043428b8b530ebad097facfa0ebdb9294a15fd17c",
+    "/tmp/takt-action-schema-static/modern-kr_l0.init.dex.txt": "61d9fd1db733f5081043f1bab6b27cf7aa102e94e310f536a46b82bad774f636",
+    "/tmp/takt-action-schema-static/modern-kr_n0.clinit.dex.txt": "b6e5814a15eaf3d97ccca3885255e91e603b1d5b349d1b5d890d897ab06777a6",
+    "/tmp/takt-action-schema-static/modern-kr_n0.init.dex.txt": "cb298f976eb1b9693b27bca87c0d40f46df5011aa4da04eb8288567c3b9494c7",
+    "/tmp/takt-action-schema-static/modern-kr_p.init.dex.txt": "c33160fc54ff2bd758de3ed2fd71b46c9312c5315199a0177bd54b303192c782",
+    "/tmp/takt-action-schema-static/modern-kr_q.init.dex.txt": "39ef8912884da71cbb76dd7bf7fa989692727962087f4d5dc74cfa62a68fa1e8",
+    "/tmp/takt-action-schema-static/modern-kr_r.init.dex.txt": "c93b0264000dde24b91aea7f6a7a2cb29da46e1c989485fbe298df02f30b260f",
+    "/tmp/takt-action-schema-static/modern-kr_s.init.dex.txt": "3590d1c8e574c38a27a90f87ab1b39ddb12c19f9ad1e1300b09099895536edb6",
+    "/tmp/takt-action-schema-static/modern-kr_t.init.dex.txt": "b797daa4b353d78a4a8cc6f443aeb77da307bbb9a8a063f6e347b68953a451af",
+    "/tmp/takt-action-schema-static/modern-kr_u.init.dex.txt": "4d9df9f12318daa06e500250de33b397b21724c9ab1229c8825e011eb2876720",
+    "/tmp/takt-action-schema-static/modern-kr_v.init.dex.txt": "2105d27a1e288606224fc5cf2b53ce4d16329ce0fffb3c1f08d8e07f3e64eada",
+    "/tmp/takt-action-schema-static/modern-lr_a.init.dex.txt": "13b7ce045f46c64ae19734275bc2abd86efaa532399d15447d60e39c7e93ea9c",
+    "/tmp/takt-action-schema-static/modern-mr_a.init.dex.txt": "5d56665b8634428229592af8690483d779810a068e30c21e36959e4841e5035c",
+    "/tmp/takt-action-schema-static/modern-mr_b.init.dex.txt": "1878221370d5208d8c81ae3323c9cb0c1176c7be1728b9446c7312d62d89cf45",
+    "/tmp/takt-action-schema-static/modern-mr_c.init.dex.txt": "66a5bc500efb754097e5746f159cae978534ef5f5defe61a140bbd1d3b0cbc70",
+    "/tmp/takt-action-schema-static/modern-mr_d.init.dex.txt": "71c14bc41caf1b231437ead1b8a13210ed3e1008f81cfd16439189eec6c824db",
+    "/tmp/takt-action-schema-static/modern-mr_f.init.dex.txt": "b59237c31cdd44ca62831198fbcb3fa929a162496844bdf4e029e18f0c3acd5c",
+    "/tmp/takt-action-schema-static/modern-mr_i.init.dex.txt": "af94f0b41100c6d84355ead237cba3a1b1327b98dbd7287a03533f957ae0f38d",
+    "/tmp/takt-action-schema-static/modern-mr_j.init.dex.txt": "fe938607c922ec932aa86b70b5f4cbfb0f6ad195082a0221176b53c62bb5163e",
+    "/tmp/takt-action-schema-static/modern-mr_k.init.dex.txt": "2f5d6f9ed0b185ff3b1d3dca39f5f96935d1e881a3cd0567476a09c34223ce4c",
+    "/tmp/takt-action-schema-static/modern-mr_l.init.dex.txt": "57a38163f2cbf0cf7cb60a510bb0547f6261e270711a5b08f044bad06fbbd657",
+    "/tmp/takt-action-schema-static/modern-parsed-records.json": "9cb20275ec78a6ee0495764e127946a30d576865e48a407bd4cdd89dcb15e0e2",
+    "/tmp/takt-action-schema-static/modern-parser-summary.json": "30059764b14ab68978592bda079a533e3516f77815339d22a7a0d6b862d6014d",
+    "/tmp/takt-action-schema-static/modern-registration-classes.json": "14ca8cbfdfa207d5ab9a2368edf47a3edc0093c336fc1133f022f009dd6b6b6a",
+    "/tmp/takt-action-schema-static/modern-spread-builder.dex.txt": "2482691729fffd81920525c84420576911d44676bbd1f4a7b7423d1164f7d265",
+    "/tmp/takt-action-schema-static/modern-uq_c.dex.txt": "e85b93c0761a705bf1ccc5f423d17c17e9df28642d9fb9cc9167ece6907e50e8",
+    "/tmp/takt-action-schema-static/modern-uq_j.dex.txt": "9fb468a653058cdac3a082fcdf3289f6ff1f5aac31f301644f7d7a99e7d005d3",
+    "/tmp/takt-action-schema-static/modern-uq_j_a.dex.txt": "2159f77a263f0c092a8024a535dbaba6689379012ded6a2ffab338308a21ad61",
+    "/tmp/takt-action-schema-static/modern-wq_a.init.dex.txt": "7036930ae20097abf65ea76a71e704a57da4759c86b0ea33d2ab23e157c169ec",
+    "/tmp/takt-action-schema-static/modern-wq_d.init.dex.txt": "19aeea7d57fff8b8dcdf4e8bc3d3be426767e285a3af291c0d512e5d5f57483a",
+    "/tmp/takt-action-schema-static/modern-xq_b.init.dex.txt": "04398a264f281cf8fa72deac4d1e921d103a243092cfd038376ba74b20dd2322",
+    "/tmp/takt-action-schema-static/modern-xq_c.init.dex.txt": "2874b1ffba08439bf5861401cf7b7e07b594baccc01b46f0e936c1adf17a29a5",
+    "/tmp/takt-action-schema-static/modern-xq_d.init.dex.txt": "e03ef0c59bfdf13c21e4656a9458f79a24afc21c405298146e933d333e4ebe0e",
+    "/tmp/takt-action-schema-static/modern-zq_a.init.dex.txt": "04be5921f19a617ced89c19f3919e8a6809a3a3f526f4615d58b1d7ac530996b",
+    "/tmp/takt-action-schema-static/modern-zq_b.init.dex.txt": "278c3bed6827a79dac94b8fb2c1b6a994e0adbda5d03e4c42f66c3e243ab3d16",
+    "/tmp/takt-action-schema-static/modern-zq_e.init.dex.txt": "4e3e8daf0c1bb9ddecd8bdd87300eb92b78720f33270da95423df5eb28232416",
+    "/tmp/takt-action-schema-static/modern-zq_h.init.dex.txt": "dc4647e2326d20f2445d30070b5c039ff68a3d6cd1a31c7bf7f7b1e8779d540e",
+    "/tmp/takt-action-schema-static/modern-zq_j.init.dex.txt": "09c7fb0c19defabd9a0ced702253c15ba5bd43d48a476841a80a708e2fef0e4f",
+    "/tmp/takt-action-schema-static/parse-modern-action-registry.py": "82a06a31925e811c17dfe872adbd371dcd97e745c39e75645b3119e1289a5f7c",
+    "/tmp/takt-action-schema-static/tqa.init.smali.txt": "56c3bd6bd9f2241e02e79dfbfb420577f3ef82911be30ef02c3802f8d067f2de",
+    "/tmp/takt-action-schema-static/tqe.registry.smali.txt": "e82835cebd9588995d05afd87854f1557705a1a691d9700dc05289d1864c2747",
+    "/tmp/takt-action-schema-static/uqt.class.smali.txt": "2af90db52e89bb33f8ccc97d6fa7ccb9c9507ae554d39bd6221c271190190c3e",
+    "/tmp/takt-action-schema-static/uqv.class.smali.txt": "fdc4ff57438d33e0804d6a45dd8fbc92380691e6d6bca51244d12bbf97f3909a",
+    "/tmp/takt-action-schema-static/modern-action-registry.json": "5d062442c85112de07672db09b89cfa1b8bbbeba3322c2f151d1847d9bc3a042",
+    "/tmp/takt-action-schema-static/a1.categoryAction.smali.txt": "a2bd3bb1ff3a9f714eb96aded111abfb1ba0566f054ebd030cf0d764d56835a7",
+    "/tmp/takt-action-schema-static/a1.categoryIndex.smali.txt": "710ff225974b6861844c305c7a2f93630b96799f2843ee4ab684ede6bfe7d467",
+    "/tmp/takt-action-schema-static/a1.categoryLabel.smali.txt": "f2631766159f5e351477fbec8210461637c3bd9573cac3ed02826b428252f137",
+    "/tmp/takt-action-schema-static/a1.enumFlag.smali.txt": "1dd3f3c693d763c18323d15bc02d78c2d455b8221192e94e053713b107aaf206",
+    "/tmp/takt-action-schema-static/a1.f.flagProbe.smali.txt": "d93b0704944ff872e3d59251b675329a4b3792a15bac46f1f735b2be126cd773",
+    "/tmp/takt-action-schema-static/a1.flagA.smali.txt": "1accab48557cb353614c7035aaed253c416ef8cb97ae3ea5c3a7ab99d103e843",
+    "/tmp/takt-action-schema-static/a1.flagB.smali.txt": "9e3d01774d99cd5a57d3a5757439889e9c0fe101f9a344af03bbbb67e405cd50",
+    "/tmp/takt-action-schema-static/a1.g.flagProbe.smali.txt": "eee209b651db5a728e41b86f821d7ed6d5350846bd741af21ac1e678bcf0ade9",
+    "/tmp/takt-action-schema-static/a1.h.flagProbe.smali.txt": "09eb70d244a94fb3a3b7eee51290e6914056a65be116a80d74c8e9dd9f95344d",
+    "/tmp/takt-action-schema-static/a1.table-init.smali.txt": "9bf6d62cf56bd6316e9f3d3d54eb9833d33ce1e97227717b96844ee90cab82a5",
+    "/tmp/takt-action-schema-static/category-flags.facts.json": "dd651d0bec3d45cb178add96bd12315c2a2f982a28a985b7272b07df6dd95e25",
+    "/tmp/takt-action-schema-static/l.categoryChooser.smali.txt": "56890e3e68c941789dca2202206343f67f87d62e9d18315e46d0141d66c1ff99",
+    "/tmp/takt-action-schema-static/lc.categoryItems.smali.txt": "ff65123e9b0a862bc92caee689b21cd57a0085294a5389352735eb6a1c1c5577",
+    "/tmp/takt-action-schema-static/resources-full.txt": "7bd1d82c6ee20fa88d9e715c030bcacf8e0b6a2db56ac716e56c6def272f315f",
+    "/tmp/takt-action-schema-static/ActionEdit.smali.txt": "b08c306323fac1f69b47272dda474d523b6979c8a5973141d2c6bed9daa17e52",
+    "/tmp/takt-action-schema-static/HasArgsEdit.smali.txt": "dd89737e60670d68eda65eb4217f5d84feb95ce0463fe60295e8b4481b339df0",
+    "/tmp/takt-action-schema-static/a1.A0.smali.txt": "c0fb964411d7861d56da81d975817012716efdd34cbc05aa03191368fdeb9a0e",
+    "/tmp/takt-action-schema-static/a1.category.smali.txt": "49438c5cd5a6bf7207c8192a9e7723ddcccf7046eee1541a0b101bd065ee2d15",
+    "/tmp/takt-action-schema-static/a1.intDefault.smali.txt": "73936d5caa7fdd8da92e82e01e29b0ed4870d6a23b367ec54aa35fa8d617fb60",
+    "/tmp/takt-action-schema-static/a1.intMaximum.smali.txt": "ef68936a860bf7eb6597cfe5af5e085446cb45b60e5fa2bab07901145bf1bc15",
+    "/tmp/takt-action-schema-static/a1.intMinimum.smali.txt": "0bbbeb7981daa2a3087cdf5241f1dd0f60f6d96aa31ae047eabca36e0af38c89",
+    "/tmp/takt-action-schema-static/a1.variableFlag.smali.txt": "0ba02e51d559c7c6566cd31aea00d3617052e79a13c510af021da54fc8c79798",
+    "/tmp/takt-action-schema-static/an.category.smali.txt": "3f5976b709d6109a03a3c13fa68c23078c4712dd2a53e1ccab1054f2ba01bfef",
+    "/tmp/takt-action-schema-static/an.init.smali.txt": "1c65e47d03e589a751ef9b294de2d5db8aec5fd96d3be1144929d6d5dfc0b8cf",
+    "/tmp/takt-action-schema-static/b.intDefault.smali.txt": "e0ba1ea5507ffa8791110d6a9fbeb8f43b4455a6dad7a443f43513692cea5e1d",
+    "/tmp/takt-action-schema-static/b.smali.txt": "615df069cd56f11c594095386a4ec19b8618cd4ba21e5f1cd7c7430ec7895b8a",
+    "/tmp/takt-action-schema-static/common-fields.facts.json": "e5d7af3a133d94b4135f0045999dfa6677e6cb41d3de572063f474585905072b",
+    "/tmp/takt-action-schema-static/wait-code30-facts.json": "f455b3438a959196e1831727f156454cc343d8f00d7ba92635d517d510e22577",
+    "/tmp/takt-action-schema-static/z0.smali.txt": "7bdb52bdfb35171f89ed23e60bb5242c756e963b34a01e9e48514731e319cbc5",
+    "/tmp/takt-action-schema-static/zm.smali.txt": "0fd635416bfb0ce2f3bc639aec310fe96cb980be9e37ebd1c5aa938614f760db",
+    "/tmp/takt-boolean-static/a1-common-a.smali.txt": "1accab48557cb353614c7035aaed253c416ef8cb97ae3ea5c3a7ab99d103e843",
+    "/tmp/takt-boolean-static/a1-common-b.smali.txt": "9e3d01774d99cd5a57d3a5757439889e9c0fe101f9a344af03bbbb67e405cd50",
+    "/tmp/takt-boolean-static/c.smali.txt": "4e494ee94818f96d3839f4734f660adff26d1682356d044b33213cff9c228f97",
+    "/tmp/takt-boolean-static/r1.smali.txt": "af56245488ad66b065d2c36d28f2c81e0a50ca474296c9ec34f84998902a4342",
+    "/tmp/takt-boolean-static/s1.smali.txt": "1a91e87fe9aa3ff9f7b06ed1ba8aca3913ae3aca1d72a147a50298ff6b14a3a5",
+    "/tmp/takt-boolean-static/settings-common-r1.smali.txt": "e8d7d5d196473f422897dd28b2ef7bb18643748de602f326da11374f3c2a683a",
+    "/tmp/takt-boolean-static/ui.smali.txt": "f6fee5212f76e5d63a531fa557657278f6d5cef76357e2061c003c14abbfc529",
+    "/tmp/takt-boolean-static/vp-common-l1.smali.txt": "53a6e989bbfd93f864b6c2f1a2c89960a23d010cb77cca1306553c749b801390",
+    "/tmp/takt-action-schema-static/cua0.class.smali.txt": "89289409f2f73878e02eb5a16fd19b3315e200f59b31048a0975490e0adc9eba",
+    "/tmp/takt-action-schema-static/cwub.class.smali.txt": "f8c99bf427d0d0608d750094c843fdb92e13f30ca552b42794d02e05b92a0c26",
+    "/tmp/takt-action-schema-static/gvc0.class.smali.txt": "535e94dcc252caf9560259d83102cecebb46bcabaee5c44f515b5432eef61c29",
+    "/tmp/takt-action-schema-static/k.bindAction.smali.txt": "b66d40acf19767dc3a0370919f340c04534b38d727df30d5b0ba64666727fc93",
+    "/tmp/takt-action-schema-static/k.legacyHelperSelector.smali.txt": "77f22c34789542bb9e5d825c863358a41bb9a3385223b3fb3df90d3d2e0c2096",
+    "/tmp/takt-action-schema-static/k.postSave.smali.txt": "58658f7d68b435618171717e7dbf3eb2b5816bb8c4c680e5d61ff9bcbce39f7b",
+    "/tmp/takt-action-schema-static/p.postBindBase.smali.txt": "7a69e32bc30fe45e34347ada7cab1153c17689c63352616dac3cfe038245f849",
+    "/tmp/takt-action-schema-static/p.postBindDelegated.smali.txt": "f7ac032d557d6abc3b00da871af266a6d7a8d9686a09854da844bb1b25bc9119",
+    "/tmp/takt-action-schema-static/vp.errorMessageReturn.smali.txt": "eb463af6d1b2e292d86e9c4be243376fc10aa85c5767954467bd22ddfedf52a8",
+    "/tmp/takt-action-schema-static/vp.validationError.smali.txt": "93eb1b71eb5f8ebab98b0f77276e0864f89de1cb6d10788ac7a830a737cc2119",
+    "/tmp/takt-action-schema-static/w0.outputBinding.smali.txt": "5a88512b71e55a097edfe3406357eeeb6f8a37f700aed8dd0cc950d1a2f54a4a",
+    "/tmp/takt-action-schema-static/wait-code30-boundaries.facts.json": "5f798108d30051b04691197bc3c88b69222d5a06c37043a2657c84f03b288641",
+    "/tmp/takt-action-schema-static/yqa.class.smali.txt": "bb3c0ec697f8f92e6670f98a171a2f634a3584302f85a009bfbcc154b7df572c",
+    "/tmp/takt-action-schema-static/yqc.class.smali.txt": "3363a5c1fee0bc009a173e01c37d9e280dc67a144e767e4ff5d0b66d5ac2df18",
+    "/tmp/takt-action-schema-static/yqd.args.smali.txt": "27bc515c471e5c9f66f55790d72d9bfb1935558894949dbf04409fc1548b813b",
+    "/tmp/takt-action-schema-static/yqg.class.smali.txt": "f577ac869a62acf2a4551e826b881de3432b89ffb0bcbf14e861f7899970fad0",
+    "/tmp/takt-action-schema-static/yqh.class.smali.txt": "49e18f6353e299a8ee0aa56c38af1bce87e0ec0919078f83e7037d576356fc2d",
+    "/tmp/takt-action-schema-static/a1.H.smali.txt": "b9f3c1c7ac91aedc6fc245ef0ae7c64c354515324e1d60b8d95b228dfe092446",
+    "/tmp/takt-action-schema-static/a1.f1.smali.txt": "e65f1ff26f22639f90b6d428187339ac51c0f074640e60cee1fa389d6f346d72",
+    "/tmp/takt-action-schema-static/a1.X0.smali.txt": "c910733941048a575ec9a46a7cde2ea80480d80ca81cb82e39833a69a3534f13",
+    "/tmp/takt-action-schema-static/a1.enums.smali.txt": "855c10151431bde9651e137d5e8e8abc5fe7aff14cb65e7d3ae3255483eab69e",
+    "/tmp/takt-action-schema-static/notify-code523-facts.json": "1c11290b18c17598b07b8d799c925359b3b1cfe54d2548f64ef69846097cff6d",
+    "/tmp/takt-action-schema-static/notify-code523-resources.txt": "d8d29f81a38f17f984fa7342786479ea2e2d87618c05c5d585c4ac11209e5277",
+    "/tmp/takt-action-schema-static/legacy-event-state-registry.json": "e9737de9e577e9e48f028bce93c98ce7ce10a54e94f4eb7669ba4220b7961a02",
+    "/tmp/takt-action-schema-static/an.record-base.dex.txt": "0a6bad30ffc52b20eb2293586917f31fb469c5a3589cddf677578bf543594180",
+    "/tmp/takt-action-schema-static/i2.record-class.dex.txt": "7cb210a2721f67d246244cd0cc1003866a839f654dc72e94376f987c3dd4a0b5",
+    "/tmp/takt-action-schema-static/en.record-class.dex.txt": "a665011641047c22667af14763548018c81d87bfe597b113632d6e70e1b1ef4c",
+    "/tmp/takt-action-schema-static/j2.category-flags.dex.txt": "98a45e55b025c1c4ab79131fd944816646b5e8467d8b52bd876feadbb62767e8",
+    "/tmp/takt-action-schema-static/fn.category-flags.dex.txt": "7ac8abd65bc8c5c261894eced72ea61e858eaf22df505daa65738a8200d8f410",
+    "/tmp/takt-action-schema-static/d2$b.category-ui.dex.txt": "a88cd88ec307c2a1094cf1a716d8e64884ade57c444733c8191e73c9dfabf0c1",
+    "/tmp/takt-action-schema-static/cn$b.category-ui.dex.txt": "7c08c81fb2bfc144dfd92ca0c226cf64955d4d5d30ecc1b19a5c24cfaddbbb76",
+    "/tmp/takt-action-schema-static/EventEdit.U2.flag-consumer.dex.txt": "d9c616a6796637e6d4b5c37db8935a767196e89cb80b417286696c623ff13c97",
+    "/tmp/takt-action-schema-static/MonitorService.f8.flag-consumer.dex.txt": "6c4b981dc5f7cfe60d8ce5953c8eeb2cc5dffdfc3c34573a0cbdb26d5bdeac36",
+    "/tmp/takt-action-schema-static/MonitorService.g8.flag-consumer.dex.txt": "d089bf49acf89d55d9986d14d39ed51c870fd53a358dc9c15784ca0680c0c7f3",
+    "/tmp/takt-action-schema-static/MonitorService.k9.flag-consumer.dex.txt": "6c51f13674ae1450e5da490f4ab2068801ffd1f5666d426ee69af41eb9569968",
+    "/tmp/takt-action-schema-static/ReceiverDynamic.flag-consumer.dex.txt": "426d4712a0af109a0e744a5ce2ee32eaf6c249c92a45fbe136fea5739b29aac6",
+    "/tmp/takt-action-schema-static/zm.tuple-constructor.dex.txt": "04763547f3151dab4db62f421e48960c157d7bf76d95dbccddc221c7eb475536",
+    "/tmp/takt-action-schema-static/event-state-category-flags.facts.json": "0d28ca0ab2876ead37e107ea9f6a318b9ce65f775bc7e1e2290b2c951159bb01",
+    "/tmp/takt-action-schema-static/EventEdit.dex.txt": "0874f0374f7c579a70b7f1736dce3ea3844d52e2e6b760a5c95e841de7e9ba92",
+    "/tmp/takt-action-schema-static/StateEdit.dex.txt": "98e0cc94cd6de5a66b3cce79875c265290bb2f14b9a966985c64c855797fbd13",
+    "/tmp/takt-action-schema-static/assemble-variable-input-support.py": "dc6f883cfd7b67e12e30c7342b801a5946c76b449c213faf78d32850bc631386",
+    "/tmp/takt-action-schema-static/cu-c.p.variable-enums.dex.txt": "37e71ca5ae06efc690929998db0476e1af21d383ef58c803e4d139a32cdf49f9",
+    "/tmp/takt-action-schema-static/fn.L.variable-slider.dex.txt": "27cce557e36bcbcfc6e82392964bd0ec00d564c0b2a60fd99d878f46e35a0fd5",
+    "/tmp/takt-action-schema-static/fn.M.variable-enums.dex.txt": "1b39f52537fc6b6ca42774325a99e2aeff662a4c1023ae2cde8a7450be8e9bb3",
+    "/tmp/takt-action-schema-static/j2.V.variable-enums.dex.txt": "67472cb08080597b60b6e3e7865841128457a8488eed347e4e5dbedbb5fc757c",
+    "/tmp/takt-action-schema-static/project-variable-input-support.py": "827c076fa31cc24ee87f32634b0d03107259cf9fae4f6d19eae5527aab82f725",
+    "/tmp/takt-action-schema-static/tasker-6.7.9-legacy-action-registry.json": "d0796b14fadf119e69dbf2f23ccf234bfecbc246fa53e0c9d82015ce6e0a1b07",
+    "/tmp/takt-action-schema-static/tasker-6.7.9-legacy-event-state-registry.json": "0e335daa9ceb5e6fe13e7fa1d3f158d0e69b650cf9e86e3ef7aae1526dbaba4a",
+    "/tmp/takt-action-schema-static/tasker-6.7.9-modern-action-registry.json": "9ce75327dc6fba437d19a451c7813a26af83d8ce7e4baf6532190a358e6c75b1",
+    "/tmp/takt-action-schema-static/variable-input-projection.json": "a554acc19d31a3bd2d57eec901cd920d4346f8ea378bd65f00c330e0ab7108af"
+  },
+  "waitCode30Facts": {
+    "schemaVersion": 1,
+    "reference": {
+      "product": "Tasker",
+      "version": "6.7.9",
+      "apk": "/tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+      "sha256": "4b8122b77b2ab5ce2476764f28b5778fd452ddd28a4331ce646e7649ce35aa06",
+      "evidenceMode": "static-only; no Tasker/class execution"
+    },
+    "action": {
+      "code": 30,
+      "name": "Wait",
+      "rawConstructor": {
+        "class": "net.dinglisch.android.taskerm.z0",
+        "signature": "<init>(IIIILjava/lang/String;[Ljava/lang/Object;)V",
+        "code": 30,
+        "nameResourceId": "0x7f130343",
+        "thirdInteger": 105,
+        "fourthIntegerFlags": 4,
+        "nameToken": "wait",
+        "argumentTupleWidth": 5,
+        "argumentTuples": [
+          [
+            0,
+            "0x7f1312d1",
+            "0:999",
+            0,
+            1
+          ],
+          [
+            0,
+            "0x7f13136a",
+            "0:59",
+            0,
+            1
+          ],
+          [
+            0,
+            "0x7f1312cd",
+            "0:59",
+            0,
+            1
+          ],
+          [
+            0,
+            "0x7f131246",
+            "0:23",
+            0,
+            1
+          ],
+          [
+            0,
+            "0x7f1311c4",
+            "0:60",
+            0,
+            1
+          ]
+        ],
+        "evidence": [
+          "waitRecord",
+          "tupleDecoding"
+        ]
+      },
+      "fields": [
+        {
+          "index": 0,
+          "label": "MS",
+          "rawType": 0,
+          "literalMinimum": 0,
+          "literalMaximum": 999,
+          "descriptorDefault": 0,
+          "rawO0Result": true
+        },
+        {
+          "index": 1,
+          "label": "Seconds",
+          "rawType": 0,
+          "literalMinimum": 0,
+          "literalMaximum": 59,
+          "descriptorDefault": 0,
+          "rawO0Result": true
+        },
+        {
+          "index": 2,
+          "label": "Minutes",
+          "rawType": 0,
+          "literalMinimum": 0,
+          "literalMaximum": 59,
+          "descriptorDefault": 0,
+          "rawO0Result": true
+        },
+        {
+          "index": 3,
+          "label": "Hours",
+          "rawType": 0,
+          "literalMinimum": 0,
+          "literalMaximum": 23,
+          "descriptorDefault": 0,
+          "rawO0Result": true
+        },
+        {
+          "index": 4,
+          "label": "Days",
+          "rawType": 0,
+          "literalMinimum": 0,
+          "literalMaximum": 60,
+          "descriptorDefault": 0,
+          "rawO0Result": true
+        }
+      ],
+      "fieldContractEvidence": [
+        "integerMinimum",
+        "integerMaximum",
+        "integerDefault",
+        "descriptorDefault",
+        "seekbarBinding",
+        "rawO0"
+      ],
+      "thirdIntegerAccessorChain": "z0.<init> third integer -> an.<init> third integer -> an.h -> an.o() -> a1.M(actionCode)",
+      "thirdIntegerAccessorEvidence": [
+        "z0Constructor",
+        "anConstructor",
+        "anGetter",
+        "MGetter"
+      ],
+      "thirdIntegerCategoryDisplayMeaning": null,
+      "variableInputSupport": null,
+      "variableInputEvidence": [],
+      "saveValidation": null,
+      "visibility": null,
+      "declaredOutputs": null,
+      "unknowns": [
+        "Do not infer variableInputSupport from O0=true or max<=1000: actual consumers also select seekbar controls.",
+        "Fourth action-constructor integer 4 and argument-tuple trailing integers 0,1 remain raw; no semantic names assigned.",
+        "Category display/group interpretation of integer 105 has not been established by a category consumer.",
+        "Final Wait save validation, full visibility and declared outputs are not yet closed.",
+        "Common If/Label/Continue Task After Error fields are intentionally excluded; owned by BooleanConditionSemantics."
+      ]
+    },
+    "evidence": {
+      "waitRecord": {
+        "file": "/tmp/takt-action-schema-static/a1.A0.smali.txt",
+        "method": "a1.A0()[Lnet/dinglisch/android/taskerm/z0;",
+        "lines": [
+          13124,
+          13212
+        ],
+        "note": "Previously extracted accepted Wait record; not re-extracted in this slice."
+      },
+      "tupleDecoding": {
+        "file": "/tmp/takt-action-schema-static/zm.smali.txt",
+        "method": "zm.<init>(I[Ljava/lang/Object;)V; zm.m(IIILjava/lang/String;III)V",
+        "lines": [
+          [
+            21,
+            129
+          ],
+          [
+            638,
+            666
+          ]
+        ]
+      },
+      "integerMinimum": {
+        "file": "/tmp/takt-action-schema-static/a1.intMinimum.smali.txt",
+        "method": "a1.d0(II)I -> b.f(String)I"
+      },
+      "integerMaximum": {
+        "file": "/tmp/takt-action-schema-static/a1.intMaximum.smali.txt",
+        "method": "a1.c0(II)I -> b.e(String)I"
+      },
+      "integerDefault": {
+        "file": "/tmp/takt-action-schema-static/a1.intDefault.smali.txt",
+        "method": "a1.b0(II)I -> b.d(String)I"
+      },
+      "descriptorDefault": {
+        "file": "/tmp/takt-action-schema-static/b.intDefault.smali.txt",
+        "method": "b.d(String)I",
+        "note": "Missing third colon field defaults to minimum; '?' maps to Integer.MIN_VALUE."
+      },
+      "seekbarBinding": {
+        "file": "/tmp/takt-action-schema-static/ActionEdit.smali.txt",
+        "method": "ActionEdit.W4(IIII)V; numeric field binding",
+        "lines": [
+          [
+            7836,
+            7863
+          ],
+          [
+            11356,
+            11363
+          ],
+          [
+            11537,
+            11539
+          ],
+          [
+            17299,
+            17324
+          ]
+        ]
+      },
+      "rawO0": {
+        "file": "/tmp/takt-action-schema-static/a1.variableFlag.smali.txt",
+        "method": "a1.O0(II)Z",
+        "note": "Filename is historical, not evidence for a variable-support semantic name. Wait reaches maximum<=1000 branch."
+      },
+      "z0Constructor": {
+        "file": "/tmp/takt-action-schema-static/z0.smali.txt",
+        "method": "z0.<init>(IIIILjava/lang/String;[Ljava/lang/Object;)V"
+      },
+      "anConstructor": {
+        "file": "/tmp/takt-action-schema-static/an.init.smali.txt",
+        "method": "an.<init>(IIILjava/lang/String;I[Ljava/lang/Object;)V"
+      },
+      "anGetter": {
+        "file": "/tmp/takt-action-schema-static/an.category.smali.txt",
+        "method": "an.o()I"
+      },
+      "MGetter": {
+        "file": "/tmp/takt-action-schema-static/a1.category.smali.txt",
+        "method": "a1.M(I)Ljava/lang/Integer;"
+      }
+    }
+  },
+  "commonFieldFacts": {
+    "evidence_kind": "STATIC_APK_CONTROL_FLOW_NOT_NATIVE_EXECUTION",
+    "apk": "/tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+    "apk_sha256": "4b8122b77b2ab5ce2476764f28b5778fd452ddd28a4331ce646e7649ce35aa06",
+    "scope": "Action common configuration: If, Label, Continue Task After Error; Wait applicability and persistence only",
+    "wait": {
+      "code": 30,
+      "name_resource": "0x7f130343 string/an_wait = Wait",
+      "schema_flags": 4,
+      "schema_source": "/tmp/takt-action-schema-static/a1.A0.smali.txt:13198-13210",
+      "if_configuration_available_in_normal_editor": true,
+      "label_configuration_available_in_normal_editor": true,
+      "continue_after_error_configuration_available_in_normal_editor": true,
+      "qualifier": "normal editor is ActionEdit$w.b; do not generalize visibility to other editor modes"
+    },
+    "fresh_action_constructor_defaults": {
+      "descriptor": "Lnet/dinglisch/android/taskerm/c;-><init>(I)V",
+      "source": "/tmp/takt-boolean-static/c.smali.txt:150-239",
+      "if": "I:Ls1; = null; no condition row",
+      "label": "K:String = null; label absent",
+      "stop_on_error": "i:boolean = true",
+      "continue_after_error": false,
+      "qualification": "constructor/source defaults, not inference from a captured UI instance; changing action type may carry the old If list via ActionEdit.V3"
+    },
+    "if": {
+      "model": "c.I:Ls1;",
+      "getter": "c.j()Ls1;",
+      "setter": "c.T(Ls1;)V",
+      "presence": "c.u()Z tests non-null, not non-empty",
+      "read_form": "ActionEdit.X4(I)V -> HasArgsEdit.K1(Lu4;)V -> G1(Ls1;)V; clear rows, return for null, otherwise bind existing rows",
+      "write_form": "ActionEdit.Q4()V -> HasArgsEdit.S0()Ls1; -> c.T; S0 returns null when row container has no children, otherwise rebuilds conditions/connectors",
+      "visibility": "ActionEdit.S4()V -> HasArgsEdit.H1(I)V -> O1()V; common If heading/add controls visible only for mode b and code not in {300,40,38}; rows/removal controls additionally require existing children",
+      "wait_applicability": "Wait code30 is not excluded; a1.b(30)->z0.u() is true because flags & 8 == 0",
+      "new_row_not_action_default": "HasArgsEdit.C0(null,...) constructs r1(): left %, operator Expr$Op.Matches, right null; M1 binds via f/g/j; a newly added row is not the initial action default",
+      "action_type_change": "ActionEdit.V3(ILjava/lang/String;)V preserves prior c.j() only when new a1.b(code) is true, installs new c(code), then c.T(oldList); no prior action means null",
+      "xml_write": "c.d0(I)Lui; writes nested s1.d0 under key if only when c.u() is true; s1 root is ConditionList version1; serializer emits <ConditionList sr=\"if\">",
+      "xml_read": "c.<init>(Lui;)V: version>=5 reads optional nested if into new s1; missing if leaves I null; older versions use legacy s1.P(ui)",
+      "sources": [
+        "/tmp/takt-action-schema-static/ActionEdit.smali.txt:6758-6804",
+        "/tmp/takt-action-schema-static/ActionEdit.smali.txt:8332-8334",
+        "/tmp/takt-action-schema-static/ActionEdit.smali.txt:16755-16761",
+        "/tmp/takt-action-schema-static/ActionEdit.smali.txt:17398-17451",
+        "/tmp/takt-action-schema-static/HasArgsEdit.smali.txt:1485-1547",
+        "/tmp/takt-action-schema-static/HasArgsEdit.smali.txt:2642-2751",
+        "/tmp/takt-boolean-static/c.smali.txt:348-380",
+        "/tmp/takt-boolean-static/c.smali.txt:6641-6655",
+        "/tmp/takt-boolean-static/s1.smali.txt:896-955"
+      ]
+    },
+    "label": {
+      "model": "c.K:String nullable",
+      "presence": "c.S0()Z: K != null",
+      "getter": "c.v0()String",
+      "setter": "c.w1(String)V: TextUtils.isEmpty becomes null, otherwise preserve given string",
+      "read_form": "ActionEdit.X4(-1): normal mode b; code300 forces label on/hides checkbox, otherwise checkbox reflects S0 and edit text shown iff present; existing K loads via v0. Settings.r1(SharedPreferences) always returns false in this APK, so F0 does not suppress normal Label container",
+      "write_form": "Q4: checked B0 writes vp.l1(A0) through w1, unchecked writes null; vp.l1 calls String.trim, therefore blank/whitespace-only form input becomes absent",
+      "wait_default_form": "normal mode Wait code30: container/checkbox visible; fresh K null means unchecked and text input hidden",
+      "xml_write": "c.d0 emits label scalar only when K non-null: <label>escaped text</label>",
+      "xml_read": "c.<init>(ui) reads label when present directly into K, without setter normalization; an explicitly imported empty label can remain non-null",
+      "sources": [
+        "/tmp/takt-action-schema-static/ActionEdit.smali.txt:8118-8239",
+        "/tmp/takt-action-schema-static/ActionEdit.smali.txt:16658-16692",
+        "/tmp/takt-boolean-static/c.smali.txt:385-398",
+        "/tmp/takt-boolean-static/c.smali.txt:5736-5750",
+        "/tmp/takt-boolean-static/c.smali.txt:6658-6664",
+        "/tmp/takt-boolean-static/c.smali.txt:8605-8621",
+        "/tmp/takt-boolean-static/c.smali.txt:8654-8672",
+        "/tmp/takt-boolean-static/settings-common-r1.smali.txt",
+        "/tmp/takt-boolean-static/vp-common-l1.smali.txt"
+      ]
+    },
+    "continue_after_error": {
+      "ui_label": "0x7f1311b2 string/pl_continue_task_after_action_error = Continue Task After Error",
+      "model": "c.i:boolean stores inverse polarity (stop-on-error)",
+      "getter": "c.I1()Z",
+      "setter": "c.G1(Z)V",
+      "read_form": "X4(-1) shows z0 container iff normal mode b and a1.a(code) and (!F0() || !I1()); checkbox y0 gets !I1(); F0 always false through Settings.r1 in this APK",
+      "capability": "a1.a(code)->z0.t(): (flags & 4) != 0; Wait flags4 qualifies",
+      "write_form": "Q4 sets i=false only if container visibility==VISIBLE and checkbox checked; all hidden/unchecked cases set i=true",
+      "wait_default_form": "visible, unchecked for fresh action",
+      "xml_write": "c.d0 omits se when i=true; when i=false writes string false via ui.J: <se>false</se>",
+      "xml_read": "c.<init>(ui) reads ui.j(\"se\",true): absent means i=true, present parsed through ui.i",
+      "native_saved_instance_corroboration_only": "repo evidence 130-ParityFormEvidence.tsk.xml action act1 code30 has <se>false</se>; this is not default evidence or execution evidence",
+      "sources": [
+        "/tmp/takt-action-schema-static/ActionEdit.smali.txt:7931-7981",
+        "/tmp/takt-action-schema-static/ActionEdit.smali.txt:16719-16753",
+        "/tmp/takt-boolean-static/a1-common-a.smali.txt",
+        "/tmp/takt-action-schema-static/z0.smali.txt:37-54",
+        "/tmp/takt-boolean-static/c.smali.txt:330-337",
+        "/tmp/takt-boolean-static/c.smali.txt:4714-4719",
+        "/tmp/takt-boolean-static/c.smali.txt:4742-4747",
+        "/tmp/takt-boolean-static/c.smali.txt:6713-6722"
+      ]
+    },
+    "xml_codec": {
+      "descriptor": "Lnet/dinglisch/android/taskerm/ui;->c(Ljava/lang/Appendable;Landroid/os/Bundle;Ljava/lang/String;ZI)V",
+      "action_root": "c.H0() is Action; c.d0 creates version7 ui",
+      "storage": "ui.T stores String, ui.J stores Boolean.toString, ui.S stores nested Bundle; scalar keys serialize as elements, nested Bundle root uses sr=key",
+      "source": "/tmp/takt-boolean-static/ui.smali.txt:1273-1423,1806-1978,2552-2563,2827-2848,3266-3284"
+    },
+    "remaining_unknowns": [
+      "No new native UI interaction, save/reopen, import/round-trip or runtime execution was performed.",
+      "No universal default claim for cloned/imported actions, restored instance state or non-b editor modes.",
+      "Continue Task After Error runtime failure classification, task continuation and error-variable side effects are outside this configuration/storage slice.",
+      "Fresh constructor defaults and normal binding are closed; later helper/provider mutations outside the inspected common path were not exhaustively audited."
+    ]
+  },
+  "waitCode30BoundaryFacts": {
+    "schemaVersion": 1,
+    "reference": {
+      "product": "Tasker",
+      "version": "6.7.9",
+      "apk": "/tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+      "sha256": "4b8122b77b2ab5ce2476764f28b5778fd452ddd28a4331ce646e7649ce35aa06",
+      "evidenceMode": "static-only; no Tasker/class execution",
+      "acceptedFieldFacts": "/tmp/takt-action-schema-static/wait-code30-facts.json"
+    },
+    "action": {
+      "code": 30,
+      "name": "Wait",
+      "saveValidation": {
+        "status": "partially-closed",
+        "saveGate": {
+          "caller": "net.dinglisch.android.taskerm.ActionEdit.M4()Z",
+          "validator": "net.dinglisch.android.taskerm.ActionEdit.D5()Z",
+          "modelWrite": "net.dinglisch.android.taskerm.ActionEdit.Q4()V",
+          "contract": "M4 invokes D5; the observed Q4 model-write call is reached only when D5 returns true.",
+          "evidence": [
+            "saveGate"
+          ]
+        },
+        "zeroDurationGuard": {
+          "contract": "For action code 30 (the same branch also handles 35), inspect fields 0..4. If every SeekBar progress equals zero and every corresponding HasArgsEdit.w[index] flag is false, return false through the validation-error helper. Any nonzero progress or true w[index] flag exits this zero-only guard and continues validation; it does not itself guarantee successful save.",
+          "rawErrorResourceId": "0x7f130912",
+          "runtimeVariableValuesEvaluatedByThisGuard": false,
+          "evidence": [
+            "zeroDurationGuard",
+            "zeroDurationFailure",
+            "validationErrorWrapper",
+            "validationErrorFalse"
+          ]
+        },
+        "numericBranch": {
+          "contract": "The type-0 branch calls a1.O0(code,index). Its true path calls HasArgsEdit.x2(index,label) and rejects when that returns false; for Wait it then reads SeekBar progress, adds a1.d0(code,index), and compares the resulting integer inclusively against a1.d0/a1.c0. This is not proof of runtime bounds on a substituted variable value.",
+          "evidence": [
+            "numericValidation",
+            "numericRangeCheck",
+            "modeTextValidation"
+          ]
+        },
+        "modelWrites": {
+          "contract": "In Q4's type-0 path, w[index]=true delegates to HasArgsEdit.E1(model,index), which reads the EditText and calls the integer argument model's K(String). The non-w seekbar path reads progress, adds the minimum, then calls c.u1(index,value). These are observed storage paths, not a complete accepted-input grammar.",
+          "evidence": [
+            "saveModeBranch",
+            "saveLiteralBranch",
+            "saveVariableModel"
+          ]
+        },
+        "completeAcceptanceContract": null
+      },
+      "visibility": {
+        "status": "pipeline-closed; Wait-specific dependency data unresolved",
+        "entrypoint": "yq.g.c(ILnet/dinglisch/android/taskerm/c;)[Z",
+        "contract": "Construct an argument-ID list spanning 0 until c.I(); pass it through yq.h.b. Allocate a boolean array of c.I() elements initially all true; overwrite in-range positions using each returned yq.a.a() index and yq.a.b() boolean. There is no direct literal Wait-code branch in this entrypoint.",
+        "argumentOrderingBoundary": "yq.d.a(config,code,argIds) passes argIds and yq.d$a comparator to kotlin.collections.u.W0(Iterable,Comparator). It is not evidence for a native action-schema/catalog filter; no explicit argument-ID removal is present in yq.d.a.",
+        "dependencyEvaluation": "The default yq.h configuration is yq.c. For each argument, yq.c.a(code,index) obtains cw.u$b.k(code,index) and then cw.y.e() as the dependency list, or null when metadata is absent. yq.h.b starts the dependency result true and changes it to false when a dependency callback is false. yq.a.b returns that dependency result directly. Therefore an absent/empty dependency list leaves the result true, but this slice has not established the actual lookup result for code 30 and every field.",
+        "uiConsumer": "gv.w0.v2(code,action) calls yq.g.c and sets the corresponding HasArgsEdit.U[index] row GONE when a returned flag is false. That consumer does not turn true rows visible, so an all-true mask would not alone establish all final UI visibility.",
+        "actualWaitMask": null,
+        "finalWaitFieldVisibility": null,
+        "evidence": [
+          "visibilityEntry",
+          "visibilityGenerator",
+          "visibilityDefaultConfig",
+          "visibilityOrdering",
+          "visibilityDependencyLookup",
+          "visibilityMetadataRoot",
+          "visibilityResultGetter",
+          "visibilityUiConsumer"
+        ]
+      },
+      "declaredOutputs": {
+        "status": "unknown",
+        "value": null,
+        "candidateBoundary": "cu.a0.H(Context,Object)[String] and cu.a0.P()structuredoutput.k have null base implementations, but no Wait-specific route to either was established. Neither is used here as evidence that Wait declares no outputs.",
+        "excludedFalseLeads": [
+          "The retained w0.outputBinding.smali.txt is actually argument-visibility/UI binding, not a declared-output table.",
+          "c.A0() returning mk does not establish an output-provider contract.",
+          "The literal 'output' in HasArgsEdit at line 4208 is an Android camera-crop Intent extra, not action output-variable metadata."
+        ],
+        "evidence": [
+          "genericCandidateReturns",
+          "visibilityUiConsumer",
+          "cropOutputFalseLead"
+        ]
+      },
+      "helperPostProcessing": {
+        "status": "direct Wait branch closed; delegated callback effects unresolved",
+        "entrypoint": "gv.c0.W4(Lnet/dinglisch/android/taskerm/c;Ljava/lang/String;)Lkotlin/Unit;",
+        "timing": "The observed caller is ActionEdit.V3(int,String): after X4(-1), it calls gv.c0.W4, then A3() and u3(). This is a binding/action-change lifecycle call; it must not be described as a proven post-save callback.",
+        "directHook": "W4 reads the action code and calls gv.c0.N4(int,String). N4 does work only for action code 130; code 30 immediately reaches its return path. Thus N4 itself does not modify Wait common fields.",
+        "delegatedHook": "W4 also calls helper.k.u3(u4,String). If helper.k.k is non-null, u3 invokes helper.p.K0(u4,String); otherwise it returns null. The base K0 is not a no-op: it obtains cu.a0.h().c(), converts that Set to a List, and calls private p.Z0(List,String). Z0 may schedule p.J(...)->Single with helper.n callback and otherwise recursively processes the remaining indices.",
+        "helperSelection": "helper.k.l3(int) can retain an existing helper when n3(int) accepts it; otherwise it looks up the action in L2(), creates a helper through Z2 when present, and stores null when absent. The actual helper selected for Wait was not established in this bounded slice.",
+        "commonFieldsPreservedByCompleteHook": null,
+        "evidence": [
+          "hookCaller",
+          "hookEntry",
+          "hookDirectCodeGuard",
+          "hookDelegation",
+          "hookBaseImplementation",
+          "hookAsyncBoundary",
+          "hookSelection",
+          "hookRetainDecision"
+        ]
+      },
+      "unknowns": [
+        "Save validation: the zero-duration rejection and numeric/storage paths are proved, but the full D5 acceptance result also reaches helper.k.f4()Z. The selected Wait helper and any implementation-specific validation remain unresolved; bypassing the zero-only guard is not proof of successful save.",
+        "Visibility: the unresolved concrete data are cw.u$b.k(30,index)->cw.y.e() for each index 0..4. Without those lookup results, do not replace actualWaitMask or finalWaitFieldVisibility with five true values.",
+        "Declared outputs: the authoritative native Wait output-declaration accessor/table and its call chain have not been identified. Null generic cu.a0 base returns and output-like file/method names do not prove an empty output list.",
+        "Helper common fields: N4's code-130-only guard excludes direct changes for Wait, but the actual helper.k.k selected/retained for Wait, any K0 override, and the asynchronous helper.n callback effects are not closed. Do not infer global preservation of If/Label/Continue Task After Error from N4 alone.",
+        "The accepted prior variableInputSupport=null and category-105 semantic unknowns are unchanged. No runtime-variable grammar, category mapping, global registry count, or common-field contract is added by this artifact."
+      ]
+    },
+    "evidence": {
+      "saveGate": {
+        "file": "/tmp/takt-action-schema-static/ActionEdit.smali.txt",
+        "method": "ActionEdit.M4()Z",
+        "lines": [
+          5268,
+          5281
+        ]
+      },
+      "zeroDurationGuard": {
+        "file": "/tmp/takt-action-schema-static/ActionEdit.smali.txt",
+        "method": "ActionEdit.D5()Z",
+        "lines": [
+          1460,
+          1500
+        ]
+      },
+      "zeroDurationFailure": {
+        "file": "/tmp/takt-action-schema-static/ActionEdit.smali.txt",
+        "method": "ActionEdit.D5()Z",
+        "lines": [
+          4411,
+          4422
+        ]
+      },
+      "validationErrorWrapper": {
+        "file": "/tmp/takt-action-schema-static/vp.validationError.smali.txt",
+        "method": "vp.Z(Landroid/content/Context;I[Ljava/lang/Object;)Z"
+      },
+      "validationErrorFalse": {
+        "file": "/tmp/takt-action-schema-static/vp.errorMessageReturn.smali.txt",
+        "method": "vp.a0(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/Object;)Z"
+      },
+      "numericValidation": {
+        "file": "/tmp/takt-action-schema-static/ActionEdit.smali.txt",
+        "method": "ActionEdit.D5()Z",
+        "lines": [
+          [
+            3116,
+            3131
+          ],
+          [
+            3189,
+            3208
+          ]
+        ]
+      },
+      "numericRangeCheck": {
+        "file": "/tmp/takt-action-schema-static/ActionEdit.smali.txt",
+        "method": "ActionEdit.D5()Z",
+        "lines": [
+          3397,
+          3468
+        ]
+      },
+      "modeTextValidation": {
+        "file": "/tmp/takt-action-schema-static/HasArgsEdit.smali.txt",
+        "method": "HasArgsEdit.x2(ILjava/lang/String;)Z",
+        "lines": [
+          5643,
+          5707
+        ]
+      },
+      "saveModeBranch": {
+        "file": "/tmp/takt-action-schema-static/ActionEdit.smali.txt",
+        "method": "ActionEdit.Q4()V",
+        "lines": [
+          17115,
+          17126
+        ]
+      },
+      "saveLiteralBranch": {
+        "file": "/tmp/takt-action-schema-static/ActionEdit.smali.txt",
+        "method": "ActionEdit.Q4()V",
+        "lines": [
+          [
+            17299,
+            17324
+          ],
+          [
+            17382,
+            17388
+          ]
+        ]
+      },
+      "saveVariableModel": {
+        "file": "/tmp/takt-action-schema-static/HasArgsEdit.smali.txt",
+        "method": "HasArgsEdit.E1(Lnet/dinglisch/android/taskerm/u4;I)V",
+        "lines": [
+          1424,
+          1442
+        ]
+      },
+      "visibilityEntry": {
+        "file": "/tmp/takt-action-schema-static/yqg.class.smali.txt",
+        "method": "yq.g.c(ILnet/dinglisch/android/taskerm/c;)[Z",
+        "lines": [
+          56,
+          149
+        ]
+      },
+      "visibilityGenerator": {
+        "file": "/tmp/takt-action-schema-static/yqh.class.smali.txt",
+        "method": "yq.h.b(ILjava/util/List;Ld10/l;Ld10/l;)Ljava/util/List;",
+        "lines": [
+          131,
+          302
+        ]
+      },
+      "visibilityDefaultConfig": {
+        "file": "/tmp/takt-action-schema-static/yqh.class.smali.txt",
+        "method": "yq.h.<init>(Lyq/b;ILkotlin/jvm/internal/m;)V",
+        "lines": [
+          104,
+          118
+        ]
+      },
+      "visibilityOrdering": {
+        "file": "/tmp/takt-action-schema-static/yqd.args.smali.txt",
+        "method": "yq.d.a(Lyq/b;ILjava/util/List;)Ljava/util/List;"
+      },
+      "visibilityDependencyLookup": {
+        "file": "/tmp/takt-action-schema-static/yqc.class.smali.txt",
+        "method": "yq.c.a(II)Ljava/util/List;",
+        "lines": [
+          69,
+          98
+        ]
+      },
+      "visibilityMetadataRoot": {
+        "file": "/tmp/takt-action-schema-static/cwub.class.smali.txt",
+        "method": "cw.u$b.k(II)Lcw/y; -> cw.u$b.j(I)Lcw/x;",
+        "lines": [
+          430,
+          481
+        ]
+      },
+      "visibilityResultGetter": {
+        "file": "/tmp/takt-action-schema-static/yqa.class.smali.txt",
+        "method": "yq.a.b()Z",
+        "lines": [
+          101,
+          107
+        ]
+      },
+      "visibilityUiConsumer": {
+        "file": "/tmp/takt-action-schema-static/w0.outputBinding.smali.txt",
+        "method": "gv.w0.v2(ILnet/dinglisch/android/taskerm/c;)V",
+        "note": "Historical filename is not semantic evidence for declared outputs."
+      },
+      "genericCandidateReturns": {
+        "file": "/tmp/takt-action-schema-static/cua0.class.smali.txt",
+        "method": "cu.a0.H(Landroid/content/Context;Ljava/lang/Object;)[Ljava/lang/String; and cu.a0.P()Lcom/joaomgcd/taskerm/structuredoutput/k;",
+        "lines": [
+          [
+            1146,
+            1164
+          ],
+          [
+            1342,
+            1355
+          ]
+        ]
+      },
+      "cropOutputFalseLead": {
+        "file": "/tmp/takt-action-schema-static/HasArgsEdit.smali.txt",
+        "lines": [
+          4177,
+          4216
+        ]
+      },
+      "hookCaller": {
+        "file": "/tmp/takt-action-schema-static/ActionEdit.smali.txt",
+        "method": "ActionEdit.V3(ILjava/lang/String;)V",
+        "lines": [
+          7171,
+          7183
+        ]
+      },
+      "hookEntry": {
+        "file": "/tmp/takt-action-schema-static/gvc0.class.smali.txt",
+        "method": "gv.c0.W4(Lnet/dinglisch/android/taskerm/c;Ljava/lang/String;)Lkotlin/Unit;",
+        "lines": [
+          3227,
+          3245
+        ]
+      },
+      "hookDirectCodeGuard": {
+        "file": "/tmp/takt-action-schema-static/gvc0.class.smali.txt",
+        "method": "gv.c0.N4(ILjava/lang/String;)V",
+        "lines": [
+          [
+            558,
+            576
+          ],
+          [
+            735,
+            738
+          ]
+        ]
+      },
+      "hookDelegation": {
+        "file": "/tmp/takt-action-schema-static/k.postSave.smali.txt",
+        "method": "helper.k.u3(Lnet/dinglisch/android/taskerm/u4;Ljava/lang/String;)Lkotlin/Unit;",
+        "note": "Historical filename is not evidence that this runs after save."
+      },
+      "hookBaseImplementation": {
+        "file": "/tmp/takt-action-schema-static/p.postBindBase.smali.txt",
+        "method": "helper.p.K0(Lnet/dinglisch/android/taskerm/u4;Ljava/lang/String;)V",
+        "note": "Despite the filename, this is not an empty base method."
+      },
+      "hookAsyncBoundary": {
+        "file": "/tmp/takt-action-schema-static/p.postBindDelegated.smali.txt",
+        "method": "helper.p.Z0(Ljava/util/List;Ljava/lang/String;)V"
+      },
+      "hookSelection": {
+        "file": "/tmp/takt-action-schema-static/k.bindAction.smali.txt",
+        "method": "helper.k.l3(I)V"
+      },
+      "hookRetainDecision": {
+        "file": "/tmp/takt-action-schema-static/k.legacyHelperSelector.smali.txt",
+        "method": "helper.k.n3(I)Z -> helper.p.E0(I)Z"
+      },
+      "finalHelperValidation": {
+        "file": "/tmp/takt-action-schema-static/ActionEdit.smali.txt",
+        "method": "ActionEdit.D5()Z",
+        "lines": [
+          4395,
+          4409
+        ]
+      }
+    }
+  },
+  "notifyCode523Facts": {
+    "schemaVersion": 1,
+    "correction": {"correctedAt": "2026-12-02", "reason": "descriptor column misaligned by one in prior facts file", "sourceLines": [560, 562, 564, 682]},
+    "reference": {
+      "product": "Tasker",
+      "version": "6.7.9",
+      "apk": "/tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+      "sha256": "4b8122b77b2ab5ce2476764f28b5778fd452ddd28a4331ce646e7649ce35aa06",
+      "evidenceMode": "static-only; no Tasker/class execution"
+    },
+    "action": {
+      "code": 523,
+      "name": "Notify",
+      "rawConstructor": {
+        "class": "net.dinglisch.android.taskerm.z0",
+        "signature": "<init>(IIIILjava/lang/String;[Ljava/lang/Object;)V",
+        "code": 523,
+        "nameResourceId": "0x7f130293",
+        "thirdInteger": 10,
+        "fourthIntegerFlags": 0,
+        "nameToken": "notification",
+        "argumentTupleWidth": 5,
+        "argumentTuples": [
+          [1, "0x7f1313d9", "w:1", 0, 1],
+          [1, "0x7f1313c0", "s:3:?", 0, 0],
+          [4, "0x7f131248", "", 0, 0],
+          [0, "0x7f1312e9", "0:99", 0, 0],
+          [3, "0x7f13131c", "", 0, 0],
+          [0, "0x7f131329", "1:5:3", 0, 0],
+          [3, "0x7f13134d", "", 0, 0],
+          [0, "0x7f131289", "", 0, 0],
+          [0, "0x7f13128a", "0:1000:0", 0, 0],
+          [1, "0x7f131392", "f:2:?", 0, 0],
+          [1, "0x7f131404", "v:4:?", 0, 0],
+          [1, "0x7f131184", "notcatoreo:1:?", 0, 0],
+          [1, "0x7f130bb2", "t:2:?", 0, 1],
+          [3, "0x7f130ce2", "", 0, 0],
+          [1, "0x7f13180d", "t:1:?", 0, 0],
+          [1, "0x7f130a62", "t:1:?", 0, 0]
+        ],
+        "evidence": ["notifyRecord", "tupleDecoding"]
+      },
+      "fields": [
+        {"index": 0, "label": "Title", "rawType": 1, "literalMinimum": null, "literalMaximum": null, "descriptorDefault": null, "rawO0Result": false},
+        {"index": 1, "label": "Text", "rawType": 1, "literalMinimum": null, "literalMaximum": null, "descriptorDefault": null, "rawO0Result": true},
+        {"index": 2, "label": "Icon", "rawType": 4, "literalMinimum": null, "literalMaximum": null, "descriptorDefault": null, "rawO0Result": true},
+        {"index": 3, "label": "Number", "rawType": 0, "literalMinimum": 0, "literalMaximum": 99, "descriptorDefault": 0, "rawO0Result": true},
+        {"index": 4, "label": "Permanent", "rawType": 3, "literalMinimum": null, "literalMaximum": null, "descriptorDefault": null, "rawO0Result": false},
+        {"index": 5, "label": "Priority", "rawType": 0, "literalMinimum": 1, "literalMaximum": 5, "descriptorDefault": 3, "rawO0Result": true},
+        {"index": 6, "label": "Repeat Alert", "rawType": 3, "literalMinimum": null, "literalMaximum": null, "descriptorDefault": null, "rawO0Result": false},
+        {"index": 7, "label": "LED Colour", "rawType": 0, "literalMinimum": -2147483648, "literalMaximum": 2147483647, "descriptorDefault": -2147483648, "rawO0Result": false},
+        {"index": 8, "label": "LED Rate", "rawType": 0, "literalMinimum": 0, "literalMaximum": 1000, "descriptorDefault": 0, "rawO0Result": true},
+        {"index": 9, "label": "Sound File", "rawType": 1, "literalMinimum": null, "literalMaximum": null, "descriptorDefault": null, "rawO0Result": true},
+        {"index": 10, "label": "Vibration Pattern", "rawType": 1, "literalMinimum": null, "literalMaximum": null, "descriptorDefault": null, "rawO0Result": true},
+        {"index": 11, "label": "Category", "rawType": 1, "literalMinimum": null, "literalMaximum": null, "descriptorDefault": null, "rawO0Result": true},
+        {"index": 12, "label": "Intensity Pattern", "rawType": 1, "literalMinimum": null, "literalMaximum": null, "descriptorDefault": null, "rawO0Result": true},
+        {"index": 13, "label": "Live Update", "rawType": 3, "literalMinimum": null, "literalMaximum": null, "descriptorDefault": null, "rawO0Result": false},
+        {"index": 14, "label": "Short Critical Text", "rawType": 1, "literalMinimum": null, "literalMaximum": null, "descriptorDefault": null, "rawO0Result": true},
+        {"index": 15, "label": "Group", "rawType": 1, "literalMinimum": null, "literalMaximum": null, "descriptorDefault": null, "rawO0Result": true}
+      ],
+      "fieldContractEvidence": ["integerMinimum", "integerMaximum", "integerDefault", "descriptorDefault", "rawO0", "seekbarBinding", "resourceLabels", "ledColourEnum"],
+      "thirdIntegerAccessorChain": "z0.<init> third integer -> an.<init> third integer -> an.h -> an.o() -> a1.M(actionCode)",
+      "thirdIntegerAccessorEvidence": ["z0Constructor", "anConstructor", "anGetter", "MGetter"],
+      "thirdIntegerCategoryDisplayMeaning": null,
+      "variableInputSupport": null,
+      "variableInputEvidence": [],
+      "saveValidation": null,
+      "visibility": null,
+      "declaredOutputs": null,
+      "unknowns": [
+        "rawO0Result records only the observed a1.O0(code,index) boolean; O0 also selects seekbar controls and is not evidence of variable-input support. No actual per-field variable-button/model consumer was traced, so variableInputSupport remains null.",
+        "Numeric minimum/maximum/default facts are populated only for rawType 0. For rawType 1, 3, and 4 fields, value domains and descriptor-default semantics remain unknown; string descriptor tokens do not establish accepted values or enums.",
+        "LED Colour (index 7) is the only Notify field with resource-backed native enum values established here: the default-locale array is Red, Green, Blue, Yellow, Turquoise, Purple, Orange, Pink, White. The priority labels/meaning for values 1..5 and all string field choices remain unknown.",
+        "The descriptor parser's Integer.MIN_VALUE/Integer.MAX_VALUE outputs for LED Colour are raw unspecified-bound/default sentinels, not concrete allowed values.",
+        "Fourth action-constructor integer 0 and argument-tuple trailing integers remain raw; no semantic names assigned.",
+        "The third constructor integer 10's category/display meaning has not been established by a category consumer.",
+        "Notify-specific save validation, full visibility, declared outputs and runtime effects are not established by this static parameter artifact.",
+        "Common If/Label/Continue Task After Error fields are intentionally excluded; owned by BooleanConditionSemantics."
+      ]
+    },
+    "evidence": {
+      "notifyRecord": {"file": "/tmp/takt-action-schema-static/a1.A0.smali.txt", "method": "a1.A0()[Lnet/dinglisch/android/taskerm/z0;", "lines": [454, 702], "note": "Existing extraction reused; Notify action code 523 record and its 16 five-object argument tuples."},
+      "tupleDecoding": {"file": "/tmp/takt-action-schema-static/zm.smali.txt", "method": "zm.<init>(I[Ljava/lang/Object;)V; zm.m(IIILjava/lang/String;III)V", "lines": [[21, 129], [638, 666]]},
+      "integerMinimum": {"file": "/tmp/takt-action-schema-static/a1.intMinimum.smali.txt", "method": "a1.d0(II)I -> b.f(String)I"},
+      "integerMaximum": {"file": "/tmp/takt-action-schema-static/a1.intMaximum.smali.txt", "method": "a1.c0(II)I -> b.e(String)I"},
+      "integerDefault": {"file": "/tmp/takt-action-schema-static/a1.intDefault.smali.txt", "method": "a1.b0(II)I -> b.d(String)I"},
+      "descriptorDefault": {"file": "/tmp/takt-action-schema-static/b.intDefault.smali.txt", "method": "b.d(String)I", "lines": [1, 66], "note": "Missing third colon field falls back to b.f; '?' maps to Integer.MIN_VALUE."},
+      "descriptorSentinels": {"file": "/tmp/takt-action-schema-static/b.smali.txt", "method": "b.f(String)I; b.e(String)I", "lines": [[240, 281], [283, 324]], "note": "Empty descriptors map to Integer.MAX_VALUE for maximum and Integer.MIN_VALUE for minimum; these are preserved as raw parser sentinels."},
+      "rawTypeNames": {"file": "/tmp/takt-action-schema-static/b.smali.txt", "method": "b.b(I)Ljava/lang/String;", "lines": [78, 151], "note": "Packed switch maps raw type 0=int, 1=str, 2=app, 3=bool, 4=icon, 5=bundle, 6=scene."},
+      "rawO0": {"file": "/tmp/takt-action-schema-static/a1.variableFlag.smali.txt", "method": "a1.O0(II)Z", "lines": [1, 87], "note": "Notify results are derived from action-specific guards and the descriptor maximum threshold <=1000; this return is not a variable-support semantic."},
+      "rawO0FieldSelector": {"file": "/tmp/takt-action-schema-static/a1.X0.smali.txt", "method": "a1.X0(II)Z", "lines": [1, 18], "note": "X0 compares the action's a1.H(code) index against the requested field index."},
+      "rawO0CategorySelector": {"file": "/tmp/takt-action-schema-static/a1.H.smali.txt", "method": "a1.H(I)I", "lines": [1, 65], "note": "For code 523, the default return is -1; no valid Notify field is singled out by X0."},
+      "rawO0ActionThreshold": {"file": "/tmp/takt-action-schema-static/a1.f1.smali.txt", "method": "a1.f1(I)Z", "lines": [1, 16], "note": "Returns true only for action codes >=1000; code 523 is below this threshold."},
+      "seekbarBinding": {"file": "/tmp/takt-action-schema-static/ActionEdit.smali.txt", "method": "ActionEdit.W4(IIII)V; ActionEdit numeric-field binding", "lines": [[11292, 11363], [17299, 17324]], "note": "The O0 true branch selects the seekbar-bound path; this does not establish variable input support."},
+      "actionAndFieldLabels": {"file": "/tmp/takt-action-schema-static/notify-code523-resources.txt", "method": "aapt2 dump resources <official APK>", "lines": [[1, 2], [21, 22], [42, 43], [63, 64], [85, 86], [106, 107], [127, 128], [148, 149], [169, 170], [190, 191], [211, 212], [232, 233], [253, 254], [275, 276], [296, 297], [317, 318], [338, 339]], "note": "The unqualified () values are the English default-locale action and field labels."},
+      "ledColourEnum": {"file": "/tmp/takt-action-schema-static/a1.enums.smali.txt", "method": "a1.P0(Landroid/content/res/Resources;IILnet/dinglisch/android/taskerm/c;)[Ljava/lang/String;", "lines": [[417, 428], [898, 915]], "resourceFile": "/tmp/takt-action-schema-static/notify-code523-resources.txt", "resourceLines": [359, 363], "resourceId": "0x7f030060", "resourceName": "array/led_colours", "defaultValues": ["Red", "Green", "Blue", "Yellow", "Turquoise", "Purple", "Orange", "Pink", "White"], "note": "The Notify code 523 branch selects array/led_colours for field index 7."},
+      "z0Constructor": {"file": "/tmp/takt-action-schema-static/z0.smali.txt", "method": "z0.<init>(IIIILjava/lang/String;[Ljava/lang/Object;)V"},
+      "anConstructor": {"file": "/tmp/takt-action-schema-static/an.init.smali.txt", "method": "an.<init>(IIILjava/lang/String;I[Ljava/lang/Object;)V"},
+      "anGetter": {"file": "/tmp/takt-action-schema-static/an.category.smali.txt", "method": "an.o()I"},
+      "MGetter": {"file": "/tmp/takt-action-schema-static/a1.category.smali.txt", "method": "a1.M(I)Ljava/lang/Integer;"}
+    }
+  },
+  "categoryAndFlagFacts": {
+    "schemaVersion": 1,
+    "reference": {
+      "product": "Tasker",
+      "version": "6.7.9",
+      "apk": "/tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+      "sha256": "4b8122b77b2ab5ce2476764f28b5778fd452ddd28a4331ce646e7649ce35aa06",
+      "evidenceMode": "STATIC_APK_CONTROL_FLOW_NOT_NATIVE_EXECUTION"
+    },
+    "action": {
+      "scope": "299-record legacy action registry; action-constructor third and fourth integers only",
+      "constructor": {
+        "class": "net.dinglisch.android.taskerm.z0",
+        "signature": "<init>(IIIILjava/lang/String;[Ljava/lang/Object;)V",
+        "thirdInt": "stable category code (map key), not category ordinal or string resource ID",
+        "fourthInt": "independent bit flags stored in z0.k",
+        "evidence": [
+          "constructor",
+          "constructorStorage",
+          "categoryGetter",
+          "categoryWrapper"
+        ]
+      }
+    },
+    "category": {
+      "status": "proven",
+      "lookupMethod": "a1.Q(Landroid/content/res/Resources;I)Ljava/lang/String;",
+      "consumerChain": [
+        "a1.M(I)Ljava/lang/Integer;",
+        "ActionEdit.c5()V",
+        "l.C(ZZI)V",
+        "a1.Q(Landroid/content/res/Resources;I)Ljava/lang/String;"
+      ],
+      "evidence": [
+        "categoryConsumer",
+        "chooserHeading",
+        "categoryIndex",
+        "categoryLabel",
+        "categoryMap",
+        "categoryMembership",
+        "categoryItems",
+        "chooserItems"
+      ],
+      "mapping": [
+        {
+          "value": 10,
+          "resourceId": "0x7f1304e5",
+          "key": "cn_alert",
+          "english": "Alert",
+          "lines": [
+            58506,
+            58507
+          ],
+          "registryRecords": 17
+        },
+        {
+          "value": 15,
+          "resourceId": "0x7f1304e6",
+          "key": "cn_app",
+          "english": "App",
+          "lines": [
+            58526,
+            58527
+          ],
+          "registryRecords": 4
+        },
+        {
+          "value": 20,
+          "resourceId": "0x7f1304e7",
+          "key": "cn_audio",
+          "english": "Audio",
+          "lines": [
+            58547,
+            58548
+          ],
+          "registryRecords": 16
+        },
+        {
+          "value": 30,
+          "resourceId": "0x7f1304e9",
+          "key": "cn_dialog",
+          "english": "Settings",
+          "lines": [
+            58589,
+            58590
+          ],
+          "registryRecords": 38
+        },
+        {
+          "value": 35,
+          "resourceId": "0x7f13119c",
+          "key": "pl_code",
+          "english": "Code",
+          "lines": [
+            154252,
+            154253
+          ],
+          "registryRecords": 6
+        },
+        {
+          "value": 40,
+          "resourceId": "0x7f1304ea",
+          "key": "cn_display",
+          "english": "Display",
+          "lines": [
+            58611,
+            58612
+          ],
+          "registryRecords": 13
+        },
+        {
+          "value": 50,
+          "resourceId": "0x7f1304ec",
+          "key": "cn_file",
+          "english": "File",
+          "lines": [
+            58653,
+            58654
+          ],
+          "registryRecords": 22
+        },
+        {
+          "value": 51,
+          "resourceId": "0x7f1304ed",
+          "key": "cn_google_drive",
+          "english": "Google Drive",
+          "lines": [
+            58675,
+            58676
+          ],
+          "registryRecords": 0
+        },
+        {
+          "value": 52,
+          "resourceId": "0x7f1304ef",
+          "key": "cn_image",
+          "english": "Image",
+          "lines": [
+            58716,
+            58717
+          ],
+          "registryRecords": 7
+        },
+        {
+          "value": 55,
+          "resourceId": "0x7f1304f0",
+          "key": "cn_input",
+          "english": "Input",
+          "lines": [
+            58737,
+            58738
+          ],
+          "registryRecords": 6
+        },
+        {
+          "value": 60,
+          "resourceId": "0x7f131298",
+          "key": "pl_location",
+          "english": "Location",
+          "lines": [
+            159489,
+            159490
+          ],
+          "registryRecords": 4
+        },
+        {
+          "value": 65,
+          "resourceId": "0x7f1304f2",
+          "key": "cn_media",
+          "english": "Media",
+          "lines": [
+            58779,
+            58780
+          ],
+          "registryRecords": 14
+        },
+        {
+          "value": 80,
+          "resourceId": "0x7f1304f4",
+          "key": "cn_net",
+          "english": "Net",
+          "lines": [
+            58822,
+            58823
+          ],
+          "registryRecords": 15
+        },
+        {
+          "value": 90,
+          "resourceId": "0x7f1304f5",
+          "key": "cn_phone",
+          "english": "Phone",
+          "lines": [
+            58843,
+            58844
+          ],
+          "registryRecords": 15
+        },
+        {
+          "value": 100,
+          "resourceId": "0x7f1304f6",
+          "key": "cn_plugin",
+          "english": "Plugin",
+          "lines": [
+            58864,
+            58865
+          ],
+          "registryRecords": 0
+        },
+        {
+          "value": 102,
+          "resourceId": "0x7f1304f8",
+          "key": "cn_scene",
+          "english": "Scene",
+          "lines": [
+            58905,
+            58906
+          ],
+          "registryRecords": 25
+        },
+        {
+          "value": 103,
+          "resourceId": "0x7f1304f9",
+          "key": "cn_scene_v2",
+          "english": "Scene V2",
+          "lines": [
+            58926,
+            58927
+          ],
+          "registryRecords": 0
+        },
+        {
+          "value": 104,
+          "resourceId": "0x7f1304fc",
+          "key": "cn_system",
+          "english": "System",
+          "lines": [
+            58989,
+            58990
+          ],
+          "registryRecords": 12
+        },
+        {
+          "value": 105,
+          "resourceId": "0x7f1304fd",
+          "key": "cn_task_control",
+          "english": "Task",
+          "lines": [
+            59010,
+            59011
+          ],
+          "registryRecords": 11
+        },
+        {
+          "value": 110,
+          "resourceId": "0x7f1304fe",
+          "key": "cn_tasker",
+          "english": "Tasker",
+          "lines": [
+            59031,
+            59032
+          ],
+          "registryRecords": 18
+        },
+        {
+          "value": 120,
+          "resourceId": "0x7f130502",
+          "key": "cn_variable",
+          "english": "Variables",
+          "lines": [
+            59113,
+            59114
+          ],
+          "registryRecords": 17
+        },
+        {
+          "value": 125,
+          "resourceId": "0x7f130503",
+          "key": "cn_zoom",
+          "english": "Zoom",
+          "lines": [
+            59134,
+            59135
+          ],
+          "registryRecords": 10
+        },
+        {
+          "value": 130,
+          "resourceId": "0x7f130500",
+          "key": "cn_third_party",
+          "english": "3rd Party",
+          "lines": [
+            59072,
+            59073
+          ],
+          "registryRecords": 15
+        },
+        {
+          "value": 140,
+          "resourceId": "0x7f130416",
+          "key": "blank",
+          "english": "",
+          "lines": [
+            53120,
+            53121
+          ],
+          "registryRecords": 13
+        },
+        {
+          "value": 141,
+          "resourceId": "0x7f1304f1",
+          "key": "cn_matter_home_automation",
+          "english": "Matter Home Automation (Experimental)",
+          "lines": [
+            58758,
+            58759
+          ],
+          "registryRecords": 0
+        },
+        {
+          "value": 142,
+          "resourceId": "0x7f131179",
+          "key": "pl_calendar",
+          "english": "Calendar",
+          "lines": [
+            153513,
+            153514
+          ],
+          "registryRecords": 1
+        }
+      ],
+      "registryThirdIntValues": [
+        10,
+        15,
+        20,
+        30,
+        35,
+        40,
+        50,
+        52,
+        55,
+        60,
+        65,
+        80,
+        90,
+        102,
+        104,
+        105,
+        110,
+        120,
+        125,
+        130,
+        140,
+        142
+      ],
+      "registryThirdIntValuesWithoutAnyCategoryResource": [],
+      "registryThirdIntValuesWithoutCnResource": [
+        35,
+        60,
+        140,
+        142
+      ],
+      "cnResources": [
+        {
+          "resourceId": "0x7f1304e4",
+          "key": "cn_ai",
+          "english": "AI",
+          "lines": [
+            58486,
+            58487
+          ]
+        },
+        {
+          "resourceId": "0x7f1304e5",
+          "key": "cn_alert",
+          "english": "Alert",
+          "lines": [
+            58506,
+            58507
+          ]
+        },
+        {
+          "resourceId": "0x7f1304e6",
+          "key": "cn_app",
+          "english": "App",
+          "lines": [
+            58526,
+            58527
+          ]
+        },
+        {
+          "resourceId": "0x7f1304e7",
+          "key": "cn_audio",
+          "english": "Audio",
+          "lines": [
+            58547,
+            58548
+          ]
+        },
+        {
+          "resourceId": "0x7f1304e8",
+          "key": "cn_datetime",
+          "english": "Date/Time",
+          "lines": [
+            58568,
+            58569
+          ]
+        },
+        {
+          "resourceId": "0x7f1304e9",
+          "key": "cn_dialog",
+          "english": "Settings",
+          "lines": [
+            58589,
+            58590
+          ]
+        },
+        {
+          "resourceId": "0x7f1304ea",
+          "key": "cn_display",
+          "english": "Display",
+          "lines": [
+            58611,
+            58612
+          ]
+        },
+        {
+          "resourceId": "0x7f1304eb",
+          "key": "cn_encryption",
+          "english": "Crypt",
+          "lines": [
+            58633,
+            58634
+          ]
+        },
+        {
+          "resourceId": "0x7f1304ec",
+          "key": "cn_file",
+          "english": "File",
+          "lines": [
+            58653,
+            58654
+          ]
+        },
+        {
+          "resourceId": "0x7f1304ed",
+          "key": "cn_google_drive",
+          "english": "Google Drive",
+          "lines": [
+            58675,
+            58676
+          ]
+        },
+        {
+          "resourceId": "0x7f1304ee",
+          "key": "cn_hardware",
+          "english": "Hardware",
+          "lines": [
+            58695,
+            58696
+          ]
+        },
+        {
+          "resourceId": "0x7f1304ef",
+          "key": "cn_image",
+          "english": "Image",
+          "lines": [
+            58716,
+            58717
+          ]
+        },
+        {
+          "resourceId": "0x7f1304f0",
+          "key": "cn_input",
+          "english": "Input",
+          "lines": [
+            58737,
+            58738
+          ]
+        },
+        {
+          "resourceId": "0x7f1304f1",
+          "key": "cn_matter_home_automation",
+          "english": "Matter Home Automation (Experimental)",
+          "lines": [
+            58758,
+            58759
+          ]
+        },
+        {
+          "resourceId": "0x7f1304f2",
+          "key": "cn_media",
+          "english": "Media",
+          "lines": [
+            58779,
+            58780
+          ]
+        },
+        {
+          "resourceId": "0x7f1304f3",
+          "key": "cn_misc",
+          "english": "Misc",
+          "lines": [
+            58801,
+            58802
+          ]
+        },
+        {
+          "resourceId": "0x7f1304f4",
+          "key": "cn_net",
+          "english": "Net",
+          "lines": [
+            58822,
+            58823
+          ]
+        },
+        {
+          "resourceId": "0x7f1304f5",
+          "key": "cn_phone",
+          "english": "Phone",
+          "lines": [
+            58843,
+            58844
+          ]
+        },
+        {
+          "resourceId": "0x7f1304f6",
+          "key": "cn_plugin",
+          "english": "Plugin",
+          "lines": [
+            58864,
+            58865
+          ]
+        },
+        {
+          "resourceId": "0x7f1304f7",
+          "key": "cn_power",
+          "english": "Power",
+          "lines": [
+            58884,
+            58885
+          ]
+        },
+        {
+          "resourceId": "0x7f1304f8",
+          "key": "cn_scene",
+          "english": "Scene",
+          "lines": [
+            58905,
+            58906
+          ]
+        },
+        {
+          "resourceId": "0x7f1304f9",
+          "key": "cn_scene_v2",
+          "english": "Scene V2",
+          "lines": [
+            58926,
+            58927
+          ]
+        },
+        {
+          "resourceId": "0x7f1304fa",
+          "key": "cn_script",
+          "english": "Script",
+          "lines": [
+            58947,
+            58948
+          ]
+        },
+        {
+          "resourceId": "0x7f1304fb",
+          "key": "cn_sensor",
+          "english": "Sensor",
+          "lines": [
+            58968,
+            58969
+          ]
+        },
+        {
+          "resourceId": "0x7f1304fc",
+          "key": "cn_system",
+          "english": "System",
+          "lines": [
+            58989,
+            58990
+          ]
+        },
+        {
+          "resourceId": "0x7f1304fd",
+          "key": "cn_task_control",
+          "english": "Task",
+          "lines": [
+            59010,
+            59011
+          ]
+        },
+        {
+          "resourceId": "0x7f1304fe",
+          "key": "cn_tasker",
+          "english": "Tasker",
+          "lines": [
+            59031,
+            59032
+          ]
+        },
+        {
+          "resourceId": "0x7f1304ff",
+          "key": "cn_text",
+          "english": "Text",
+          "lines": [
+            59051,
+            59052
+          ]
+        },
+        {
+          "resourceId": "0x7f130500",
+          "key": "cn_third_party",
+          "english": "3rd Party",
+          "lines": [
+            59072,
+            59073
+          ]
+        },
+        {
+          "resourceId": "0x7f130501",
+          "key": "cn_ui",
+          "english": "UI",
+          "lines": [
+            59092,
+            59093
+          ]
+        },
+        {
+          "resourceId": "0x7f130502",
+          "key": "cn_variable",
+          "english": "Variables",
+          "lines": [
+            59113,
+            59114
+          ]
+        },
+        {
+          "resourceId": "0x7f130503",
+          "key": "cn_zoom",
+          "english": "Zoom",
+          "lines": [
+            59134,
+            59135
+          ]
+        }
+      ],
+      "notes": [
+        "Some category labels deliberately use non-cn_ resources; absence of a cn_ key is not absence of a mapping.",
+        "140 maps to blank with empty English label and is separately recognized by a1.q(I)Z; no new visible label is invented.",
+        "Mappings with zero registryRecords exist in the category map but are not used by this 299-record legacy subset.",
+        "English is the default () resource value, not a guessed translation; cn_dialog is Settings and cn_task_control is Task."
+      ]
+    },
+    "flags": {
+      "bitNumbering": "zero-based positions; mask 8 is bit position 3 (the user wording bit 4 refers to the fourth bit).",
+      "table": [
+        {
+          "mask": 1,
+          "bitPosition": 0,
+          "getter": "z0.v()Z",
+          "predicate": "(flags & 1) != 0",
+          "wrapper": "a1.f(I)Z",
+          "consumer": "a1.<clinit>()V directly tests v(); via z0.w -> a1.g -> a1.I1 -> ActionEdit.X4",
+          "meaning": "unknown",
+          "provenBehavior": "Distinguishes an initializer count inside S; with mask 2 forms w(), which controls S/T partition and generic first-field enum-vs-checkbox selection.",
+          "evidence": [
+            "bitGetters",
+            "bit0Wrapper",
+            "categoryMembership",
+            "unionWrapper",
+            "unionConsumer",
+            "enumBinding",
+            "enumChoices"
+          ]
+        },
+        {
+          "mask": 2,
+          "bitPosition": 1,
+          "getter": "z0.x()Z",
+          "predicate": "(flags & 2) != 0",
+          "wrapper": "a1.h(I)Z",
+          "consumer": "z0.w()Z -> a1.g(I)Z -> a1.I1(II)Z -> ActionEdit.X4(I)V; a1.<clinit>()V",
+          "meaning": "unknown",
+          "provenBehavior": "With mask 1 forms w(), controlling S/T partition and generic first-field enum-vs-checkbox selection; individual domain distinction from mask 1 is unproven.",
+          "evidence": [
+            "bitGetters",
+            "bit1Wrapper",
+            "unionWrapper",
+            "unionConsumer",
+            "enumBinding",
+            "enumChoices",
+            "categoryMembership"
+          ]
+        },
+        {
+          "mask": 4,
+          "bitPosition": 2,
+          "getter": "z0.t()Z",
+          "predicate": "(flags & 4) != 0",
+          "wrapper": "a1.a(I)Z",
+          "consumer": "ActionEdit.X4(I)V",
+          "meaning": "Continue Task After Error configuration allowed",
+          "evidence": [
+            "bitGetters",
+            "continueWrapper",
+            "continueConsumer",
+            "commonFieldIdentity"
+          ]
+        },
+        {
+          "mask": 8,
+          "bitPosition": 3,
+          "getter": "z0.u()Z",
+          "predicate": "(flags & 8) == 0",
+          "wrapper": "a1.b(I)Z",
+          "consumer": "ActionEdit.V3(ILjava/lang/String;)V; ActionEdit.G0()Z",
+          "meaning": "Bit set blocks common If; getter/wrapper true when bit is clear",
+          "evidence": [
+            "bitGetters",
+            "ifWrapper",
+            "ifConsumer",
+            "ifCapability",
+            "commonFieldIdentity"
+          ]
+        }
+      ],
+      "combinedGetter": {
+        "method": "z0.w()Z",
+        "wrapper": "a1.g(I)Z",
+        "predicate": "v() || x(), equivalently (flags & 3) != 0",
+        "evidence": [
+          "bitGetters",
+          "unionWrapper",
+          "unionConsumer"
+        ]
+      },
+      "value5": {
+        "decomposition": [
+          1,
+          4
+        ],
+        "meaning": "Mask 1 behavior (domain meaning unknown) plus Continue Task After Error allowed; not a separate flag. Common If is allowed because mask 8 is absent.",
+        "registryActions": [
+          {
+            "code": 109,
+            "name": "Set Wallpaper"
+          },
+          {
+            "code": 915,
+            "name": "CPU"
+          },
+          {
+            "code": 332,
+            "name": "GPS"
+          },
+          {
+            "code": 294,
+            "name": "Bluetooth"
+          },
+          {
+            "code": 425,
+            "name": "WiFi"
+          }
+        ]
+      },
+      "observedRegistryFlagValues": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        8
+      ]
+    },
+    "evidence": {
+      "constructor": {
+        "file": "/tmp/takt-action-schema-static/z0.smali.txt",
+        "method": "z0.<init>(IIIILjava/lang/String;[Ljava/lang/Object;)V",
+        "lines": [
+          11,
+          33
+        ]
+      },
+      "constructorStorage": {
+        "file": "/tmp/takt-action-schema-static/an.init.smali.txt",
+        "method": "an.<init>(IIILjava/lang/String;I[Ljava/lang/Object;)V",
+        "lines": [
+          1,
+          15
+        ]
+      },
+      "categoryGetter": {
+        "file": "/tmp/takt-action-schema-static/an.category.smali.txt",
+        "method": "an.o()I",
+        "lines": [
+          1,
+          7
+        ]
+      },
+      "categoryWrapper": {
+        "file": "/tmp/takt-action-schema-static/a1.category.smali.txt",
+        "method": "a1.M(I)Ljava/lang/Integer;",
+        "lines": [
+          1,
+          25
+        ]
+      },
+      "categoryConsumer": {
+        "file": "/tmp/takt-action-schema-static/ActionEdit.smali.txt",
+        "method": "ActionEdit.c5()V",
+        "lines": [
+          14403,
+          14507
+        ],
+        "note": "M(actionCode) is passed as category code to l.C, not used as an ordinal."
+      },
+      "chooserHeading": {
+        "file": "/tmp/takt-action-schema-static/l.categoryChooser.smali.txt",
+        "method": "l.C(ZZI)V",
+        "lines": [
+          196,
+          288
+        ],
+        "note": "P converts category code to chooser index; Q resolves the category heading."
+      },
+      "categoryIndex": {
+        "file": "/tmp/takt-action-schema-static/a1.categoryIndex.smali.txt",
+        "method": "a1.P(I)I",
+        "lines": [
+          1,
+          15
+        ]
+      },
+      "categoryLabel": {
+        "file": "/tmp/takt-action-schema-static/a1.categoryLabel.smali.txt",
+        "method": "a1.Q(Landroid/content/res/Resources;I)Ljava/lang/String;",
+        "lines": [
+          1,
+          29
+        ]
+      },
+      "categoryMap": {
+        "file": "/tmp/takt-action-schema-static/a1.table-init.smali.txt",
+        "method": "a1.<clinit>()V",
+        "lines": [
+          [
+            126,
+            130
+          ],
+          [
+            246,
+            256
+          ],
+          [
+            328,
+            400
+          ],
+          [
+            808,
+            1208
+          ]
+        ],
+        "note": "Map a1.i: stable category code -> string resource ID; 30/35 aliases traced through their boxed integer definitions."
+      },
+      "categoryMembership": {
+        "file": "/tmp/takt-action-schema-static/a1.table-init.smali.txt",
+        "method": "a1.<clinit>()V",
+        "lines": [
+          2118,
+          2238
+        ],
+        "note": "Action thirdInt h indexes R; w() true also enters S; otherwise T. v() distinguishes a count inside S. No semantic names assigned to S/T."
+      },
+      "categoryItems": {
+        "file": "/tmp/takt-action-schema-static/a1.categoryAction.smali.txt",
+        "method": "a1.t(III)I",
+        "lines": [
+          1,
+          96
+        ],
+        "note": "Selector 0 reads S; selector 1 reads T; other selectors read R."
+      },
+      "chooserItems": {
+        "file": "/tmp/takt-action-schema-static/lc.categoryItems.smali.txt",
+        "method": "l$c.getItemId(I)J",
+        "lines": [
+          158,
+          196
+        ],
+        "note": "Normal action chooser requests selector 2, the R list."
+      },
+      "bitGetters": {
+        "file": "/tmp/takt-action-schema-static/z0.smali.txt",
+        "method": "z0.t()Z; z0.u()Z; z0.v()Z; z0.w()Z; z0.x()Z",
+        "lines": [
+          37,
+          140
+        ],
+        "note": "These are all methods in the extracted z0 class after its constructor; no s() getter exists in this class."
+      },
+      "bit0Wrapper": {
+        "file": "/tmp/takt-action-schema-static/a1.f.flagProbe.smali.txt",
+        "method": "a1.f(I)Z",
+        "lines": [
+          1,
+          13
+        ]
+      },
+      "bit1Wrapper": {
+        "file": "/tmp/takt-action-schema-static/a1.h.flagProbe.smali.txt",
+        "method": "a1.h(I)Z",
+        "lines": [
+          1,
+          13
+        ]
+      },
+      "unionWrapper": {
+        "file": "/tmp/takt-action-schema-static/a1.g.flagProbe.smali.txt",
+        "method": "a1.g(I)Z",
+        "lines": [
+          1,
+          13
+        ]
+      },
+      "unionConsumer": {
+        "file": "/tmp/takt-action-schema-static/a1.enumFlag.smali.txt",
+        "method": "a1.I1(II)Z",
+        "lines": [
+          1,
+          50
+        ],
+        "note": "For action !=323, g(code) true makes field index 0 take the enumerated-control branch; other action/index exceptions exist."
+      },
+      "enumBinding": {
+        "file": "/tmp/takt-action-schema-static/ActionEdit.smali.txt",
+        "method": "ActionEdit.X4(I)V",
+        "lines": [
+          9038,
+          9097
+        ],
+        "note": "I1 selects Z1 enumerated choices versus a checkbox; does not establish individual bit 0/1 domain meaning."
+      },
+      "enumChoices": {
+        "file": "/tmp/takt-action-schema-static/HasArgsEdit.smali.txt",
+        "method": "HasArgsEdit.Z1(III)V",
+        "lines": [
+          3213,
+          3223
+        ]
+      },
+      "continueWrapper": {
+        "file": "/tmp/takt-action-schema-static/a1.flagA.smali.txt",
+        "method": "a1.a(I)Z",
+        "lines": [
+          1,
+          13
+        ]
+      },
+      "continueConsumer": {
+        "file": "/tmp/takt-action-schema-static/ActionEdit.smali.txt",
+        "method": "ActionEdit.X4(I)V",
+        "lines": [
+          7931,
+          7981
+        ],
+        "note": "When a(code) is false, Continue Task After Error container is hidden; true allows it subject to editor mode/other visibility gates."
+      },
+      "ifWrapper": {
+        "file": "/tmp/takt-action-schema-static/a1.flagB.smali.txt",
+        "method": "a1.b(I)Z",
+        "lines": [
+          1,
+          13
+        ]
+      },
+      "ifConsumer": {
+        "file": "/tmp/takt-action-schema-static/ActionEdit.smali.txt",
+        "method": "ActionEdit.V3(ILjava/lang/String;)V",
+        "lines": [
+          6758,
+          6789
+        ],
+        "note": "Previous common If condition list is carried into a new action only when b(newCode) is true."
+      },
+      "ifCapability": {
+        "file": "/tmp/takt-action-schema-static/ActionEdit.smali.txt",
+        "method": "ActionEdit.G0()Z",
+        "lines": [
+          16587,
+          16608
+        ]
+      },
+      "commonFieldIdentity": {
+        "file": "/tmp/takt-action-schema-static/common-fields.facts.json",
+        "method": "ActionEdit.X4(I)V; ActionEdit.V3(ILjava/lang/String;)V",
+        "lines": [
+          [
+            25,
+            38
+          ],
+          [
+            52,
+            64
+          ]
+        ],
+        "note": "Prior static naming of common controls, not runtime evidence."
+      },
+      "resourceLabels": {
+        "file": "/tmp/takt-action-schema-static/resources-full.txt",
+        "method": null,
+        "lines": [
+          58486,
+          59154
+        ],
+        "note": "32 cn_ resources; each mapped resource also carries its exact source line pair in category.mapping. Non-cn_ resource line pairs are retained there."
+      }
+    },
+    "unknowns": [
+      "Individual domain semantics of masks 1 and 2, including any restore-on-exit/reversible-setting interpretation, are unknown. Do not assign those names from action examples alone.",
+      "No direct consumer of a1.f(I)Z or a1.h(I)Z was found in the reused extraction corpus. Their shared z0.w/a1.g consumer chain and direct initializer behavior are proven, not an exhaustive whole-APK caller inventory.",
+      "S/T category-list domain names and the initializer counter domain meaning remain unknown.",
+      "Static capability and binding facts do not prove runtime execution, failure continuation, native UI acceptance or state restoration."
+    ]
+  },
+  "nativeTasksExecuted": [],
+  "nativeUiOrDeviceChanges": [],
+  "eventStateCategoryAndFlagFacts": {
+    "taskerVersion": "6.7.9",
+    "officialApk": {
+      "product": "Tasker",
+      "version": "6.7.9",
+      "apk": "/tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+      "sha256": "4b8122b77b2ab5ce2476764f28b5778fd452ddd28a4331ce646e7649ce35aa06",
+      "evidenceMode": "static-only"
+    },
+    "acquisition": "Static pinned APK extraction only; existing aapt2 resources dump reused. No native execution.",
+    "scope": "Actual category map and selector label consumers, and the two event record boolean consumers; not runtime confirmation or variable-support evidence.",
+    "eventCategoryCodeToResource": [
+      {
+        "categoryCode": 10,
+        "resourceId": "0x7f1304e8",
+        "key": "cn_datetime",
+        "english": "Date/Time",
+        "mapPutSource": "j2.category-flags.dex.txt:332",
+        "resourceSource": "resources-full.txt:58568-58569"
+      },
+      {
+        "categoryCode": 20,
+        "resourceId": "0x7f1304ea",
+        "key": "cn_display",
+        "english": "Display",
+        "mapPutSource": "j2.category-flags.dex.txt:346",
+        "resourceSource": "resources-full.txt:58611-58612"
+      },
+      {
+        "categoryCode": 30,
+        "resourceId": "0x7f1304ec",
+        "key": "cn_file",
+        "english": "File",
+        "mapPutSource": "j2.category-flags.dex.txt:360",
+        "resourceSource": "resources-full.txt:58653-58654"
+      },
+      {
+        "categoryCode": 40,
+        "resourceId": "0x7f1304ee",
+        "key": "cn_hardware",
+        "english": "Hardware",
+        "mapPutSource": "j2.category-flags.dex.txt:374",
+        "resourceSource": "resources-full.txt:58695-58696"
+      },
+      {
+        "categoryCode": 45,
+        "resourceId": "0x7f1304f4",
+        "key": "cn_net",
+        "english": "Net",
+        "mapPutSource": "j2.category-flags.dex.txt:388",
+        "resourceSource": "resources-full.txt:58822-58823"
+      },
+      {
+        "categoryCode": 50,
+        "resourceId": "0x7f1304fb",
+        "key": "cn_sensor",
+        "english": "Sensor",
+        "mapPutSource": "j2.category-flags.dex.txt:402",
+        "resourceSource": "resources-full.txt:58968-58969"
+      },
+      {
+        "categoryCode": 70,
+        "resourceId": "0x7f1304f5",
+        "key": "cn_phone",
+        "english": "Phone",
+        "mapPutSource": "j2.category-flags.dex.txt:416",
+        "resourceSource": "resources-full.txt:58843-58844"
+      },
+      {
+        "categoryCode": 75,
+        "resourceId": "0x7f1304f6",
+        "key": "cn_plugin",
+        "english": "Plugin",
+        "mapPutSource": "j2.category-flags.dex.txt:430",
+        "resourceSource": "resources-full.txt:58864-58865"
+      },
+      {
+        "categoryCode": 80,
+        "resourceId": "0x7f1304f7",
+        "key": "cn_power",
+        "english": "Power",
+        "mapPutSource": "j2.category-flags.dex.txt:444",
+        "resourceSource": "resources-full.txt:58884-58885"
+      },
+      {
+        "categoryCode": 90,
+        "resourceId": "0x7f1304fc",
+        "key": "cn_system",
+        "english": "System",
+        "mapPutSource": "j2.category-flags.dex.txt:458",
+        "resourceSource": "resources-full.txt:58989-58990"
+      },
+      {
+        "categoryCode": 95,
+        "resourceId": "0x7f1304fe",
+        "key": "cn_tasker",
+        "english": "Tasker",
+        "mapPutSource": "j2.category-flags.dex.txt:486",
+        "resourceSource": "resources-full.txt:59031-59032"
+      },
+      {
+        "categoryCode": 100,
+        "resourceId": "0x7f130502",
+        "key": "cn_variable",
+        "english": "Variables",
+        "mapPutSource": "j2.category-flags.dex.txt:472",
+        "resourceSource": "resources-full.txt:59113-59114"
+      },
+      {
+        "categoryCode": 105,
+        "resourceId": "0x7f130501",
+        "key": "cn_ui",
+        "english": "UI",
+        "mapPutSource": "j2.category-flags.dex.txt:502",
+        "resourceSource": "resources-full.txt:59092-59093"
+      },
+      {
+        "categoryCode": 110,
+        "resourceId": "0x7f130500",
+        "key": "cn_third_party",
+        "english": "3rd Party",
+        "mapPutSource": "j2.category-flags.dex.txt:518",
+        "resourceSource": "resources-full.txt:59072-59073"
+      },
+      {
+        "categoryCode": 120,
+        "resourceId": "0x7f1304e6",
+        "key": "cn_app",
+        "english": "App",
+        "mapPutSource": "j2.category-flags.dex.txt:548",
+        "resourceSource": "resources-full.txt:58526-58527"
+      },
+      {
+        "categoryCode": 130,
+        "resourceId": "0x7f1304f2",
+        "key": "cn_media",
+        "english": "Media",
+        "mapPutSource": "j2.category-flags.dex.txt:564",
+        "resourceSource": "resources-full.txt:58779-58780"
+      },
+      {
+        "categoryCode": 140,
+        "resourceId": "0x7f131179",
+        "key": "pl_calendar",
+        "english": "Calendar",
+        "mapPutSource": "j2.category-flags.dex.txt:578",
+        "resourceSource": "resources-full.txt:153513-153514"
+      },
+      {
+        "categoryCode": 999,
+        "resourceId": "0x7f130416",
+        "key": "blank",
+        "english": "",
+        "mapPutSource": "j2.category-flags.dex.txt:532",
+        "resourceSource": "resources-full.txt:53120-53121"
+      }
+    ],
+    "stateCategoryCodeToResource": [
+      {
+        "categoryCode": 10,
+        "resourceId": "0x7f1304e6",
+        "key": "cn_app",
+        "english": "App",
+        "mapPutSource": "fn.category-flags.dex.txt:341",
+        "resourceSource": "resources-full.txt:58526-58527"
+      },
+      {
+        "categoryCode": 15,
+        "resourceId": "0x7f1304ea",
+        "key": "cn_display",
+        "english": "Display",
+        "mapPutSource": "fn.category-flags.dex.txt:355",
+        "resourceSource": "resources-full.txt:58611-58612"
+      },
+      {
+        "categoryCode": 20,
+        "resourceId": "0x7f1304ee",
+        "key": "cn_hardware",
+        "english": "Hardware",
+        "mapPutSource": "fn.category-flags.dex.txt:369",
+        "resourceSource": "resources-full.txt:58695-58696"
+      },
+      {
+        "categoryCode": 30,
+        "resourceId": "0x7f1304f4",
+        "key": "cn_net",
+        "english": "Net",
+        "mapPutSource": "fn.category-flags.dex.txt:383",
+        "resourceSource": "resources-full.txt:58822-58823"
+      },
+      {
+        "categoryCode": 40,
+        "resourceId": "0x7f1304f5",
+        "key": "cn_phone",
+        "english": "Phone",
+        "mapPutSource": "fn.category-flags.dex.txt:397",
+        "resourceSource": "resources-full.txt:58843-58844"
+      },
+      {
+        "categoryCode": 50,
+        "resourceId": "0x7f1304f6",
+        "key": "cn_plugin",
+        "english": "Plugin",
+        "mapPutSource": "fn.category-flags.dex.txt:411",
+        "resourceSource": "resources-full.txt:58864-58865"
+      },
+      {
+        "categoryCode": 60,
+        "resourceId": "0x7f1304f7",
+        "key": "cn_power",
+        "english": "Power",
+        "mapPutSource": "fn.category-flags.dex.txt:425",
+        "resourceSource": "resources-full.txt:58884-58885"
+      },
+      {
+        "categoryCode": 70,
+        "resourceId": "0x7f1304fb",
+        "key": "cn_sensor",
+        "english": "Sensor",
+        "mapPutSource": "fn.category-flags.dex.txt:439",
+        "resourceSource": "resources-full.txt:58968-58969"
+      },
+      {
+        "categoryCode": 72,
+        "resourceId": "0x7f1304fc",
+        "key": "cn_system",
+        "english": "System",
+        "mapPutSource": "fn.category-flags.dex.txt:453",
+        "resourceSource": "resources-full.txt:58989-58990"
+      },
+      {
+        "categoryCode": 75,
+        "resourceId": "0x7f1304fe",
+        "key": "cn_tasker",
+        "english": "Tasker",
+        "mapPutSource": "fn.category-flags.dex.txt:467",
+        "resourceSource": "resources-full.txt:59031-59032"
+      },
+      {
+        "categoryCode": 80,
+        "resourceId": "0x7f130502",
+        "key": "cn_variable",
+        "english": "Variables",
+        "mapPutSource": "fn.category-flags.dex.txt:481",
+        "resourceSource": "resources-full.txt:59113-59114"
+      },
+      {
+        "categoryCode": 81,
+        "resourceId": "0x7f1304f1",
+        "key": "cn_matter_home_automation",
+        "english": "Matter Home Automation (Experimental)",
+        "mapPutSource": "fn.category-flags.dex.txt:495",
+        "resourceSource": "resources-full.txt:58758-58759"
+      }
+    ],
+    "eventCategoryCodesWithoutResource": [],
+    "stateCategoryCodesWithoutResource": [],
+    "eventCategoryConsumerChain": [
+      {
+        "method": "Lnet/dinglisch/android/taskerm/an;-><init>(IIILjava/lang/String;I[Ljava/lang/Object;)V",
+        "source": "an.record-base.dex.txt:17-30",
+        "meaning": "Third integer is stored as h."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/an;->o()I",
+        "source": "an.record-base.dex.txt:356-362",
+        "meaning": "Inherited getter returns h for both i2 and en."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/j2;->q(I)I",
+        "source": "j2.category-flags.dex.txt:6032-6044",
+        "meaning": "Event code -> A(code) record -> inherited category getter."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/j2;-><clinit>()V",
+        "source": "j2.category-flags.dex.txt:320-578",
+        "meaning": "Populates map j2.a with category-code -> string-resource ID."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/j2;-><clinit>()V",
+        "source": "j2.category-flags.dex.txt:813-833",
+        "meaning": "Groups event codes by each record h into j2.j."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/j2;->t(Landroid/content/res/Resources;I)Ljava/lang/String;",
+        "source": "j2.category-flags.dex.txt:6084-6112",
+        "meaning": "Looks up category in j2.a, unboxes resource ID, calls ai.h."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/d2$b;->getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;",
+        "source": "d2$b.category-ui.dex.txt:151-169",
+        "meaning": "Selector category position -> j2.p category code -> j2.t label -> TextView.setText."
+      }
+    ],
+    "stateCategoryConsumerChain": [
+      {
+        "method": "Lnet/dinglisch/android/taskerm/an;->o()I",
+        "source": "an.record-base.dex.txt:356-362",
+        "meaning": "Inherited getter returns h for state records."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/fn;->j(I)I",
+        "source": "fn.category-flags.dex.txt:4503-4515",
+        "meaning": "State code -> G(code) record -> inherited category getter."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/fn;-><clinit>()V",
+        "source": "fn.category-flags.dex.txt:329-495",
+        "meaning": "Populates map fn.a with category-code -> string-resource ID."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/fn;-><clinit>()V",
+        "source": "fn.category-flags.dex.txt:660-680",
+        "meaning": "Groups state codes by each record h into fn.k."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/fn;->m(Landroid/content/res/Resources;I)Ljava/lang/String;",
+        "source": "fn.category-flags.dex.txt:4555-4583",
+        "meaning": "Looks up category in fn.a, unboxes resource ID, calls ai.h."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/cn$b;->getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;",
+        "source": "cn$b.category-ui.dex.txt:151-169",
+        "meaning": "Selector category position -> fn.i category code -> fn.m label -> TextView.setText."
+      }
+    ],
+    "eventFlags": [
+      {
+        "index": 0,
+        "constructorParameter": "p7",
+        "storedField": "Lnet/dinglisch/android/taskerm/i2;->l:Z",
+        "getter": "Lnet/dinglisch/android/taskerm/i2;->t()Z",
+        "status": "proven-operational-semantics",
+        "meaning": "Enables the non-plugin event broadcast-priority UI and selects the per-profile dynamic-receiver registration path. This is capability metadata, not a current priority value or a guarantee about every possible broadcast.",
+        "getterEvidence": [
+          "i2.record-class.dex.txt:17-42",
+          "i2.record-class.dex.txt:49-55"
+        ],
+        "consumers": [
+          {
+            "method": "Lnet/dinglisch/android/taskerm/j2;->c(I)Z",
+            "source": "j2.category-flags.dex.txt:5217-5240",
+            "meaning": "Returns false for plugin events; otherwise returns t()."
+          },
+          {
+            "method": "Lnet/dinglisch/android/taskerm/j2;->Q()Ljava/util/Set;",
+            "source": "j2.category-flags.dex.txt:4077-4140",
+            "meaning": "Collects event codes whose t() is false."
+          },
+          {
+            "method": "Lnet/dinglisch/android/taskerm/EventEdit;->U2(I)V",
+            "source": "EventEdit.U2.flag-consumer.dex.txt:39-128",
+            "meaning": "When settings permit and code is not 448 or 461, j2.c controls priority spinner/layout visibility."
+          },
+          {
+            "method": "Lnet/dinglisch/android/taskerm/MonitorService;->k9()V",
+            "source": "MonitorService.k9.flag-consumer.dex.txt:359-417",
+            "meaning": "j2.c true (or special code 7) uses per-profile f8 receiver registration."
+          }
+        ]
+      },
+      {
+        "index": 1,
+        "constructorParameter": "p8",
+        "storedField": "Lnet/dinglisch/android/taskerm/i2;->n:Z",
+        "getter": "Lnet/dinglisch/android/taskerm/i2;->w()Z",
+        "getterExpression": "flags[0] && flags[1]",
+        "status": "proven-operational-semantics",
+        "meaning": "Together with flags[0], allows the event broadcast-abort option. Does not itself abort: the event instance b1() option must also be true, and ReceiverDynamic applies additional profile/context checks.",
+        "getterEvidence": [
+          "i2.record-class.dex.txt:17-42",
+          "i2.record-class.dex.txt:73-92"
+        ],
+        "consumers": [
+          {
+            "method": "Lnet/dinglisch/android/taskerm/j2;->b(I)Z",
+            "source": "j2.category-flags.dex.txt:5172-5184",
+            "meaning": "Delegates to record w(), the conjunction of the two flags."
+          },
+          {
+            "method": "Lnet/dinglisch/android/taskerm/EventEdit;->U2(I)V",
+            "source": "EventEdit.U2.flag-consumer.dex.txt:79-128",
+            "meaning": "j2.b controls checkbox/layout visibility; checkbox value comes from event instance k2.b1()."
+          },
+          {
+            "method": "Lnet/dinglisch/android/taskerm/MonitorService;->f8(ILnet/dinglisch/android/taskerm/k2;)V",
+            "source": "MonitorService.f8.flag-consumer.dex.txt:1-23",
+            "meaning": "Passes k2.b1() only when j2.b is true; otherwise false."
+          },
+          {
+            "method": "Lnet/dinglisch/android/taskerm/MonitorService;->f8(ILnet/dinglisch/android/taskerm/k2;)V",
+            "source": "MonitorService.f8.flag-consumer.dex.txt:105-108",
+            "meaning": "Passes the computed boolean to g8."
+          },
+          {
+            "method": "Lnet/dinglisch/android/taskerm/MonitorService;->g8(Landroid/content/IntentFilter;ZI)V",
+            "source": "MonitorService.g8.flag-consumer.dex.txt:50-52",
+            "meaning": "Passes boolean into ReceiverDynamic constructor."
+          },
+          {
+            "method": "Lnet/dinglisch/android/taskerm/ReceiverDynamic;-><init>(ZLnet/dinglisch/android/taskerm/oo;Landroid/content/IntentFilter;I)V",
+            "source": "ReceiverDynamic.flag-consumer.dex.txt:19-35",
+            "meaning": "Stores the boolean as ReceiverDynamic.b."
+          },
+          {
+            "method": "Lnet/dinglisch/android/taskerm/ReceiverDynamic;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+            "source": "ReceiverDynamic.flag-consumer.dex.txt:149-175",
+            "meaning": "Boolean b gates abortBroadcast(), subject to profile checks."
+          }
+        ]
+      }
+    ],
+    "stateFlags": {
+      "value": null,
+      "reason": "en constructor has no corresponding two boolean parameters; event boolean meanings must not be copied to states.",
+      "source": "en.record-class.dex.txt:13-37"
+    },
+    "anchors": {
+      "batteryChanged": {
+        "code": 203,
+        "categoryCode": 80,
+        "key": "cn_power",
+        "english": "Power"
+      },
+      "activeUser": {
+        "code": 154,
+        "categoryCode": 72,
+        "key": "cn_system",
+        "english": "System"
+      }
+    },
+    "notes": [
+      "Event category 999 maps to the real blank resource, English empty string; it is not a missing resource.",
+      "Category number spaces differ between actions/events/states; no action a1.M/a1.Q mapping is reused.",
+      "Only complete native field tuples are counted; event rows 2088/2091 each have one trailing zero ignored by zm integer division (zm.tuple-constructor.dex.txt:6-14)."
+    ],
+    "methods": [
+      {
+        "method": "Lnet/dinglisch/android/taskerm/an;-><init>(IIILjava/lang/String;I[Ljava/lang/Object;)V",
+        "source": "an.record-base.dex.txt:17-30",
+        "meaning": "Third integer is stored as h."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/an;->o()I",
+        "source": "an.record-base.dex.txt:356-362",
+        "meaning": "Inherited getter returns h for both i2 and en."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/j2;->q(I)I",
+        "source": "j2.category-flags.dex.txt:6032-6044",
+        "meaning": "Event code -> A(code) record -> inherited category getter."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/j2;-><clinit>()V",
+        "source": "j2.category-flags.dex.txt:320-578",
+        "meaning": "Populates map j2.a with category-code -> string-resource ID."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/j2;-><clinit>()V",
+        "source": "j2.category-flags.dex.txt:813-833",
+        "meaning": "Groups event codes by each record h into j2.j."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/j2;->t(Landroid/content/res/Resources;I)Ljava/lang/String;",
+        "source": "j2.category-flags.dex.txt:6084-6112",
+        "meaning": "Looks up category in j2.a, unboxes resource ID, calls ai.h."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/d2$b;->getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;",
+        "source": "d2$b.category-ui.dex.txt:151-169",
+        "meaning": "Selector category position -> j2.p category code -> j2.t label -> TextView.setText."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/an;->o()I",
+        "source": "an.record-base.dex.txt:356-362",
+        "meaning": "Inherited getter returns h for state records."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/fn;->j(I)I",
+        "source": "fn.category-flags.dex.txt:4503-4515",
+        "meaning": "State code -> G(code) record -> inherited category getter."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/fn;-><clinit>()V",
+        "source": "fn.category-flags.dex.txt:329-495",
+        "meaning": "Populates map fn.a with category-code -> string-resource ID."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/fn;-><clinit>()V",
+        "source": "fn.category-flags.dex.txt:660-680",
+        "meaning": "Groups state codes by each record h into fn.k."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/fn;->m(Landroid/content/res/Resources;I)Ljava/lang/String;",
+        "source": "fn.category-flags.dex.txt:4555-4583",
+        "meaning": "Looks up category in fn.a, unboxes resource ID, calls ai.h."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/cn$b;->getView(ILandroid/view/View;Landroid/view/ViewGroup;)Landroid/view/View;",
+        "source": "cn$b.category-ui.dex.txt:151-169",
+        "meaning": "Selector category position -> fn.i category code -> fn.m label -> TextView.setText."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/j2;->c(I)Z",
+        "source": "j2.category-flags.dex.txt:5217-5240",
+        "meaning": "Returns false for plugin events; otherwise returns t()."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/j2;->Q()Ljava/util/Set;",
+        "source": "j2.category-flags.dex.txt:4077-4140",
+        "meaning": "Collects event codes whose t() is false."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/EventEdit;->U2(I)V",
+        "source": "EventEdit.U2.flag-consumer.dex.txt:39-128",
+        "meaning": "When settings permit and code is not 448 or 461, j2.c controls priority spinner/layout visibility."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/MonitorService;->k9()V",
+        "source": "MonitorService.k9.flag-consumer.dex.txt:359-417",
+        "meaning": "j2.c true (or special code 7) uses per-profile f8 receiver registration."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/j2;->b(I)Z",
+        "source": "j2.category-flags.dex.txt:5172-5184",
+        "meaning": "Delegates to record w(), the conjunction of the two flags."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/EventEdit;->U2(I)V",
+        "source": "EventEdit.U2.flag-consumer.dex.txt:79-128",
+        "meaning": "j2.b controls checkbox/layout visibility; checkbox value comes from event instance k2.b1()."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/MonitorService;->f8(ILnet/dinglisch/android/taskerm/k2;)V",
+        "source": "MonitorService.f8.flag-consumer.dex.txt:1-23",
+        "meaning": "Passes k2.b1() only when j2.b is true; otherwise false."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/MonitorService;->f8(ILnet/dinglisch/android/taskerm/k2;)V",
+        "source": "MonitorService.f8.flag-consumer.dex.txt:105-108",
+        "meaning": "Passes the computed boolean to g8."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/MonitorService;->g8(Landroid/content/IntentFilter;ZI)V",
+        "source": "MonitorService.g8.flag-consumer.dex.txt:50-52",
+        "meaning": "Passes boolean into ReceiverDynamic constructor."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/ReceiverDynamic;-><init>(ZLnet/dinglisch/android/taskerm/oo;Landroid/content/IntentFilter;I)V",
+        "source": "ReceiverDynamic.flag-consumer.dex.txt:19-35",
+        "meaning": "Stores the boolean as ReceiverDynamic.b."
+      },
+      {
+        "method": "Lnet/dinglisch/android/taskerm/ReceiverDynamic;->onReceive(Landroid/content/Context;Landroid/content/Intent;)V",
+        "source": "ReceiverDynamic.flag-consumer.dex.txt:149-175",
+        "meaning": "Boolean b gates abortBroadcast(), subject to profile checks."
+      }
+    ],
+    "reproduction": {
+      "apkanalyzer": "~/Android/Sdk/cmdline-tools/latest/bin/apkanalyzer",
+      "apk": "/tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+      "commands": [
+        "apkanalyzer dex code --class net.dinglisch.android.taskerm.j2 /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+        "apkanalyzer dex code --class net.dinglisch.android.taskerm.fn /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+        "apkanalyzer dex code --class net.dinglisch.android.taskerm.i2 /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+        "apkanalyzer dex code --class net.dinglisch.android.taskerm.en /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+        "apkanalyzer dex code --class net.dinglisch.android.taskerm.an /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+        "apkanalyzer dex code --class 'net.dinglisch.android.taskerm.d2$b' /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+        "apkanalyzer dex code --class 'net.dinglisch.android.taskerm.cn$b' /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+        "apkanalyzer dex code --class net.dinglisch.android.taskerm.ReceiverDynamic /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+        "apkanalyzer dex code --class net.dinglisch.android.taskerm.EventEdit --method 'U2(I)V' /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+        "apkanalyzer dex code --class net.dinglisch.android.taskerm.MonitorService --method 'f8(ILnet/dinglisch/android/taskerm/k2;)V' /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+        "apkanalyzer dex code --class net.dinglisch.android.taskerm.MonitorService --method 'g8(Landroid/content/IntentFilter;ZI)V' /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+        "apkanalyzer dex code --class net.dinglisch.android.taskerm.MonitorService --method 'k9()V' /tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+        "apkanalyzer dex code --class net.dinglisch.android.taskerm.zm --method '<init>(I[Ljava/lang/Object;)V' /tmp/takt-tasker-reference/Tasker.6.7.9.apk"
+      ],
+      "resourceResolution": "Resolve the resource IDs inserted into each actual map against existing resources-full.txt default () English entries, not by guessing from labels."
+    },
+    "privateArtifactHashes": {
+      "resources-full.txt": "7bd1d82c6ee20fa88d9e715c030bcacf8e0b6a2db56ac716e56c6def272f315f",
+      "legacy-event-state-registry.json": "e9737de9e577e9e48f028bce93c98ce7ce10a54e94f4eb7669ba4220b7961a02",
+      "an.record-base.dex.txt": "0a6bad30ffc52b20eb2293586917f31fb469c5a3589cddf677578bf543594180",
+      "i2.record-class.dex.txt": "7cb210a2721f67d246244cd0cc1003866a839f654dc72e94376f987c3dd4a0b5",
+      "en.record-class.dex.txt": "a665011641047c22667af14763548018c81d87bfe597b113632d6e70e1b1ef4c",
+      "j2.category-flags.dex.txt": "98a45e55b025c1c4ab79131fd944816646b5e8467d8b52bd876feadbb62767e8",
+      "fn.category-flags.dex.txt": "7ac8abd65bc8c5c261894eced72ea61e858eaf22df505daa65738a8200d8f410",
+      "d2$b.category-ui.dex.txt": "a88cd88ec307c2a1094cf1a716d8e64884ade57c444733c8191e73c9dfabf0c1",
+      "cn$b.category-ui.dex.txt": "7c08c81fb2bfc144dfd92ca0c226cf64955d4d5d30ecc1b19a5c24cfaddbbb76",
+      "EventEdit.U2.flag-consumer.dex.txt": "d9c616a6796637e6d4b5c37db8935a767196e89cb80b417286696c623ff13c97",
+      "MonitorService.f8.flag-consumer.dex.txt": "6c4b981dc5f7cfe60d8ce5953c8eeb2cc5dffdfc3c34573a0cbdb26d5bdeac36",
+      "MonitorService.g8.flag-consumer.dex.txt": "d089bf49acf89d55d9986d14d39ed51c870fd53a358dc9c15784ca0680c0c7f3",
+      "MonitorService.k9.flag-consumer.dex.txt": "6c51f13674ae1450e5da490f4ab2068801ffd1f5666d426ee69af41eb9569968",
+      "ReceiverDynamic.flag-consumer.dex.txt": "426d4712a0af109a0e744a5ce2ee32eaf6c249c92a45fbe136fea5739b29aac6",
+      "zm.tuple-constructor.dex.txt": "04763547f3151dab4db62f421e48960c157d7bf76d95dbccddc221c7eb475536"
+    },
+    "nativeTasksExecuted": [],
+    "nativeUiOrDeviceChanges": [],
+    "validation": {
+      "eventCategoryMappings": 18,
+      "stateCategoryMappings": 12,
+      "all91EventRecordsHaveMappedCategory": true,
+      "all52StateRecordsHaveMappedCategory": true,
+      "batteryChangedCategoryAnchor": true,
+      "activeUserCategoryAnchor": true,
+      "registryCountsUnchanged": {
+        "events": 91,
+        "states": 52,
+        "fields": 273
+      },
+      "unparsedCount": 0,
+      "resourceLabels": "default English () entries only",
+      "smaliTextIncluded": false
+    }
+  },
+  "modernActionRegistry": {
+    "source": "docs/evidence/tasker-6.7.9-modern-action-registry.json",
+    "composition": {
+      "finalArrayOrder": [
+        "tq.e.c (6 enum-backed z0 records)",
+        "uq.t.x().z() (126 map-backed z0 records)",
+        "a1.A0 legacy array (299 records)"
+      ],
+      "modernRecordCount": 132,
+      "finalArrayRecordCount": 431,
+      "uqInitialArrayRegistrations": 118,
+      "uqAppendedRegistrations": 8,
+      "uqMapUniqueCodes": 126,
+      "uqInternalCodeCollisions": [],
+      "enumModernCodeCollisions": [],
+      "mapWriteRule": "cu.c.b uses configurable.m() as the Integer key and AbstractMap.put: the last registration for a code replaces the earlier configurable. cu.c.h snapshots HashMap.values(); cu.c.g maps each configurable through cu.a0.L() to its spec. No stable map iteration order is asserted.",
+      "finalLookupRule": "a1.<clinit> iterates the concatenated array in order and writes code -> array index into a1.Q. a1.z0 reads Q; a1.x uses that index for codes below 1000. Therefore legacy would win a collision, and uq would win over tq. No cross-layer collisions occur in these 132 modern records. Codes >=1000 use a shared plugin spec outside this modern table.",
+      "evidenceMethods": [
+        "a1.A0",
+        "uq.t.p",
+        "uq.v.<init>(uq.c[])",
+        "cu.c.b",
+        "cu.c.h",
+        "cu.c.g",
+        "cu.a0.<init>",
+        "cu.a0.L",
+        "cu.a0.m",
+        "a1.<clinit>",
+        "a1.z0",
+        "a1.x",
+        "tq.e.<clinit>"
+      ]
+    },
+    "categoryConsumer": {
+      "status": "proven",
+      "chain": [
+        "z0 constructor third integer -> an.h",
+        "an.o() -> an.h",
+        "a1.M(code) -> a1.x(code).o()",
+        "ActionEdit.c5 -> a1.M -> l.C(false,mode,categoryCode)",
+        "l.C -> a1.P(code) chooser position and a1.Q(Resources,code) heading",
+        "a1.<clinit> uses an.h to add codes to category map R"
+      ],
+      "namespace": "Same action-category code space as legacy because both layers instantiate z0 and reach the same consumers; not inferred from equal numeric values. Not event/state category codes.",
+      "mappingSource": "docs/evidence/tasker-6.7.9-action-schema-static/provenance.json#categoryAndFlagFacts.category.mapping"
+    },
+    "flagsSemantics": {
+      "status": "partly-proven",
+      "storage": "z0.k = constructor fourth integer",
+      "masks": [
+        {
+          "mask": 1,
+          "predicate": "(flags & 1) != 0",
+          "meaning": "unknown",
+          "provenBehavior": "Distinguishes an initializer count inside S; with mask 2 forms w(), which controls S/T partition and generic first-field enum-vs-checkbox selection.",
+          "consumer": "a1.<clinit>()V directly tests v(); via z0.w -> a1.g -> a1.I1 -> ActionEdit.X4"
+        },
+        {
+          "mask": 2,
+          "predicate": "(flags & 2) != 0",
+          "meaning": "unknown",
+          "provenBehavior": "With mask 1 forms w(), controlling S/T partition and generic first-field enum-vs-checkbox selection; individual domain distinction from mask 1 is unproven.",
+          "consumer": "z0.w()Z -> a1.g(I)Z -> a1.I1(II)Z -> ActionEdit.X4(I)V; a1.<clinit>()V"
+        },
+        {
+          "mask": 4,
+          "predicate": "(flags & 4) != 0",
+          "meaning": "Continue Task After Error configuration allowed",
+          "provenBehavior": null,
+          "consumer": "ActionEdit.X4(I)V"
+        },
+        {
+          "mask": 8,
+          "predicate": "(flags & 8) == 0",
+          "meaning": "Bit set blocks common If; getter/wrapper true when bit is clear",
+          "provenBehavior": null,
+          "consumer": "ActionEdit.V3(ILjava/lang/String;)V; ActionEdit.G0()Z"
+        }
+      ],
+      "recordBooleans": "rawBit0Set/rawBit1Set are raw tests, not semantic names. continueTaskAfterErrorConfigurationAllowed tests mask 4. commonIfAllowed is true when mask 8 is clear. Editor mode and other visibility gates still apply.",
+      "observedValues": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ]
+    },
+    "boundary": "Complete static modern-spec registration set in tq.e.c and uq.t.p; not a runtime action availability or full action behavior schema. APK evidence is not a Takt design target. Modern registration wrappers are Kotlin classes, but every registered spec is z0 and every extracted field model is tuple-based. The conditional request to enumerate non-tuple per-action data-class properties does not apply; runtime input/output data classes are not this registry schema. The 285-row premise does not imply 285 modern records. 35 rows lack an exact modern pair; reasons are explicit and unknown causes are not invented."
+  },
+  "variableInputSupport": {
+    "file": "docs/evidence/tasker-6.7.9-variable-input-support.json",
+    "sha256": "7ddaa912c726ee55e0a0734b3fbdc09814c28ebc1545f582f5724ab08b595dd0",
+    "fieldTotal": 1655,
+    "counts": {
+      "yes": 964,
+      "no": 420,
+      "conditional": 106,
+      "unknown": 165
+    },
+    "status": "partial-static-rule-with-explicit-unknowns",
+    "definition": "Editor-side ability to enter/store a variable token or expression, including a per-field variable-mode switch. This is not a claim that every runtime action consumer interpolates its value, nor a claim that picker visibility and runtime interpolation are identical.",
+    "unknownGroups": {
+      "configurableEnumProvider": 77,
+      "stateFnNGuard": 44,
+      "otherDelegatedOrRuntimeSelector": 40,
+      "pickerSuppressedSemantics": 4
+    },
+    "anchors": [
+      {
+        "code": 30,
+        "fieldIndex": 0,
+        "label": "MS",
+        "result": "yes",
+        "staticExpectationMatch": "pass",
+        "nativeUiVerified": false
+      },
+      {
+        "code": 30,
+        "fieldIndex": 1,
+        "label": "Seconds",
+        "result": "yes",
+        "staticExpectationMatch": "pass",
+        "nativeUiVerified": false
+      },
+      {
+        "code": 30,
+        "fieldIndex": 2,
+        "label": "Minutes",
+        "result": "yes",
+        "staticExpectationMatch": "pass",
+        "nativeUiVerified": false
+      },
+      {
+        "code": 30,
+        "fieldIndex": 3,
+        "label": "Hours",
+        "result": "yes",
+        "staticExpectationMatch": "pass",
+        "nativeUiVerified": false
+      },
+      {
+        "code": 30,
+        "fieldIndex": 4,
+        "label": "Days",
+        "result": "yes",
+        "staticExpectationMatch": "pass",
+        "nativeUiVerified": false
+      },
+      {
+        "code": 523,
+        "fieldIndex": 0,
+        "label": "Title",
+        "result": "yes",
+        "staticExpectationMatch": "pass",
+        "nativeUiVerified": false
+      },
+      {
+        "code": 523,
+        "fieldIndex": 1,
+        "label": "Text",
+        "result": "yes",
+        "staticExpectationMatch": "pass",
+        "nativeUiVerified": false
+      }
+    ],
+    "nativeTasksExecuted": [],
+    "nativeUiOrDeviceChanges": []
+  },
+  "defaultsAndEnumFacts": {
+    "artifact": "docs/evidence/tasker-6.7.9-defaults-and-enums.json",
+    "sha256": "7526049090d670898885c7dc8edee1f3427242b3f2938bfe99d98e824c51aa07",
+    "scope": "B03 descriptor defaults and static editor/save facts; B04 option catalog native integer mappings, with conditional/platform/device boundaries retained.",
+    "counts": {
+      "integerFields": 380,
+      "integerFieldsByRegistry": {
+        "legacy-action": 227,
+        "modern-action": 73,
+        "event": 34,
+        "state": 46
+      },
+      "integerDefaultKinds": {
+        "none": 203,
+        "literal": 174,
+        "sentinel-min": 3
+      },
+      "stringFields": 828,
+      "stringLiteralDefaults": 1,
+      "enumFields": 217,
+      "actionEnumFields": 172,
+      "contextEnumLists": 35,
+      "contextEnumFields": 45,
+      "actionType3SelectorFields": 29,
+      "deviceDependentUnresolvedOptionLists": 1,
+      "resourceArrayBackedEnumFields": 150,
+      "syntheticOrConditionalEnumFields": 66,
+      "persistedUntouchedUnknown": 151
+    },
+    "defaultRule": "Third integer token literal; ? -> Integer.MIN_VALUE; missing third token -> minimum; empty descriptor -> MIN_VALUE.",
+    "editorAndPersistedRules": {
+      "descriptor": {
+        "methods": [
+          "b.d(String)",
+          "b.e(String)",
+          "b.f(String)"
+        ],
+        "evidenceRefs": [
+          "b.smali.txt:173-238",
+          "b.smali.txt:240-281",
+          "b.smali.txt:283-324"
+        ],
+        "rule": "Third integer token is literal; third ? returns MIN_VALUE; absent third token falls back to minimum, not sentinel; an empty descriptor returns MIN_VALUE. No implication that sentinel itself is persisted."
+      },
+      "actionBinding": {
+        "methods": [
+          "ActionEdit.X4(I)",
+          "ActionEdit.W4(IIII)",
+          "a1.O0(II)"
+        ],
+        "evidenceRefs": [
+          "ActionEdit.smali.txt:10840-10888",
+          "ActionEdit.smali.txt:11293-11361",
+          "ActionEdit.smali.txt:11486-11643",
+          "ActionEdit.smali.txt:11748-11923",
+          "ActionEdit.smali.txt:7836-7864",
+          "a1.variableFlag.smali.txt:1-87"
+        ],
+        "rule": "Fresh unset Int: enum requests b.d selection; numeric SeekBar receives default minus minimum (unless minimum is MIN_VALUE); negative progress clamps to zero under Android ProgressBar semantics, so saved value is minimum, or zero if minimum is sentinel. Ordinary numeric EditText starts blank regardless of descriptor default; code 60 field 6 starts 0, codes 116/118 start 80; CPU fields are device-derived. Progress clamping is platform-contract inference, not native UI observation."
+      },
+      "actionSave": {
+        "methods": [
+          "ActionEdit.Q4()",
+          "ActionEdit.b4(II)",
+          "c.u1(II)",
+          "i.J(I)",
+          "i.d0(I)",
+          "ui.T(String,String)",
+          "ui.c0()"
+        ],
+        "evidenceRefs": [
+          "ActionEdit.smali.txt:17271-17389",
+          "ActionEdit.smali.txt:14315-14347",
+          "defaults-c.u1.dex.txt:1-24",
+          "i.dex.txt:416-430",
+          "i.dex.txt:483-531",
+          "defaults-ui.T.dex.txt:1-9",
+          "defaults-ui.c0.dex.txt:1-7"
+        ],
+        "rule": "Spinner saves selected position; SeekBar saves progress plus a non-sentinel minimum; blank numeric text saves zero except b4 optional-unset fields (code 188, or code 133 field 1 with selector 26), where p() clears value. c.u1 -> i.J marks literal set. i.d0 writes decimal string val into Int ui Bundle, omitting val when neither literal nor variable set; ui.c0 returns that Bundle."
+      },
+      "contextBinding": {
+        "methods": [
+          "EventEdit.U2(I)",
+          "StateEdit.Y2(I)",
+          "nu.b.c(II)",
+          "nu.b.d(II)",
+          "yx.e.c(II)",
+          "fn.L(IIZ)"
+        ],
+        "evidenceRefs": [
+          "EventEdit.dex.txt:1912-2140",
+          "StateEdit.dex.txt:1964-2190",
+          "nu.b.parameter.dex.txt:125-144",
+          "nu.b.parameter.dex.txt:146-181",
+          "yx.e.parameter.dex.txt:119-145",
+          "fn.category-flags.dex.txt:3788-3834"
+        ],
+        "rule": "Events: enum default nu.b.d falls back to nu.b.c (0, except code 8 field 1 is -1); Shake fields 1/2 default 2. Event text uses raw b.d and displays blank for sentinel. State yx.e.c normalizes sentinel to 0 and fn.N selectors to 2, for text and sliders alike."
+      },
+      "contextSave": {
+        "methods": [
+          "EventEdit.T2()",
+          "StateEdit.X2()"
+        ],
+        "evidenceRefs": [
+          "EventEdit.dex.txt:811-1026",
+          "StateEdit.dex.txt:1132-1428"
+        ],
+        "rule": "Both Spinner paths save getSelectedItemPosition with no offset. Event blank numeric text saves nu.b.c (0, except code 8 field 1 saves -1); state numeric text shows normalized 0 and saves 0. Both slider paths save progress directly, without minimum offset."
+      },
+      "spinnerIndex": {
+        "methods": [
+          "HasArgsEdit.a2(I,String[],I)",
+          "HasArgsEdit.c1(I)",
+          "ActionEdit.Q4()",
+          "EventEdit.T2()",
+          "StateEdit.X2()"
+        ],
+        "evidenceRefs": [
+          "HasArgsEdit.smali.txt:3241-3270",
+          "HasArgsEdit.smali.txt:3367-3379",
+          "ActionEdit.smali.txt:17271-17389",
+          "EventEdit.dex.txt:811-1026",
+          "StateEdit.dex.txt:1132-1428"
+        ],
+        "rule": "Adapter receives array in given order. Default index >= length is reset to 0, but negative defaults are not normalized by a2. Ordinary nativeValue is the array index, not label text or Android API constants. Camera code 101 fields 5/6/8/9 use resource-catalog index after device filtering, not filtered display position."
+      },
+      "cameraIndex": {
+        "methods": [
+          "CameraProxy.k(Resources,String,int[])",
+          "ActionEdit.Q4()"
+        ],
+        "evidenceRefs": [
+          "defaults-CameraProxy.k.dex.txt:1-42",
+          "ActionEdit.smali.txt:17142-17269"
+        ],
+        "rule": "Match selected label against full static resource-ID array and persist its original index; options can be device-filtered at binding."
+      },
+      "stringDescriptor": {
+        "methods": [
+          "b.h(String)",
+          "b.g(String)",
+          "cu.a0.N(I)",
+          "yu.r.N(I)"
+        ],
+        "evidenceRefs": [
+          "b.smali.txt:376-409",
+          "b.smali.txt:326-374",
+          "cua0.class.smali.txt:1251-1257",
+          "event-extension-yu_r.dex.txt:225-240"
+        ],
+        "rule": "Descriptor prefix is input kind; second token is length/constraint; ? is not a string literal default. No descriptor token is treated as a default string. Base provider N returns null; Tick provider yu.r.N(1) returns literal 1000. none below means no descriptor/base-provider literal established, not proof against action-specific or user/device-derived UI seeding."
+      }
+    },
+    "anchors": {
+      "notifyCode523ColourIndex7": {
+        "resourceKey": "led_colours",
+        "descriptor": "",
+        "defaultNativeValue": -2147483648,
+        "editorResult": "negative selection requested; untouched result unknown"
+      },
+      "separatelyNamedNotifyLedCode525ColourIndex4": {
+        "resourceKey": "led_colours",
+        "defaultNativeValue": -2147483648
+      },
+      "waitCode30": "All five implicit-minimum literal defaults are 0, not sentinel.",
+      "eventShakeAxis": {
+        "code": 3001,
+        "fieldIndex": 0,
+        "nativeValues": [
+          0,
+          1,
+          2
+        ],
+        "defaultNativeValue": 0
+      }
+    },
+    "unknowns": [
+      "One CPU selector has no resource array: labels are decimal 0..n-1, with n from target-device sysfs; no target device was read.",
+      "Synthetic lists are fully resolved English literals/composed resource strings but intentionally have null resourceKey/resourceId; conditional preference lists are nested under the single owning field.",
+      "Platform-conditional arrays retain both inspected platform branches; predicates are not claimed to represent every possible mixed Android capability combination.",
+      "Action empty-descriptor enum defaults request MIN_VALUE, and HasArgsEdit.a2 does not lower-clamp negative selections. No untouched persisted selection is invented for those fields.",
+      "Action-specific system/device seeds and special optional-unset branches are retained; persistedUntouched null means no unique constant established.",
+      "String none is descriptor/base-provider absence, not a universal claim about action-specific runtime/UI fallback text. Tick literal 1000 is the discovered provider exception.",
+      "No Takt naming-drift match is invented: no counterpart name comparison is part of this evidence slice; adopt/diverge decisions describe native facts, with rename reserved for evidenced drift.",
+      "Camera catalog native indices are static; available filtered options require device capabilities."
+    ],
+    "nativeTasksExecuted": [],
+    "nativeUiOrDeviceChanges": []
+  }
+}

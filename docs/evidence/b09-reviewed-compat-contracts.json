@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "scope": "Final compatibility-design adjudication of seven previously blocked B09 items; no implementation or device acceptance claim",
+  "supersedes": {
+    "source": "docs/evidence/b09-reviewed-decisions.json#/semanticContradictions",
+    "onlyDecisionIds": ["boolean-prose-count", "cn-dialog-category", "errmsg-lifecycle", "global-array-events", "label-presence", "priority-defaults", "regex-bounded-execution"],
+    "preserves": ["modernDecisions", "contextFieldDecisions"],
+    "unlistedDecisionsRemainUnchanged": true
+  },
+  "decisionVocabulary": ["adopt", "rename", "diverge"],
+  "evidenceBoundary": "Existing published static provenance plus official guide/release pages read in this review; no APK extraction or native execution",
+  "implementationStatus": "NOT_ASSESSED",
+  "acceptanceStatus": "NOT_EXECUTED",
+  "decisions": [
+    {
+      "id": "label-presence",
+      "decision": "diverge",
+      "status": "design-decided",
+      "nativeFact": "Normal editor ActionEdit.Q4 -> vp.l1 trims; c.w1 maps empty to null. XML constructor reads label directly into nullable c.K, so explicit empty can remain non-null.",
+      "contract": "Canonical save/reopen/import/export preserves exact label code units and presence: absent/null, empty, whitespace-only and padded text remain distinct. Merely opening or saving the editor never trims or clears. Explicit clear is a user operation. Native XML import preserves the observed value and reports any incompatible normalization separately; it does not rewrite native evidence.",
+      "reason": "Avoid irreversible configuration loss and reconcile the native UI/XML asymmetry by an explicit Takt value-preservation policy, not by pretending native UI preserves all inputs.",
+      "sources": ["docs/evidence/tasker-6.7.9-action-schema-static/provenance.json#/commonFieldFacts/label", "docs/CANONICAL_SCHEMA_DESIGN.md#3.2", "docs/CANONICAL_SCHEMA_DESIGN.md#7"],
+      "acceptanceCases": ["Round-trip null, empty, one space, tab/newline, and padded NativeLabel independently", "Open/save without editing and toggle hidden label controls without changing stored value", "Parse present empty XML label versus missing label and retain distinction", "Reject v2 downgrade if label cannot be represented rather than silently dropping it"]
+    },
+    {
+      "id": "boolean-prose-count",
+      "decision": "adopt",
+      "status": "design-decided-for-pinned-composite-guard",
+      "nativeFact": "Pinned static s1.I -> s1.M -> r1.c -> Expr.b contract establishes six ranks, lazy subgroup traversal and exactly-one n-ary XOR. The current Action Edit guide still says four while naming low/high precedence combinations; its examples do not override the pinned contract.",
+      "contract": "Use all six named connectors in low-to-high order Xor, Or, And, Xor2, Or2, And2; XOR means exactly one true subgroup, not odd parity. Evaluate subgroup leaves left-to-right lazily; preserve empty-list=true and original connector sequence. Never derive native XML codes from picker position or canonical names.",
+      "reason": "The numeric prose count is stale/insufficient, while existing pinned static control flow uniquely determines this local semantic contract. Adopting it is a design decision; native execution corroboration remains a separate acceptance gate.",
+      "sources": ["docs/TASKER_PARITY.md#8", "https://tasker.joaoapps.com/userguide/en/activity_actionedit.html"],
+      "acceptanceCases": ["All six rank boundaries with truth values chosen to distinguish swapped precedence", "XOR of true,true,true is false, true,false,false is true", "AND after first false, OR after first true and XOR after second true do not resolve subsequent failing operands", "Empty predicates true; malformed connector counts reject before evaluation"],
+      "remainingEvidence": "Native task execution for the already-specified six-rank truth tables and lazy resolver failures; not needed to invent a seventh connector or retain the erroneous prose count"
+    },
+    {
+      "id": "cn-dialog-category",
+      "decision": "rename",
+      "status": "design-decided-for-action-category-30",
+      "nativeFact": "a1.M -> ActionEdit.c5 -> l.C -> a1.Q resolves category code30, resource cn_dialog, default English Settings. Membership comes from action thirdInt through R, not an ordinal or translated label.",
+      "contract": "Canonical action category key settings, display Settings; preserve native namespace action, code30 and original resource cn_dialog. Keep observed membership unchanged, including modern codes219/337/338/383. Do not reclassify Input dialogs or infer restore-on-exit behavior from the category label.",
+      "reason": "The retained category map and consumer chain resolve the alleged naming conflict uniquely. Rename the opaque/misleading resource spelling; there is no evidence requiring a behavioral divergence from the actual Settings label.",
+      "sources": ["docs/evidence/tasker-6.7.9-action-schema-static/provenance.json#/categoryAndFlagFacts/category", "docs/evidence/tasker-6.7.9-modern-action-registry.json#/taktDecisionRename", "docs/TASKER_PARITY.md#5"],
+      "acceptanceCases": ["Code30 maps to action/settings without changing membership", "Modern219/337/338/383 retain category30", "Action category30 is not joined to an event/state category with the same number", "Resource key cn_dialog never becomes proof that an action is a popup or reversible setting"]
+    },
+    {
+      "id": "priority-defaults",
+      "decision": null,
+      "status": "blocked-native-default-and-dispatch-contract",
+      "facts": ["Current tasks guide: enter default5, exit configured priority+1001 but claimed default1016, Test default100; base range0..50", "Current Task Edit guide: Play/Step priority10"],
+      "reason": "The pages remain mutually inconsistent: 5+1001=1006, not1016, and Test100 differs from10. Existing category/event-priority provenance does not establish Task editor test priority or profile exit dispatch; no unique full contract can be selected.",
+      "sources": ["https://tasker.joaoapps.com/userguide/en/tasks.html", "https://tasker.joaoapps.com/userguide/en/activity_taskedit.html", "https://tasker.joaoapps.com/userguide/en/variables.html", "docs/TASKER_PARITY_CATALOG.json:22911-22932"],
+      "requiredProbes": ["Fresh owned Task editor, no prior Test override: Play versus Step; first action copies %priority into unique probe output; discriminate10 versus100", "Long-press Play priority selector: record untouched value, select explicit7, run then reopen to determine override persistence/scope", "Fresh Profile Properties: read untouched enter priority; activate/deactivate and first enter/exit action capture %priority; discriminate5/1006 versus15/1016 or another actual offset", "Repeat configured enter priority0 and50 to discriminate additive1001 offset from independent exit defaults; capture source identity as profile enter/exit, not event broadcast priority"],
+      "safety": "Probe definitions only; no native tasks were created or executed by this review"
+    },
+    {
+      "id": "global-array-events",
+      "decision": null,
+      "status": "blocked-complete-version-pinned-event-contract",
+      "documentedSubsetDecision": "adopt",
+      "documentedSubset": "For compatibility design, prefer explicit v6.7.8 change: global-array push/pop emits Variable Set for every changed position, and pop emits Variable Cleared for the removed element; do not adopt the stale single-element-only guide rule.",
+      "reason": "The release note resolves the intended broad change, but not event identities, exact ordering/deduplication, unchanged values, Fill Spaces, shifted final-index clearing, or payload snapshots for6.7.9. Adopting its limited statement does not manufacture a complete event contract.",
+      "sources": ["https://tasker.joaoapps.com/changes/changes6.7.html", "https://tasker.joaoapps.com/userguide/en/help/ah_array_push.html", "docs/TASKER_PARITY_CATALOG.json:24549-24555"],
+      "requiredProbes": ["Owned global %TaktB09Arr initially [A,B,C]: push X at2 with Fill Spaces off; capture ordered Variable Set/Cleared names and old/new payloads for indices2,3,4", "Reset[A,B,C]: pop2; capture whether Set2=C and Cleared3 occur, and whether removed logical index2 also clears", "Sparse indices1=A,3=C: push at1/2 with Fill Spaces on/off; capture changed-position set and stop-at-hole behavior", "Push beyond last index and pop absent/out-of-range index; determine rejection/no-event behavior", "Repeat equal-valued neighbors[A,A,C] to distinguish index shifts from actual-value changes; compare local all-lowercase array to global mixed-case without assuming equivalent broadcasts"],
+      "safety": "All names are isolated probe names; never overwrite existing arrays"
+    },
+    {
+      "id": "errmsg-lifecycle",
+      "decision": null,
+      "status": "blocked-action-specific-error-lifecycle",
+      "settledFact": "Reject the universal factual claim that Tasker never sets %errmsg: official v5.15.4 explicitly fixes it for Java Function errors. That correction alone does not determine all6.7.9 actions or clearing semantics.",
+      "reason": "Current Variables guide remains stale. Neither release note nor common-field polarity provenance closes message creation, clearing, cancellation, skipped actions, continued-error outcomes or plugin isolation for each action.",
+      "sources": ["https://tasker.joaoapps.com/userguide/en/variables.html", "https://tasker.joaoapps.com/changes/changes5.15.html", "docs/evidence/tasker-6.7.9-action-schema-static/provenance.json#/commonFieldFacts/continue_after_error", "docs/TASKER_PARITY.md#8"],
+      "requiredProbes": ["Owned Java Function that throws a known exception under Continue enabled: next action captures both %err and %errmsg plus set/unset state before any intervening action; record native function configuration/export, not guessed code", "Repeat same task with successful Java Function after the failure to determine whether message clears or persists", "Repeat failing and successful Set Variable, controlled missing test-owned file operation, and already-authorized plugin only if available; do not generalize Java Function's behavior to them", "Seed prior error then a false-guard skipped action and capture message presence; separately cancel an owned pending action and inspect outcome without assuming cancellation means error", "Continue disabled: observe no following action execution and native run evidence; do not capture by enabling Continue and claim equivalent stop-path behavior"]
+    },
+    {
+      "id": "regex-bounded-execution",
+      "decision": null,
+      "status": "blocked-full-grammar-terminable-compatibility-backend",
+      "safetyDecision": "diverge",
+      "safetyContract": "Never expose unbounded in-process Java/Android backtracking regex on imported or user-controlled patterns. A coroutine timeout or Future.cancel is not termination. Reject malformed fixed patterns safely; unsupported grammar/resource requirements are explicit unavailable errors, never false matches or successful negative inversions.",
+      "nativeFact": "Retained Expr.i/fb helper facts establish flags0, Matcher.find, empty-pattern short circuit and PatternSyntaxException handling; they do not establish safe time/memory bounds.",
+      "compatibilityRequirement": "Preserve required Java/Android syntax, including backreferences/lookaround/embedded flags, or explicitly reject unavailable input; no silent RE2/subset substitution. A full-grammar backend must have a genuinely killable isolated execution boundary with bounded admission, bounded inputs and compilation, deadline/memory policy, acknowledged worker death, and no surviving work after timeout/cancel. No backend has been chosen or proven by this design review, so the compatibility decision remains null.",
+      "reason": "Refusal to copy unbounded execution is a final safety design decision. It is not evidence that a bounded compatible implementation exists; inventing one or calling narrower syntax equivalent would falsely close the blocker.",
+      "sources": ["docs/evidence/tasker-6.7.9-condition-static/provenance.json#/minimalInstructionFacts", "docs/TASKER_PARITY.md#8", "https://developer.android.com/reference/java/util/regex/Pattern"],
+      "acceptanceCases": ["Find semantics: abc against xabcx; empty and malformed pattern; negative operator must not invert timeout/unavailable into success", "Valid backreference (a)\\1, lookbehind (?<=a)b and embedded flags (?i)/(?s) retain declared behavior or explicit unsupported diagnostics", "Adversarial (a+)+$ against bounded a-prefix plus ! covers compilation/evaluation deadline; cancellation and timeout leave no alive worker", "Concurrent requests beyond the declared admission bound reject/queue within fixed limits; repeated failures do not accumulate workers", "Exercise ~R and !~R glob prefixes through the same safety boundary; no reinterpretation as literal text"],
+      "implementationAcceptance": "NOT_IMPLEMENTED_OR_VERIFIED_BY_THIS_REVIEW"
+    }
+  ],
+  "summary": {
+    "primaryDesignDecisions": {"adopt": 1, "rename": 1, "diverge": 1},
+    "primaryDecisionsStillNull": 4,
+    "additionalSettledPolicies": ["adopt documented6.7.8 global-array broadcast change only", "diverge from unbounded regex execution"],
+    "b09FullyClosed": false,
+    "validatorScope": "Both naming and supplemental design artifacts: offline structure, duplicate keys, local sources/pointers, coverage and decision vocabulary only; not implementation or native acceptance"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "schemaVersion":2,"automations":[{"id":"unicode","name":"中文 · café · e\u0301 · 🚀 · \uD83D\uDE80","description":"العربية עברית 日本語 \\ quote: \" tab: \t newline: \n","updatedAt":4,"trigger":{"type":"dev.neo.autoflow.core.Trigger.Manual"},"actions":[
+    {"type":"dev.neo.autoflow.core.Action.Notify","title":"🚀 \uD83D\uDE80","body":"e\u0301 ≠ é · \\${task}","guard":{"version":2,"predicates":[{"operator":"eq","left":"  \uD83D\uDE80 e\u0301 \u0000\t\n \\${task}  ","right":"🚀 é %task / + * !"}],"connectors":[]}}
+  ]}]
+}

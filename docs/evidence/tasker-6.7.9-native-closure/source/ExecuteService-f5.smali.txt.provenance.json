@@ -1,0 +1,19 @@
+{
+  "apkSha256": "4b8122b77b2ab5ce2476764f28b5778fd452ddd28a4331ce646e7649ce35aa06",
+  "definingDex": "classes2.dex",
+  "dexSha256": "fec152b4ee5d3c3e19b9be3b94940e061814b6fb75748c8f8a65745f03050157",
+  "class": "net.dinglisch.android.taskerm.ExecuteService",
+  "method": "f5(Lnet/dinglisch/android/taskerm/c;Landroid/os/Bundle;Lnet/dinglisch/android/taskerm/kn;)J",
+  "output": "ExecuteService-f5.smali.txt",
+  "sha256": "62bcbb73fc21218d85d26b5c0eb9447601cd40a01632a94230902326f9a9f8ed",
+  "command": [
+    "/home/neo/Android/Sdk/cmdline-tools/latest/bin/apkanalyzer",
+    "dex",
+    "code",
+    "--class",
+    "net.dinglisch.android.taskerm.ExecuteService",
+    "--method",
+    "f5(Lnet/dinglisch/android/taskerm/c;Landroid/os/Bundle;Lnet/dinglisch/android/taskerm/kn;)J",
+    "<isolated defining DEX>"
+  ]
+}

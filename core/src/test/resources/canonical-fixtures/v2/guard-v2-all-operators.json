@@ -1,0 +1,16 @@
+{
+  "schemaVersion":2,"automations":[{"id":"all-operators","name":"十种运算符与六种连接符","updatedAt":3,"trigger":{"type":"dev.neo.autoflow.core.Trigger.Manual"},"actions":[{"type":"dev.neo.autoflow.core.Action.Wait","seconds":1,"guard":{"version":2,
+    "predicates":[
+      {"operator":"eq","left":"literal ${task}","right":"literal ${task}"},
+      {"operator":"neq","left":"a","right":"b"},
+      {"operator":"matches","left":"On","right":"On/on"},
+      {"operator":"not_matches","left":"ABC","right":"x*"},
+      {"operator":"math_less_than","left":"1+2","right":"4"},
+      {"operator":"math_greater_than","left":"8","right":"2"},
+      {"operator":"math_equals","left":"2*2","right":"4.000"},
+      {"operator":"math_not_equals","left":"-1","right":"0"},
+      {"operator":"even","left":"6","right":"hidden RHS ${task} %task"},
+      {"operator":"odd","left":"7","right":"also hidden but retained"}
+    ],"connectors":["And","Or","Xor","And2","Or2","Xor2","And","Or2","Xor"]
+  }}]}]
+}

@@ -1,0 +1,41 @@
+.method private f5(Lnet/dinglisch/android/taskerm/c;Landroid/os/Bundle;Lnet/dinglisch/android/taskerm/kn;)J
+    .registers 8
+
+    invoke-direct {p0, p1, p2}, Lnet/dinglisch/android/taskerm/ExecuteService;->g5(Lnet/dinglisch/android/taskerm/c;Landroid/os/Bundle;)J
+
+    move-result-wide v0
+
+    const-wide/high16 v2, -0x8000000000000000L
+
+    cmp-long p2, v0, v2
+
+    if-nez p2, :cond_b
+
+    return-wide v2
+
+    :cond_b
+    invoke-virtual {p1}, Lnet/dinglisch/android/taskerm/c;->a()I
+
+    move-result p2
+
+    const/16 v2, 0x1e
+
+    if-ne p2, v2, :cond_19
+
+    invoke-virtual {p3}, Lnet/dinglisch/android/taskerm/kn;->c3()J
+
+    move-result-wide p1
+
+    :goto_17
+    sub-long/2addr v0, p1
+
+    return-wide v0
+
+    :cond_19
+    invoke-virtual {p1}, Lnet/dinglisch/android/taskerm/c;->H()J
+
+    move-result-wide p1
+
+    goto :goto_17
+.end method
+

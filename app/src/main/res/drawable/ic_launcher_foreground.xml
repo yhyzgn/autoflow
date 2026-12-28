@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Top-left trigger flow arc -->
+    <path
+        android:pathData="M35,42 C35,32 43,29.5 51.5,31"
+        android:strokeWidth="4.2"
+        android:strokeColor="#BFDBFE"
+        android:strokeLineCap="round" />
+    <!-- Bottom-right action flow arc -->
+    <path
+        android:pathData="M73,66 C73,76 65,78.5 56.5,77"
+        android:strokeWidth="4.2"
+        android:strokeColor="#BFDBFE"
+        android:strokeLineCap="round" />
+    <!-- Top-left trigger node -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M35,37 a5,5 0 1,0 0,10 a5,5 0 1,0 0,-10 z" />
+    <!-- Bottom-right action node -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M73,61 a5,5 0 1,0 0,10 a5,5 0 1,0 0,-10 z" />
+    <!-- Central precision automation bolt -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M58.5,29 L43.5,54.5 L53.5,54.5 L49.5,79 L64.5,53.5 L54.5,53.5 Z" />
+</vector>

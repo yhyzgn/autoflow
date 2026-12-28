@@ -1,0 +1,19 @@
+{
+  "apkSha256": "4b8122b77b2ab5ce2476764f28b5778fd452ddd28a4331ce646e7649ce35aa06",
+  "definingDex": "classes2.dex",
+  "dexSha256": "fec152b4ee5d3c3e19b9be3b94940e061814b6fb75748c8f8a65745f03050157",
+  "class": "net.dinglisch.android.taskerm.ExecuteService",
+  "method": "k4(Landroid/content/Context;Lnet/dinglisch/android/taskerm/c;IZZLandroid/os/Bundle;)I",
+  "output": "ExecuteService-k4.smali.txt",
+  "sha256": "2a11e419c10c87c50597881bad5476d861eb2964d88efd09e0c1aafe6b212882",
+  "command": [
+    "/home/neo/Android/Sdk/cmdline-tools/latest/bin/apkanalyzer",
+    "dex",
+    "code",
+    "--class",
+    "net.dinglisch.android.taskerm.ExecuteService",
+    "--method",
+    "k4(Landroid/content/Context;Lnet/dinglisch/android/taskerm/c;IZZLandroid/os/Bundle;)I",
+    "<isolated defining DEX>"
+  ]
+}

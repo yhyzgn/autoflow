@@ -1,0 +1,44 @@
+{
+  "artifact": "NativeRepresentative.tsk.xml",
+  "sha256": "799338ab95c03ee89344b47c35b1900931043e6b18e000334a139d4be416c15c",
+  "authentic": true,
+  "origin": "Tasker UI More > Export > XML to Storage; adb exec-out cat exact bytes",
+  "serial": "emulator-5562",
+  "api": 30,
+  "apkSha256": "4b8122b77b2ab5ce2476764f28b5778fd452ddd28a4331ce646e7649ce35aa06",
+  "steps": [
+    "Create separate NativeRepresentative task; add Wait; Seconds plus once",
+    "Enable Continue Task After Error; add If; actual captured operands are %leftleft and fixture, native ~ operator; enable Label and enter NativeLabel",
+    "Save Wait and reopen common fields (030)",
+    "Add Notify, Title NativeEvidence, Icon > Application Icon > Tasker; acknowledge native icon colour warning",
+    "Save Notify; add Launch App selecting Tasker itself without running it; leave other fields untouched",
+    "Reopen Launch App (044) and Notify (045)",
+    "Return to task list; long press NativeRepresentative; More > Export > XML to Storage (047\u2013049)"
+  ],
+  "observations": {
+    "continueTaskAfterError": {
+      "uiChecked": true,
+      "xml": "se=false"
+    },
+    "condition": {
+      "lhs": "%leftleft",
+      "operatorUi": "~",
+      "operatorXml": 2,
+      "rhs": "fixture"
+    },
+    "label": "NativeLabel",
+    "argumentElements": [
+      "Int",
+      "Str",
+      "Img",
+      "App"
+    ],
+    "bundleObserved": false
+  },
+  "limitations": [
+    "API30 only",
+    "Tasks never executed during this capture",
+    "No Bundle sample yet",
+    "XML argument element for image/icon is Img, not Icon"
+  ]
+}

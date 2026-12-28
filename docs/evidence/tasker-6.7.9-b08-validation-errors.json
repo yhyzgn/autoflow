@@ -1,0 +1,50 @@
+{
+  "evidenceVersion": "tasker-6.7.9",
+  "schemaVersion": 1,
+  "blocker": "B08",
+  "status": "partially_advanced_not_closed",
+  "pinnedArtifact": {"product": "Tasker", "version": "6.7.9", "sha256": "4b8122b77b2ab5ce2476764f28b5778fd452ddd28a4331ce646e7649ce35aa06", "evidenceMode": "Static method/control-flow and current Takt source inspection; no Tasker task execution."},
+  "taskerWait": {
+    "crossFieldRule": "For native action code 30 (the same D5 branch handles code 35), reject when all five SeekBar literal values are zero and all five corresponding variable/text mode flags are false. This is a five-field cross-field check; nonzero or expression input only escapes this guard and does not prove acceptance.",
+    "saveSequence": "ActionEdit.M4 invokes D5 and calls Q4 only when D5 returns true.",
+    "perFieldChecks": "The numeric path uses descriptor min/max, calls HasArgsEdit.x2 for text-mode validation where applicable, and stores literal SeekBar values or variable/text values through separate paths. Runtime values substituted into variables are not evaluated by the zero-only guard.",
+    "errorPath": "The all-zero branch calls the validation-error helper with resource 0x7f130912 and returns its boolean result. The final D5 result also depends on helper.k.f4(); false rejects save. The selected Wait helper and its complete validation/message contract are unknown.",
+    "unresolved": ["full accepted Wait grammar", "selected helper and helper-specific validation", "whether substituted variable values receive the same bounds check", "complete error message and UI interaction", "native runtime cancellation/output semantics"],
+    "anchors": ["ActionEdit.M4()Z", "ActionEdit.D5()Z", "ActionEdit.Q4()V", "HasArgsEdit.x2(ILjava/lang/String;)Z", "HasArgsEdit.E1(Lnet/dinglisch/android/taskerm/u4;I)V", "helper.k.f4()Z", "vp.Z(Context,int,Object[])Z"]
+  },
+  "taskerContinueAfterError": {
+    "availability": "Wait code30 has schema flags 4 and normal ActionEdit exposes If, Label and Continue Task After Error.",
+    "freshConstructor": {"if": null, "label": null, "stopOnError": true, "continueAfterError": false},
+    "storageMapping": "The UI-facing Continue Task After Error is the inverse of model stop-on-error. In Q4, a visible checked control writes stopOnError=false; unchecked or hidden writes true. XML omits se when true and serializes se=false when continuation is enabled.",
+    "semanticBoundary": "This proves configuration/default/storage for the inspected constructor and normal editor, not runtime classification of errors, continuation scheduling, error variables, side-effect rollback, or cancellation behavior.",
+    "decisionBoundary": "CANONICAL_SCHEMA_DESIGN records rename to positive continueAfterError and adopts the observed polarity mapping; runtime error effects remain unresolved.",
+    "anchors": ["a1.a(code) -> (flags & 4) != 0", "ActionEdit.X4(I)V", "ActionEdit.Q4()V", "c.<init>(I)V", "c.G1(Z)V", "c.I1()Z", "c.d0(I)Lui;", "c.<init>(ui)V"]
+  },
+  "taskerRegex": {
+    "staticContract": "Regex evaluation calls the regex helper, then Matcher.find(); PatternSyntaxException is caught by the helper path. This establishes search behavior and malformed-pattern handling at the inspected call boundary only.",
+    "unknown": ["regex size/complexity limits", "timeout or interruption guarantees", "complete malformed-pattern result/error reporting", "locale/flag behavior for all operators and contexts", "native UI confirmation and task execution"],
+    "anchors": ["Expr.i(String,String) -> regex helper and Matcher.find()", "com.joaomgcd.taskerm.util.fb.a(String) -> Pattern.compile", "com.joaomgcd.taskerm.util.fb.c(String,int,int,Object) -> Pattern.compile helper"],
+    "source": "docs/evidence/tasker-6.7.9-condition-static/provenance.json#/methods; docs/evidence/tasker-6.7.9-condition-static/provenance.json#/minimalInstructionFacts"
+  },
+  "taktCurrentBehavior": {
+    "structuralValidation": "Guard version must be 2, predicate count <=500, connector count equals max(predicateCount-1,0); strings are limited to 65,536 characters.",
+    "regexBoundary": "Current MATCHES/NOT_MATCHES uses a literal glob matcher with bounded GuardWorkBudget, not Java regex. The native regex marker forms ~R and !~R are explicitly rejected by validation; this is not a claim that arbitrary Tasker regex syntax is compatible.",
+    "workflowFailure": "WorkflowEngine records a failed step and stops subsequent actions on ordinary exceptions. CancellationException is rethrown; AutomationWorker records CANCELLED under NonCancellable and propagates cancellation. HTTPS disconnect/timeout handling is implemented separately.",
+    "anchors": ["core/Validation.kt:15-33", "core/ActionGuardMatcher.kt:10-24,31-178", "core/WorkflowEngine.kt:16-70", "app/AutomationWorker.kt:25-73", "app/PlatformDriver.kt:86-139"],
+    "scope": "Current Takt behavior, not Tasker compatibility or a full B08 contract."
+  },
+  "sourceAnchors": [
+    {"file": "/tmp/takt-action-schema-static/ActionEdit.smali.txt", "methods": ["ActionEdit.M4()Z", "ActionEdit.D5()Z", "ActionEdit.Q4()V"], "lines": [[1240, 1500], [3116, 3468], [4395, 4425], [5268, 5284], [16765, 17398]]},
+    {"file": "/tmp/takt-action-schema-static/wait-code30-boundaries.facts.json", "jsonPointer": "/action/saveValidation"},
+    {"file": "/tmp/takt-action-schema-static/common-fields.facts.json", "jsonPointer": "/wait/continue_after_error_configuration_available_in_normal_editor"},
+    {"file": "/tmp/takt-boolean-static/c.smali.txt", "methods": ["c.<init>(I)V", "c.G1(Z)V", "c.I1()Z", "c.d0(I)Lui;", "c.<init>(ui)V"]},
+    {"file": "docs/evidence/tasker-6.7.9-condition-static/provenance.json", "jsonPointer": "/methods"},
+    {"file": "docs/evidence/tasker-6.7.9-condition-static/provenance.json", "jsonPointer": "/minimalInstructionFacts"},
+    {"file": "core/src/main/kotlin/dev/neo/takt/core/Validation.kt", "lines": [15, 89]},
+    {"file": "core/src/main/kotlin/dev/neo/takt/core/ActionGuardMatcher.kt", "lines": [10, 178]},
+    {"file": "core/src/main/kotlin/dev/neo/takt/core/WorkflowEngine.kt", "lines": [16, 70]},
+    {"file": "app/src/main/kotlin/dev/neo/takt/runtime/AutomationWorker.kt", "lines": [25, 73]}
+  ],
+  "remainingForB08": ["Wait helper and full save contract", "error-result/output validity under failure and cancellation", "Tasker runtime Continue semantics", "regex complexity and cancellation safety", "native validation-error fixtures"],
+  "fullyClosed": false
+}

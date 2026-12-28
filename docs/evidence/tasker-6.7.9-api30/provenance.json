@@ -1,0 +1,298 @@
+{
+  "tasker": {
+    "version": "6.7.9",
+    "versionCode": 5455,
+    "package": "net.dinglisch.android.taskerm",
+    "officialApk": {
+      "source": "https://tasker.joaoapps.com/releases/playstore/Tasker.6.7.9.apk",
+      "sha256": "4b8122b77b2ab5ce2476764f28b5778fd452ddd28a4331ce646e7649ce35aa06"
+    }
+  },
+  "androidApi": 30,
+  "scope": "Partial native form and XML export observations; not runtime/device-verified capability coverage.",
+  "files": [
+    {
+      "path": "42-notify-untouched-top.xml",
+      "sha256": "7d15ad321b6946e0c787beac1db3f17016602f184db8668bac368887b5272f54"
+    },
+    {
+      "path": "51-common-if-operator-options-top.xml",
+      "sha256": "d2e9ab3f0536a3aaa590b47d4ac993ba544dd90a8a1b6f52291815c0978d86d8"
+    },
+    {
+      "path": "52-common-if-operator-options-bottom.xml",
+      "sha256": "4d3023a33409ea4aa6a4032127b0cb45af3b12c58fad68efb2f82448cec2180d"
+    },
+    {
+      "path": "53-common-if-unary-visibility.xml",
+      "sha256": "031ac57bea06efafc6025bf2970b659fd743e9bc44fdae8148f7a9fd28daefd9"
+    },
+    {
+      "path": "57-common-if-boolean-choices.xml",
+      "sha256": "439b9ab29a2463996f3ca27842d2e42bc0b9b8c9b46ad59f69f1643c0d6c5e8f"
+    },
+    {
+      "path": "57-common-if-boolean-choices.png",
+      "sha256": "b1877caad6bf3c99693c2d0bcebcb83f32b68e76ff5db0561419bc831e22bf88"
+    },
+    {
+      "path": "65-wait-untouched-initial-form.xml",
+      "sha256": "97d31037c2cde4202104174acaf508fa6abde879b545f5283583d3d5dd5336e8"
+    },
+    {
+      "path": "67-wait-one-second-error-continue-enabled.xml",
+      "sha256": "ec826a562e321bccfa745324ae0a9c01d6a11b8cb36802b08eeb4f9d49e8e5f0"
+    },
+    {
+      "path": "83-literal-equals-saved-reopened.xml",
+      "sha256": "a0104db93cd701ef9e4451495a93072edd962d4aa2d41b436541d73a39db496b"
+    },
+    {
+      "path": "83-literal-equals-saved-reopened.png",
+      "sha256": "8a3f840c835ce32c80f73f3e8ff57de62eaf60d908f42403354370c758cb001c"
+    },
+    {
+      "path": "87-variable-set-maths-conditional-fields.xml",
+      "sha256": "2d69e77066fc653d77bd6675ad8f2a02219ed4fcd5118d074a5be6165ed49b59"
+    },
+    {
+      "path": "90-variable-set-configured-not-run.xml",
+      "sha256": "ccf2da4d5eb05a2613a2daf7fa8e2754b1d6a88c8c53918c1c3b400fe45c2f1c"
+    },
+    {
+      "path": "102-native-if-end-if-inserted.xml",
+      "sha256": "920ca2e4d88965b425b5a005f012ae851993666ce1f023c23a0395db16e4d5c7"
+    },
+    {
+      "path": "103-flow-if-literals-saved-reopened.xml",
+      "sha256": "1a375dc939e82bf03ccf3cc1bcb421789b8e32053579d6041227ad95101d8261"
+    },
+    {
+      "path": "130-ParityFormEvidence.tsk.xml",
+      "sha256": "f607a97b60e353586d21b7867ba919d76f1c957c87be6f3d4d39bff061832df8"
+    }
+  ],
+  "observations": [
+    {
+      "area": "action.identity.native-export",
+      "sources": [
+        "102-native-if-end-if-inserted.xml",
+        "130-ParityFormEvidence.tsk.xml"
+      ],
+      "task": "ParityFormEvidence",
+      "actions": [
+        {
+          "nativeNumber": 1,
+          "nativeName": "Notify",
+          "xmlAction": "act0",
+          "code": 523
+        },
+        {
+          "nativeNumber": 2,
+          "nativeName": "Wait",
+          "xmlAction": "act1",
+          "code": 30
+        },
+        {
+          "nativeNumber": 3,
+          "nativeName": "Variable Set",
+          "xmlAction": "act2",
+          "code": 547
+        },
+        {
+          "nativeNumber": 4,
+          "nativeName": "If",
+          "xmlAction": "act3",
+          "code": 37
+        },
+        {
+          "nativeNumber": 5,
+          "nativeName": "End If",
+          "xmlAction": "act4",
+          "code": 38
+        }
+      ],
+      "boundary": "These five identities are established by the captured native task list and its export, not by UI row order or a complete action-code schema."
+    },
+    {
+      "area": "action.notify.captured-form",
+      "sources": [
+        "42-notify-untouched-top.xml"
+      ],
+      "visibleFields": [
+        "Title",
+        "Text",
+        "Icon",
+        "Permanent",
+        "Priority",
+        "Repeat Alert",
+        "LED Colour",
+        "LED Rate"
+      ],
+      "capturedValues": {
+        "Permanent": false,
+        "Priority": "3",
+        "Repeat Alert": false,
+        "LED Colour": "Red"
+      },
+      "boundary": "One initial captured panel, not general defaults, complete fields, ranges, or UI-to-argN mappings."
+    },
+    {
+      "area": "action.condition.comparison-selector",
+      "sources": [
+        "51-common-if-operator-options-top.xml",
+        "52-common-if-operator-options-bottom.xml"
+      ],
+      "capturedOptions": [
+        "Equals",
+        "Doesn't Equal",
+        "Matches",
+        "Doesn't Match",
+        "Matches Regex",
+        "Doesn't Match Regex",
+        "Maths: Less Than",
+        "Maths: Greater Than",
+        "Maths: Equals",
+        "Maths: Isn't Equal To",
+        "Maths: Is Even",
+        "Maths: Is Odd",
+        "Is Set",
+        "Isn't Set"
+      ],
+      "boundary": "Fourteen distinct labels across these two scrolled selector states; not an exhaustive enum for every version or context. Selector order establishes no numeric code."
+    },
+    {
+      "area": "action.condition.boolean-selector",
+      "sources": [
+        "57-common-if-boolean-choices.xml",
+        "57-common-if-boolean-choices.png"
+      ],
+      "capturedOptions": [
+        "And",
+        "Or",
+        "Xor",
+        "And (High Precedence)",
+        "Or (High Precedence)",
+        "Xor (High Precedence)"
+      ],
+      "boundary": "Six choices in the captured selector state only; numeric codes, execution precedence and other versions/contexts are untested."
+    },
+    {
+      "area": "action.condition.operand-visibility",
+      "sources": [
+        "53-common-if-unary-visibility.xml",
+        "83-literal-equals-saved-reopened.xml"
+      ],
+      "captures": [
+        {
+          "source": "53-common-if-unary-visibility.xml",
+          "operatorLabel": "SET",
+          "lhsPresent": true,
+          "rhsPresent": false
+        },
+        {
+          "source": "83-literal-equals-saved-reopened.xml",
+          "operatorLabel": "EQ",
+          "lhsPresent": true,
+          "rhsPresent": true
+        }
+      ],
+      "boundary": "Observed native hierarchy visibility for these two captured states, not a visibility rule for all operators."
+    },
+    {
+      "area": "action.condition.literal-equals-persistence",
+      "sources": [
+        "83-literal-equals-saved-reopened.xml",
+        "83-literal-equals-saved-reopened.png",
+        "103-flow-if-literals-saved-reopened.xml",
+        "130-ParityFormEvidence.tsk.xml"
+      ],
+      "instances": [
+        {
+          "nativeNumber": 1,
+          "surface": "Notify common If",
+          "left": "literal_lefteftvalue",
+          "operatorLabel": "EQ",
+          "xmlOperator": 0,
+          "right": "literal_right"
+        },
+        {
+          "nativeNumber": 4,
+          "surface": "If action Condition",
+          "left": "flow_literal_left",
+          "operatorLabel": "EQ",
+          "xmlOperator": 0,
+          "right": "flow_literal_right"
+        }
+      ],
+      "observation": "Both saved/reopened native forms and the export retain the exact fixed-text operands without a percent prefix. EQ corresponds to XML op=0 in these two examples.",
+      "boundary": "Configuration and persistence only. The task was not executed; no runtime equality, coercion, expansion, or other operator-code semantics are established."
+    },
+    {
+      "area": "action.wait.captured-form",
+      "sources": [
+        "65-wait-untouched-initial-form.xml",
+        "67-wait-one-second-error-continue-enabled.xml",
+        "130-ParityFormEvidence.tsk.xml"
+      ],
+      "visibleDurationFields": [
+        "MS",
+        "Seconds",
+        "Minutes",
+        "Hours",
+        "Days"
+      ],
+      "configuredSeconds": "1",
+      "continueAfterError": {
+        "source": "67-wait-one-second-error-continue-enabled.xml",
+        "resourceId": "net.dinglisch.android.taskerm:id/continue_on_error_checkbox",
+        "checked": true,
+        "sameActionExport": {
+          "xmlAction": "act1",
+          "element": "se",
+          "text": "false"
+        }
+      },
+      "boundary": "Checked=true and se=false correspond only to this configured Wait instance. No general default, other-action applicability, or complete duration/argument schema is inferred."
+    },
+    {
+      "area": "action.variable-set.captured-form",
+      "sources": [
+        "87-variable-set-maths-conditional-fields.xml",
+        "90-variable-set-configured-not-run.xml"
+      ],
+      "visibleFields": [
+        "Name",
+        "To",
+        "Recurse Variables",
+        "Do Maths",
+        "Append",
+        "Structure Output (JSON, etc)"
+      ],
+      "configuredValues": {
+        "Name": "%parity_value",
+        "To": "safe"
+      },
+      "captures": [
+        {
+          "source": "87-variable-set-maths-conditional-fields.xml",
+          "Do Maths": true,
+          "Max Rounding Digits": "3"
+        },
+        {
+          "source": "90-variable-set-configured-not-run.xml",
+          "Do Maths": false,
+          "Max Rounding Digits visible": false
+        }
+      ],
+      "boundary": "Observed fields and conditional visibility in these captured states only; no argument-number mapping, field bounds, global defaults, or execution semantics are established."
+    }
+  ],
+  "untested": [
+    "Task/profile execution, including equality, comparison and Boolean runtime behaviour.",
+    "Full native form schemas, defaults, ranges and applicability outside these captured states.",
+    "Tasker XML import/round-trip, a complete serialization schema, and UI-to-argN mappings.",
+    "Other Tasker versions, Android APIs, action-code identities and operator numeric codes.",
+    "Full Tasker/Takt parity acceptance gates."
+  ]
+}

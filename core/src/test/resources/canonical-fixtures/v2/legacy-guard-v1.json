@@ -1,0 +1,8 @@
+{
+  "schemaVersion":2,"automations":[{"id":"legacy-guards","name":"旧条件四种运算符","updatedAt":2,"trigger":{"type":"dev.neo.autoflow.core.Trigger.Manual"},"actions":[
+    {"type":"dev.neo.autoflow.core.Action.Wait","seconds":1,"guard":{"version":1,"operator":"eq","left":"  literal  ","right":"  literal  "}},
+    {"type":"dev.neo.autoflow.core.Action.Vibrate","guard":{"version":1,"operator":"neq","left":"","right":"not empty"}},
+    {"type":"dev.neo.autoflow.core.Action.Notify","guard":{"version":1,"operator":"matches","left":"On","right":"On/on"}},
+    {"type":"dev.neo.autoflow.core.Action.SetVariable","name":"legacy","value":"","guard":{"version":1,"operator":"not_matches","left":"literal ${task}","right":"%task"}}
+  ]}]
+}

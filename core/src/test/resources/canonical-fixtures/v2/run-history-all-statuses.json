@@ -1,0 +1,10 @@
+{
+  "schemaVersion":2,"paused":true,"keepScreenOn":true,"automations":[],"runs":[
+    {"id":"running","automationId":"deleted-source","automationName":"Historical name","startedAt":1,"finishedAt":null,"status":"RUNNING","source":"manual","message":"in progress","steps":[]},
+    {"id":"succeeded","automationId":"deleted-source","automationName":"旧名称","startedAt":2,"finishedAt":3,"status":"SUCCEEDED","source":"interval","message":"complete","steps":[{"path":"1.1.1","label":"成功","success":true,"message":"done","skipped":false}]},
+    {"id":"failed","automationId":"deleted-source","automationName":"Failure snapshot","startedAt":4,"finishedAt":5,"status":"FAILED","source":"event","message":"driver failed","steps":[{"path":"2","label":"失败","success":false,"message":"request rejected","skipped":false}]},
+    {"id":"skipped","automationId":"deleted-source","automationName":"Skipped snapshot","startedAt":6,"finishedAt":7,"status":"SKIPPED","source":"daily","message":"admission blocked","steps":[{"path":"3","label":"条件跳过","success":false,"message":"guard false","skipped":true}]},
+    {"id":"cancelled","automationId":"deleted-source","automationName":"Cancelled snapshot","startedAt":8,"finishedAt":9,"status":"CANCELLED","source":"once","message":"cancelled","steps":[{"path":"4","label":"等待","success":true,"message":"completed before cancellation"}]},
+    {"id":"interrupted","automationId":"deleted-source","automationName":"Interrupted snapshot","startedAt":-9223372036854775808,"finishedAt":9223372036854775807,"status":"INTERRUPTED","source":"","message":"","steps":[{"path":"5","label":"","success":false,"message":""}]}
+  ]
+}

@@ -1,0 +1,10 @@
+.method private m4(Lnet/dinglisch/android/taskerm/c;IZZLandroid/os/Bundle;)I
+    .registers 6
+
+    invoke-static/range {p0 .. p5}, Lnet/dinglisch/android/taskerm/ExecuteService;->k4(Landroid/content/Context;Lnet/dinglisch/android/taskerm/c;IZZLandroid/os/Bundle;)I
+
+    move-result p1
+
+    return p1
+.end method
+

@@ -1,0 +1,6095 @@
+{
+  "taskerVersion": "6.7.9",
+  "officialApk": {
+    "source": "https://tasker.joaoapps.com/releases/playstore/Tasker.6.7.9.apk",
+    "observedLocalPath": "/tmp/takt-tasker-reference/Tasker.6.7.9.apk",
+    "sha256": "4b8122b77b2ab5ce2476764f28b5778fd452ddd28a4331ce646e7649ce35aa06"
+  },
+  "acquisition": "Static interpretation of pinned-APK dex registry methods; default English strings from existing aapt2 resource dump. Public code mappings read from the catalog evidence. No native Tasker execution.",
+  "scope": "STATIC legacy built-in base arrays plus statically constructed provider specifications; runtime plugin additions beyond these arrays are excluded; raw ints kept raw; not a complete schema, not variable-support or runtime evidence.",
+  "method": "events: j2.P()[Lnet/dinglisch/android/taskerm/i2; plus nu.n.f()Lnu/a; (24 provider specs); states: fn.C()[Lnet/dinglisch/android/taskerm/en; plus yx.p.f()Lyx/a; (6 provider specs)",
+  "counts": {
+    "events": 91,
+    "states": 52,
+    "fields": 273,
+    "byRawType": {
+      "0": 80,
+      "1": 132,
+      "2": 4,
+      "3": 31,
+      "5": 26
+    },
+    "parsedEvents": 91,
+    "parsedStates": 52
+  },
+  "unparsedCount": 0,
+  "unparsed": [],
+  "events": [
+    {
+      "code": 203,
+      "nameResourceId": "0x7f1307ae",
+      "nameKey": "en_battery_changed",
+      "nameLabel": "Battery Changed",
+      "categoryCode": 80,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "android.intent.action.BATTERY_CHANGED",
+        null
+      ],
+      "helpToken": "battery_changed",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 205,
+      "nameResourceId": "0x7f1307af",
+      "nameKey": "en_battery_full",
+      "nameLabel": "Battery Full",
+      "categoryCode": 80,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "android.intent.action.BATTERY_CHANGED",
+        null
+      ],
+      "helpToken": null,
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 206,
+      "nameResourceId": "0x7f1307b0",
+      "nameKey": "en_battery_overheating",
+      "nameLabel": "Battery Overheating",
+      "categoryCode": 80,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "android.intent.action.BATTERY_CHANGED",
+        null
+      ],
+      "helpToken": null,
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 305,
+      "nameResourceId": "0x7f1307a7",
+      "nameKey": "en_alarm_alert",
+      "nameLabel": "Alarm Clock",
+      "categoryCode": 10,
+      "flags": [
+        true,
+        true
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "alarm",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f13127e",
+          "labelKey": "pl_label",
+          "label": "Label",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 306,
+      "nameResourceId": "0x7f1307a9",
+      "nameKey": "en_alarm_done",
+      "nameLabel": "Alarm Done",
+      "categoryCode": 10,
+      "flags": [
+        true,
+        true
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "alarm_done",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 300,
+      "nameResourceId": "0x7f1307bb",
+      "nameKey": "en_date_set",
+      "nameLabel": "Date Set",
+      "categoryCode": 10,
+      "flags": [
+        true,
+        true
+      ],
+      "constructorStrings": [
+        "android.intent.action.DATE_CHANGED",
+        null
+      ],
+      "helpToken": null,
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 302,
+      "nameResourceId": "0x7f1307f9",
+      "nameKey": "en_time_set",
+      "nameLabel": "Time/Date Set",
+      "categoryCode": 10,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "android.intent.action.TIME_SET",
+        null
+      ],
+      "helpToken": "date_set",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 304,
+      "nameResourceId": "0x7f1307fb",
+      "nameKey": "en_timezone_set",
+      "nameLabel": "Timezone Set",
+      "categoryCode": 10,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "android.intent.action.TIMEZONE_CHANGED",
+        null
+      ],
+      "helpToken": null,
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 210,
+      "nameResourceId": "0x7f1307ef",
+      "nameKey": "en_screen_off",
+      "nameLabel": "Display Off",
+      "categoryCode": 20,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "android.intent.action.SCREEN_OFF",
+        null
+      ],
+      "helpToken": null,
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 208,
+      "nameResourceId": "0x7f1307f0",
+      "nameKey": "en_screen_on",
+      "nameLabel": "Display On",
+      "categoryCode": 20,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "android.intent.action.SCREEN_ON",
+        null
+      ],
+      "helpToken": "screen_on",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 1000,
+      "nameResourceId": "0x7f1307fc",
+      "nameKey": "en_user_present",
+      "nameLabel": "Display Unlocked",
+      "categoryCode": 20,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "android.intent.action.USER_PRESENT",
+        null
+      ],
+      "helpToken": "user_present",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 230,
+      "nameResourceId": "0x7f1307c0",
+      "nameKey": "en_file_attrib_change",
+      "nameLabel": "File Attribute Change",
+      "categoryCode": 30,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "file",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f131210",
+          "labelKey": "pl_file",
+          "label": "File",
+          "descriptor": "f",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 224,
+      "nameResourceId": "0x7f1307c1",
+      "nameKey": "en_file_closed",
+      "nameLabel": "File Closed",
+      "categoryCode": 30,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "file",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f131210",
+          "labelKey": "pl_file",
+          "label": "File",
+          "descriptor": "f",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 228,
+      "nameResourceId": "0x7f1307c2",
+      "nameKey": "en_file_deleted",
+      "nameLabel": "File Deleted",
+      "categoryCode": 30,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "file",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f131210",
+          "labelKey": "pl_file",
+          "label": "File",
+          "descriptor": "f",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 222,
+      "nameResourceId": "0x7f1307c3",
+      "nameKey": "en_file_modified",
+      "nameLabel": "File Modified",
+      "categoryCode": 30,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "file",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f131210",
+          "labelKey": "pl_file",
+          "label": "File",
+          "descriptor": "f",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f131202",
+          "labelKey": "pl_event",
+          "label": "Event",
+          "descriptor": "fme",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 220,
+      "nameResourceId": "0x7f1307c4",
+      "nameKey": "en_file_moved",
+      "nameLabel": "File Moved",
+      "categoryCode": 30,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "file",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f131210",
+          "labelKey": "pl_file",
+          "label": "File",
+          "descriptor": "f",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 226,
+      "nameResourceId": "0x7f1307c5",
+      "nameKey": "en_file_opened",
+      "nameLabel": "File Opened",
+      "categoryCode": 30,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "file",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f131210",
+          "labelKey": "pl_file",
+          "label": "File",
+          "descriptor": "f",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 3000,
+      "nameResourceId": "0x7f1307a5",
+      "nameKey": "en_accelerometer_gesture",
+      "nameLabel": "Gesture",
+      "categoryCode": 50,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "accelerometer_gesture",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312d4",
+          "labelKey": "pl_name",
+          "label": "Name",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f13131b",
+          "labelKey": "pl_pattern",
+          "label": "Pattern",
+          "descriptor": "acc",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 3001,
+      "nameResourceId": "0x7f1307f2",
+      "nameKey": "en_shake",
+      "nameLabel": "Shake",
+      "categoryCode": 50,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "shake",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f13116d",
+          "labelKey": "pl_axis",
+          "label": "Axis",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 0,
+          "labelResourceId": "0x7f131375",
+          "labelKey": "pl_sensitivity",
+          "label": "Sensitivity",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 0,
+          "labelResourceId": "0x7f1311f0",
+          "labelKey": "pl_duration",
+          "label": "Duration",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 309,
+      "nameResourceId": "0x7f1307f7",
+      "nameKey": "en_steps",
+      "nameLabel": "Steps Taken",
+      "categoryCode": 50,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "steps",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f1312e9",
+          "labelKey": "pl_number",
+          "label": "Number",
+          "descriptor": "1:999999:1",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2003,
+      "nameResourceId": "0x7f1307d1",
+      "nameKey": "en_missed_call",
+      "nameLabel": "Missed Call",
+      "categoryCode": 70,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "net.dinglisch.android.tasker.MCALLMYUM",
+        null
+      ],
+      "helpToken": "missed_call",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f13117a",
+          "labelKey": "pl_caller",
+          "label": "Caller",
+          "descriptor": "p",
+          "extraInt1": 1,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 4,
+      "nameResourceId": "0x7f1307df",
+      "nameKey": "en_phone_idle",
+      "nameLabel": "Phone Idle",
+      "categoryCode": 70,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "android.intent.action.PHONE_STATE",
+        null
+      ],
+      "helpToken": "phone_idle",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 2,
+      "nameResourceId": "0x7f1307e0",
+      "nameKey": "en_phone_offhook",
+      "nameLabel": "Phone Offhook",
+      "categoryCode": 70,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "android.intent.action.PHONE_STATE",
+        null
+      ],
+      "helpToken": "phone_offhook",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 6,
+      "nameResourceId": "0x7f1307e1",
+      "nameKey": "en_phone_ringing",
+      "nameLabel": "Phone Ringing",
+      "categoryCode": 70,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "android.intent.action.PHONE_STATE",
+        null
+      ],
+      "helpToken": "phone_ringing",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f13117a",
+          "labelKey": "pl_caller",
+          "label": "Caller",
+          "descriptor": "p",
+          "extraInt1": 1,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 8,
+      "nameResourceId": "0x7f1307e8",
+      "nameKey": "en_received_data_sms",
+      "nameLabel": "Received Data SMS",
+      "categoryCode": 70,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "android.intent.action.DATA_SMS_RECEIVED",
+        "sms"
+      ],
+      "helpToken": "received_data_sms",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f131374",
+          "labelKey": "pl_sender",
+          "label": "Sender",
+          "descriptor": "sms",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 0,
+          "labelResourceId": "0x7f131324",
+          "labelKey": "pl_port",
+          "label": "Port",
+          "descriptor": "0:65535:?",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 1,
+          "labelResourceId": "0x7f1311c0",
+          "labelKey": "pl_data",
+          "label": "Data",
+          "descriptor": "t:3",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 7,
+      "nameResourceId": "0x7f1307ea",
+      "nameKey": "en_received_sms",
+      "nameLabel": "Received Text",
+      "categoryCode": 70,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        "net.dinglisch.android.tasker.SMSUM",
+        null
+      ],
+      "helpToken": "received_sms",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f1313e7",
+          "labelKey": "pl_type",
+          "label": "Type",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f131374",
+          "labelKey": "pl_sender",
+          "label": "Sender",
+          "descriptor": "sms",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 1,
+          "labelResourceId": "0x7f1311af",
+          "labelKey": "pl_content",
+          "label": "Content",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 3,
+          "rawType": 1,
+          "labelResourceId": "0x7f13138b",
+          "labelKey": "pl_sim_card",
+          "label": "SIM Card",
+          "descriptor": "simc:1:?",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 4,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312cf",
+          "labelKey": "pl_mms_body",
+          "label": "MMS Body",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2010,
+      "nameResourceId": "0x7f1307f5",
+      "nameKey": "en_sms_failure",
+      "nameLabel": "SMS Failure",
+      "categoryCode": 70,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "sms_failure",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f131342",
+          "labelKey": "pl_recipient",
+          "label": "Recipient",
+          "descriptor": "sms",
+          "extraInt1": 1,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2005,
+      "nameResourceId": "0x7f1307f6",
+      "nameKey": "en_sms_success",
+      "nameLabel": "SMS Success",
+      "categoryCode": 70,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "sms_success",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f131342",
+          "labelKey": "pl_recipient",
+          "label": "Recipient",
+          "descriptor": "sms",
+          "extraInt1": 1,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 215,
+      "nameResourceId": "0x7f1307b3",
+      "nameKey": "en_button_camera",
+      "nameLabel": "Button: Camera",
+      "categoryCode": 40,
+      "flags": [
+        true,
+        true
+      ],
+      "constructorStrings": [
+        "android.intent.action.CAMERA_BUTTON",
+        null
+      ],
+      "helpToken": "camera_button",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 216,
+      "nameResourceId": "0x7f1307b4",
+      "nameKey": "en_button_search_long",
+      "nameLabel": "Button: Long Search",
+      "categoryCode": 40,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "android.intent.action.SEARCH_LONG_PRESS",
+        null
+      ],
+      "helpToken": "button_search_long",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 134,
+      "nameResourceId": "0x7f1307ce",
+      "nameKey": "en_media_mounted",
+      "nameLabel": "Card Mounted",
+      "categoryCode": 40,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "android.intent.action.MEDIA_MOUNTED",
+        "file"
+      ],
+      "helpToken": "media_mounted",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f131182",
+          "labelKey": "pl_card_title",
+          "label": "Card Title",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 0,
+          "labelResourceId": "0x7f131227",
+          "labelKey": "pl_frequency",
+          "label": "Frequency",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 136,
+      "nameResourceId": "0x7f1307cf",
+      "nameKey": "en_media_removed",
+      "nameLabel": "Card Removed",
+      "categoryCode": 40,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "android.intent.action.MEDIA_REMOVED",
+        "file"
+      ],
+      "helpToken": "media_removed",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 135,
+      "nameResourceId": "0x7f1307d0",
+      "nameKey": "en_media_unmounted",
+      "nameLabel": "Card Unmounted",
+      "categoryCode": 40,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "android.intent.action.MEDIA_UNMOUNTED",
+        "file"
+      ],
+      "helpToken": "media_unmounted",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 599,
+      "nameResourceId": "0x7f1307c9",
+      "nameKey": "en_intent_received",
+      "nameLabel": "Intent Received",
+      "categoryCode": 90,
+      "flags": [
+        true,
+        true
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "intent_received",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f131141",
+          "labelKey": "pl_action",
+          "label": "Action",
+          "descriptor": "t:1:?",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 0,
+          "labelResourceId": "0x7f131183",
+          "labelKey": "pl_cat",
+          "label": "Cat",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 0,
+          "labelResourceId": "0x7f131183",
+          "labelKey": "pl_cat",
+          "label": "Cat",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 3,
+          "rawType": 1,
+          "labelResourceId": "0x7f131366",
+          "labelKey": "pl_scheme",
+          "label": "Scheme",
+          "descriptor": "t:1:?",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 4,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312bd",
+          "labelKey": "pl_mime_type",
+          "label": "Mime Type",
+          "descriptor": "mime:1:?",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 411,
+      "nameResourceId": "0x7f1307b1",
+      "nameKey": "en_boot_completed",
+      "nameLabel": "Device Boot",
+      "categoryCode": 90,
+      "flags": [
+        false,
+        true
+      ],
+      "constructorStrings": [
+        "android.intent.action.BOOT_COMPLETED",
+        null
+      ],
+      "helpToken": "boot_completed",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 413,
+      "nameResourceId": "0x7f1307f3",
+      "nameKey": "en_shutdown",
+      "nameLabel": "Device Shutdown",
+      "categoryCode": 90,
+      "flags": [
+        true,
+        true
+      ],
+      "constructorStrings": [
+        "android.intent.action.ACTION_SHUTDOWN",
+        null
+      ],
+      "helpToken": "shutdown",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 422,
+      "nameResourceId": "0x7f1307bc",
+      "nameKey": "en_device_storage_low",
+      "nameLabel": "Device Storage Low",
+      "categoryCode": 90,
+      "flags": [
+        true,
+        true
+      ],
+      "constructorStrings": [
+        "android.intent.action.DEVICE_STORAGE_LOW",
+        null
+      ],
+      "helpToken": null,
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 429,
+      "nameResourceId": "0x7f1307cc",
+      "nameKey": "en_locale_changed",
+      "nameLabel": "Locale Changed",
+      "categoryCode": 90,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "android.intent.action.LOCALE_CHANGED",
+        null
+      ],
+      "helpToken": null,
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 450,
+      "nameResourceId": "0x7f1307d6",
+      "nameKey": "en_new_package",
+      "nameLabel": "New Package",
+      "categoryCode": 90,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "android.intent.action.PACKAGE_ADDED",
+        "package"
+      ],
+      "helpToken": "new_package",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312d4",
+          "labelKey": "pl_name",
+          "label": "Name",
+          "descriptor": "pkgLabel",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f131310",
+          "labelKey": "pl_package",
+          "label": "Package",
+          "descriptor": "pkgName",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 453,
+      "nameResourceId": "0x7f1307de",
+      "nameKey": "en_package_updated",
+      "nameLabel": "Package Updated",
+      "categoryCode": 90,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "android.intent.action.PACKAGE_ADDED",
+        "package"
+      ],
+      "helpToken": "package_updated",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312d4",
+          "labelKey": "pl_name",
+          "label": "Name",
+          "descriptor": "pkgLabel",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f131310",
+          "labelKey": "pl_package",
+          "label": "Package",
+          "descriptor": "pkgName",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 451,
+      "nameResourceId": "0x7f1307dd",
+      "nameKey": "en_package_removed",
+      "nameLabel": "Package Removed",
+      "categoryCode": 90,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "android.intent.action.PACKAGE_REMOVED",
+        "package"
+      ],
+      "helpToken": "package_removed",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f131310",
+          "labelKey": "pl_package",
+          "label": "Package",
+          "descriptor": "pkgName",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 307,
+      "nameResourceId": "0x7f1307d2",
+      "nameKey": "en_monitor_start",
+      "nameLabel": "Monitor Start",
+      "categoryCode": 95,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "monitor_start",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 303,
+      "nameResourceId": "0x7f1307fa",
+      "nameKey": "en_timer_change",
+      "nameLabel": "Timer Change",
+      "categoryCode": 95,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "net.dinglisch.android.tasker.TIMERY",
+        null
+      ],
+      "helpToken": "timer_change",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f1313bc",
+          "labelKey": "pl_task",
+          "label": "Task",
+          "descriptor": "m",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 0,
+          "labelResourceId": "0x7f1313e7",
+          "labelKey": "pl_type",
+          "label": "Type",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 460,
+      "nameResourceId": "0x7f130800",
+      "nameKey": "en_wallpaper_changed",
+      "nameLabel": "Wallpaper Changed",
+      "categoryCode": 90,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "android.intent.action.WALLPAPER_CHANGED",
+        null
+      ],
+      "helpToken": null,
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 3060,
+      "nameResourceId": "0x7f1307fd",
+      "nameKey": "en_variable_cleared",
+      "nameLabel": "Variable Cleared",
+      "categoryCode": 100,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "variable_cleared",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f1313fc",
+          "labelKey": "pl_variable",
+          "label": "Variable",
+          "descriptor": "var",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 3,
+          "labelResourceId": "0x7f1313f8",
+          "labelKey": "pl_user_vars_only",
+          "label": "User Variables Only",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 3050,
+      "nameResourceId": "0x7f1307fe",
+      "nameKey": "en_variable_set",
+      "nameLabel": "Variable Set",
+      "categoryCode": 100,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "variable_set",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f1313fc",
+          "labelKey": "pl_variable",
+          "label": "Variable",
+          "descriptor": "var",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1313f9",
+          "labelKey": "pl_value",
+          "label": "Value",
+          "descriptor": "inpval",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 3,
+          "labelResourceId": "0x7f1313f8",
+          "labelKey": "pl_user_vars_only",
+          "label": "User Variables Only",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 462,
+      "nameResourceId": "0x7f1307b5",
+      "nameKey": "en_button_view_clicked",
+      "nameLabel": "Button Widget Clicked",
+      "categoryCode": 105,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "net.dinglisch.android.tasker.ACCESSY",
+        null
+      ],
+      "helpToken": "button_view_clicked",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f13127e",
+          "labelKey": "pl_label",
+          "label": "Label",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 0,
+          "labelResourceId": "0x7f131178",
+          "labelKey": "pl_button_type",
+          "label": "Button Type",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 0,
+          "labelResourceId": "0x7f131197",
+          "labelKey": "pl_click_length",
+          "label": "Click Length",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 3,
+          "rawType": 0,
+          "labelResourceId": "0x7f1312e1",
+          "labelKey": "pl_new_button_state",
+          "label": "New Button State",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 201,
+      "nameResourceId": "0x7f1307ac",
+      "nameKey": "en_assist",
+      "nameLabel": "Assistance Request",
+      "categoryCode": 105,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "assist",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 2,
+          "labelResourceId": "0x7f131157",
+          "labelKey": "pl_app",
+          "label": "App",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1313ea",
+          "labelKey": "pl_url",
+          "label": "URL",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 1,
+          "labelResourceId": "0x7f1313ca",
+          "labelKey": "pl_texts",
+          "label": "Texts",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 3,
+          "rawType": 1,
+          "labelResourceId": "0x7f13120e",
+          "labelKey": "pl_extras",
+          "label": "Extras",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 3071,
+      "nameResourceId": "0x7f130803",
+      "nameKey": "en_zoom_click",
+      "nameLabel": "Zoom Click",
+      "categoryCode": 105,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "net.dinglisch.android.zoom.ACTION_CLICK",
+        "widget"
+      ],
+      "helpToken": "zoom_click",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f131411",
+          "labelKey": "pl_widget_name",
+          "label": "Widget Name",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1311f5",
+          "labelKey": "pl_element_name",
+          "label": "Element Name",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 463,
+      "nameResourceId": "0x7f1307d7",
+      "nameKey": "en_new_window",
+      "nameLabel": "New Window",
+      "categoryCode": 105,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "net.dinglisch.android.tasker.NWINNY",
+        null
+      ],
+      "helpToken": "new_window",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f13127e",
+          "labelKey": "pl_label",
+          "label": "Label",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 0,
+          "labelResourceId": "0x7f131416",
+          "labelKey": "pl_window_type",
+          "label": "Window Type",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 461,
+      "nameResourceId": "0x7f1307d5",
+      "nameKey": "en_new_notification",
+      "nameLabel": "Notification",
+      "categoryCode": 105,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "net.dinglisch.android.tasker.NNORUM",
+        null
+      ],
+      "helpToken": "new_notification",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 2,
+          "labelResourceId": "0x7f13130f",
+          "labelKey": "pl_owner_application",
+          "label": "Owner Application",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1313d9",
+          "labelKey": "pl_title",
+          "label": "Title",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 1,
+          "labelResourceId": "0x7f1313c0",
+          "labelKey": "pl_text",
+          "label": "Text",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 3,
+          "rawType": 1,
+          "labelResourceId": "0x7f1313b3",
+          "labelKey": "pl_subtext",
+          "label": "Subtext",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 4,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312bb",
+          "labelKey": "pl_messages",
+          "label": "Messages",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 5,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312fa",
+          "labelKey": "pl_other_text",
+          "label": "Other Text",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 6,
+          "rawType": 1,
+          "labelResourceId": "0x7f131183",
+          "labelKey": "pl_cat",
+          "label": "Cat",
+          "descriptor": "ncat",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 7,
+          "rawType": 3,
+          "labelResourceId": "0x7f1312e2",
+          "labelKey": "pl_new_only",
+          "label": "New Only",
+          "descriptor": "true",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 464,
+      "nameResourceId": "0x7f1307da",
+      "nameKey": "en_notification_removed",
+      "nameLabel": "Notification Removed",
+      "categoryCode": 105,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "net.dinglisch.android.tasker.NREMOM",
+        null
+      ],
+      "helpToken": "notification_removed",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 2,
+          "labelResourceId": "0x7f13130f",
+          "labelKey": "pl_owner_application",
+          "label": "Owner Application",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1313d9",
+          "labelKey": "pl_title",
+          "label": "Title",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 1,
+          "labelResourceId": "0x7f1313c0",
+          "labelKey": "pl_text",
+          "label": "Text",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 3,
+          "rawType": 1,
+          "labelResourceId": "0x7f1313b3",
+          "labelKey": "pl_subtext",
+          "label": "Subtext",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 4,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312fa",
+          "labelKey": "pl_other_text",
+          "label": "Other Text",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 5,
+          "rawType": 1,
+          "labelResourceId": "0x7f131183",
+          "labelKey": "pl_cat",
+          "label": "Cat",
+          "descriptor": "ncat",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2000,
+      "nameResourceId": "0x7f1307d9",
+      "nameKey": "en_notification_clicked",
+      "nameLabel": "Notification Click",
+      "categoryCode": 105,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        "net.dinglisch.android.tasker.NOTORUM",
+        null
+      ],
+      "helpToken": "notification_clicked",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 2,
+          "labelResourceId": "0x7f13130f",
+          "labelKey": "pl_owner_application",
+          "label": "Owner Application",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1313d9",
+          "labelKey": "pl_title",
+          "label": "Title",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2050,
+      "nameResourceId": "0x7f1307e6",
+      "nameKey": "en_quick_setting_clicked",
+      "nameLabel": "Quick Setting Clicked",
+      "categoryCode": 90,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        "net.dinglisch.android.tasker.QSORUM",
+        null
+      ],
+      "helpToken": "quick_setting_clicked",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f13127e",
+          "labelKey": "pl_label",
+          "label": "Label",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2075,
+      "nameResourceId": "0x7f1307ba",
+      "nameKey": "en_custom_setting",
+      "nameLabel": "Custom Setting",
+      "categoryCode": 90,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "custom_setting",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f1313e7",
+          "labelKey": "pl_type",
+          "label": "Type",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312d4",
+          "labelKey": "pl_name",
+          "label": "Name",
+          "descriptor": "sset",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 1,
+          "labelResourceId": "0x7f1313f9",
+          "labelKey": "pl_value",
+          "label": "Value",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2076,
+      "nameResourceId": "0x7f1307d8",
+      "nameKey": "en_nfc_tag",
+      "nameLabel": "NFC Tag",
+      "categoryCode": 45,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "nfc_tag",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f13124c",
+          "labelKey": "pl_id",
+          "label": "ID",
+          "descriptor": "nfctid",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1311af",
+          "labelKey": "pl_content",
+          "label": "Content",
+          "descriptor": "nfctcont",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2079,
+      "nameResourceId": "0x7f1307ff",
+      "nameKey": "en_volume_long_press",
+      "nameLabel": "Volume Long Press",
+      "categoryCode": 40,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "volume_long_press",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f1313e7",
+          "labelKey": "pl_type",
+          "label": "Type",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f131146",
+          "labelKey": "pl_additional_time_check_help",
+          "label": "Additional Time (Check Help)",
+          "descriptor": "buttprsti",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 425,
+      "nameResourceId": "0x7f1307be",
+      "nameKey": "en_email_received",
+      "nameLabel": "K9 Email Received",
+      "categoryCode": 110,
+      "flags": [
+        true,
+        true
+      ],
+      "constructorStrings": [
+        null,
+        "email"
+      ],
+      "helpToken": "received_email",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f131228",
+          "labelKey": "pl_from",
+          "label": "From",
+          "descriptor": "t",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1313b2",
+          "labelKey": "pl_subject",
+          "label": "Subject",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 1,
+          "labelResourceId": "0x7f131341",
+          "labelKey": "pl_receiving_account",
+          "label": "Receiving Account",
+          "descriptor": "t",
+          "extraInt1": 1,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 446,
+      "nameResourceId": "0x7f1307c7",
+      "nameKey": "en_gentlealarm",
+      "nameLabel": "Gentle Alarm",
+      "categoryCode": 110,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "gentle_alarm",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f131202",
+          "labelKey": "pl_event",
+          "label": "Event",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312d4",
+          "labelKey": "pl_name",
+          "label": "Name",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312ba",
+          "labelKey": "pl_message",
+          "label": "Message",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 3,
+          "rawType": 1,
+          "labelResourceId": "0x7f13132a",
+          "labelKey": "pl_profile",
+          "label": "Profile",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 4,
+          "rawType": 0,
+          "labelResourceId": "0x7f1313e7",
+          "labelKey": "pl_type",
+          "label": "Type",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 428,
+      "nameResourceId": "0x7f1307cb",
+      "nameKey": "en_kaloer_clock",
+      "nameLabel": "Kaloer Clock",
+      "categoryCode": 110,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "kaloer_clock",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f131202",
+          "labelKey": "pl_event",
+          "label": "Event",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312d4",
+          "labelKey": "pl_name",
+          "label": "Name",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 448,
+      "nameResourceId": "0x7f1307db",
+      "nameKey": "en_notifymyandroid",
+      "nameLabel": "Notify My Android",
+      "categoryCode": 110,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "com.usk.app.notifymyandroid.NEW_NOTIFICATION",
+        null
+      ],
+      "helpToken": "notifymyandroid",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f131157",
+          "labelKey": "pl_app",
+          "label": "App",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f131202",
+          "labelKey": "pl_event",
+          "label": "Event",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 1,
+          "labelResourceId": "0x7f1311d2",
+          "labelKey": "pl_description",
+          "label": "Description",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 3,
+          "rawType": 1,
+          "labelResourceId": "0x7f1313ea",
+          "labelKey": "pl_url",
+          "label": "URL",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 444,
+      "nameResourceId": "0x7f1307e4",
+      "nameKey": "en_pomodroido",
+      "nameLabel": "Pomodroido",
+      "categoryCode": 110,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "pomodroido",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f131202",
+          "labelKey": "pl_event",
+          "label": "Event",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 445,
+      "nameResourceId": "0x7f1307e7",
+      "nameKey": "en_radardroid",
+      "nameLabel": "Radardroid",
+      "categoryCode": 110,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "radardroid",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f131202",
+          "labelKey": "pl_event",
+          "label": "Event",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 447,
+      "nameResourceId": "0x7f1307eb",
+      "nameKey": "en_redditnotify",
+      "nameLabel": "Reddit Notify",
+      "categoryCode": 110,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "redditnotify",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f131202",
+          "labelKey": "pl_event",
+          "label": "Event",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 0,
+          "labelResourceId": "0x7f1312e9",
+          "labelKey": "pl_number",
+          "label": "Number",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312ba",
+          "labelKey": "pl_message",
+          "label": "Message",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 424,
+      "nameResourceId": "0x7f1307ee",
+      "nameKey": "en_screebl",
+      "nameLabel": "Screebl / TSC",
+      "categoryCode": 110,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        "com.keyes.screebl.full.api.intent.cmd.BROADCAST_ORIENTATION_STATE",
+        null
+      ],
+      "helpToken": "screebl",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f131418",
+          "labelKey": "pl_within_range",
+          "label": "Within Range",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 426,
+      "nameResourceId": "0x7f130801",
+      "nameKey": "en_widgetlocker",
+      "nameLabel": "Widget Locker",
+      "categoryCode": 110,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "widgetlocker",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f131202",
+          "labelKey": "pl_event",
+          "label": "Event",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 427,
+      "nameResourceId": "0x7f1307dc",
+      "nameKey": "en_openwatch",
+      "nameLabel": "OpenWatch",
+      "categoryCode": 110,
+      "flags": [
+        true,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "openwatch",
+      "sourceMethod": "j2.P()[Lnet/dinglisch/android/taskerm/i2;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f131202",
+          "labelKey": "pl_event",
+          "label": "Event",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2078,
+      "nameResourceId": "0x7f1307ab",
+      "nameKey": "en_app_changed",
+      "nameLabel": "App Changed",
+      "categoryCode": 120,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "app_changed",
+      "sourceMethod": "pu.a.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f131310",
+          "labelKey": "pl_package",
+          "label": "Package",
+          "descriptor": "apppakc",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2080,
+      "nameResourceId": "0x7f1307b2",
+      "nameKey": "en_bt_connect_disconnect",
+      "nameLabel": "BT Connection",
+      "categoryCode": 45,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "bt_connect_disconnect",
+      "sourceMethod": "uu.a.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312d4",
+          "labelKey": "pl_name",
+          "label": "Name",
+          "descriptor": "btn:1:?",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 1,
+          "labelResourceId": "0x7f131147",
+          "labelKey": "pl_address",
+          "label": "Address",
+          "descriptor": "bta:1:?",
+          "extraInt1": 1,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2081,
+      "nameResourceId": "0x7f1307d3",
+      "nameKey": "en_music_track_changed",
+      "nameLabel": "Music Track Changed",
+      "categoryCode": 130,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "music_track_changed",
+      "sourceMethod": "tu.b.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1313df",
+          "labelKey": "pl_track",
+          "label": "Track",
+          "descriptor": "t:1:?",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 1,
+          "labelResourceId": "0x7f131148",
+          "labelKey": "pl_album",
+          "label": "Album",
+          "descriptor": "t:1:?",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 3,
+          "rawType": 1,
+          "labelResourceId": "0x7f13115d",
+          "labelKey": "pl_artist",
+          "label": "Artist",
+          "descriptor": "t:1:?",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 4,
+          "rawType": 1,
+          "labelResourceId": "0x7f131310",
+          "labelKey": "pl_package",
+          "label": "Package",
+          "descriptor": "apppakc",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 5,
+          "rawType": 0,
+          "labelResourceId": "0x7f1313e7",
+          "labelKey": "pl_type",
+          "label": "Type",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2077,
+      "nameResourceId": "0x7f1307f1",
+      "nameKey": "en_secondary_app_opened",
+      "nameLabel": "Secondary App Opened",
+      "categoryCode": 95,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "secondary_app_opened",
+      "sourceMethod": "pu.w.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2083,
+      "nameResourceId": "0x7f1307f4",
+      "nameKey": "en_significant_motion",
+      "nameLabel": "Significant Motion",
+      "categoryCode": 50,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "significant_motion",
+      "sourceMethod": "xu.j.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 2084,
+      "nameResourceId": "0x7f1307a8",
+      "nameKey": "en_alarm_changed",
+      "nameLabel": "Alarm Changed",
+      "categoryCode": 10,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "alarm_changed",
+      "sourceMethod": "ru.b.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f131310",
+          "labelKey": "pl_package",
+          "label": "Package",
+          "descriptor": "apppakc",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2085,
+      "nameResourceId": "0x7f1307cd",
+      "nameKey": "en_logcat_entry",
+      "nameLabel": "Logcat Entry",
+      "categoryCode": 90,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "logcat_entry",
+      "sourceMethod": "yu.e.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1311a5",
+          "labelKey": "pl_component",
+          "label": "Component",
+          "descriptor": "t:1",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 1,
+          "labelResourceId": "0x7f131cb9",
+          "labelKey": "word_filter",
+          "label": "Filter",
+          "descriptor": "t:8:?",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 3,
+          "rawType": 3,
+          "labelResourceId": "0x7f13123a",
+          "labelKey": "pl_grep_for_filter",
+          "label": "Grep Filter (Check Help)",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2088,
+      "nameResourceId": "0x7f1307aa",
+      "nameKey": "en_any_sensor",
+      "nameLabel": "Any Sensor",
+      "categoryCode": 50,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "any_sensor",
+      "sourceMethod": "xu.c.<init>()V",
+      "ignoredTrailingArgumentValues": [
+        0
+      ],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1313e7",
+          "labelKey": "pl_type",
+          "label": "Type",
+          "descriptor": "t:1",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 0,
+          "labelResourceId": "0x7f1312c5",
+          "labelKey": "pl_min_interval",
+          "label": "Interval (ms)",
+          "descriptor": "100:15000:1000",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 3,
+          "rawType": 0,
+          "labelResourceId": "0x7f1312c6",
+          "labelKey": "pl_min_interval_type",
+          "label": "Interval Type (Check Help)",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 4,
+          "rawType": 3,
+          "labelResourceId": "0x7f130572",
+          "labelKey": "convert_orientation",
+          "label": "Convert Orientation",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2089,
+      "nameResourceId": "0x7f1307c8",
+      "nameKey": "en_http_request",
+      "nameLabel": "HTTP Request",
+      "categoryCode": 45,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "http_request",
+      "sourceMethod": "uu.e.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 0,
+          "labelResourceId": "0x7f131324",
+          "labelKey": "pl_port",
+          "label": "Port",
+          "descriptor": "1025:9999:1821",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312bc",
+          "labelKey": "pl_method",
+          "label": "Method",
+          "descriptor": "t:1:?",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 3,
+          "rawType": 1,
+          "labelResourceId": "0x7f13131a",
+          "labelKey": "pl_path",
+          "label": "Path",
+          "descriptor": "t:1:?",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 4,
+          "rawType": 1,
+          "labelResourceId": "0x7f131335",
+          "labelKey": "pl_quick_response",
+          "label": "Quick Response",
+          "descriptor": "t:1:?",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 5,
+          "rawType": 0,
+          "labelResourceId": "0x7f1313d7",
+          "labelKey": "pl_timeout_seconds",
+          "label": "Timeout (Seconds)",
+          "descriptor": "1:9999:10",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 6,
+          "rawType": 3,
+          "labelResourceId": "0x7f1312f4",
+          "labelKey": "pl_only_on_wifi",
+          "label": "Only On Wifi",
+          "descriptor": "true",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 7,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312dc",
+          "labelKey": "pl_network_name_or_mac",
+          "label": "Network Name/MAC Address",
+          "descriptor": "t:1:?",
+          "extraInt1": 1,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2091,
+      "nameResourceId": "0x7f1307b9",
+      "nameKey": "en_command",
+      "nameLabel": "Command",
+      "categoryCode": 95,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "command",
+      "sourceMethod": "pu.e.<init>()V",
+      "ignoredTrailingArgumentValues": [
+        0
+      ],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1311a1",
+          "labelKey": "pl_command",
+          "label": "Command",
+          "descriptor": "t:1:?",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 1,
+          "labelResourceId": "0x7f131d23",
+          "labelKey": "word_variables",
+          "label": "Variables",
+          "descriptor": "t:1:?",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 3,
+          "rawType": 3,
+          "labelResourceId": "0x7f130c36",
+          "labelKey": "last_variable_is_array",
+          "label": "Last Variable Is Array",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 4,
+          "rawType": 3,
+          "labelResourceId": "0x7f1312a3",
+          "labelKey": "pl_make_output_structure",
+          "label": "Structure Output (JSON, etc)",
+          "descriptor": "bosta",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2092,
+      "nameResourceId": "0x7f1307e5",
+      "nameKey": "en_power_menu_shown",
+      "nameLabel": "Device Control Shown",
+      "categoryCode": 90,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "power_menu_shown",
+      "sourceMethod": "uu.p.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2093,
+      "nameResourceId": "0x7f1307ad",
+      "nameKey": "en_assistant_action",
+      "nameLabel": "Assistant Action",
+      "categoryCode": 95,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "assistant_action",
+      "sourceMethod": "pu.b.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1307b9",
+          "labelKey": "en_command",
+          "label": "Command",
+          "descriptor": "t",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2094,
+      "nameResourceId": "0x7f1307b7",
+      "nameKey": "en_call_screened",
+      "nameLabel": "Call Screened",
+      "categoryCode": 70,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "call_screened",
+      "sourceMethod": "vu.a.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f13117a",
+          "labelKey": "pl_caller",
+          "label": "Caller",
+          "descriptor": "p",
+          "extraInt1": 1,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2095,
+      "nameResourceId": "0x7f1307f8",
+      "nameKey": "en_tick",
+      "nameLabel": "Tick",
+      "categoryCode": 90,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "tick",
+      "sourceMethod": "yu.r.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312c5",
+          "labelKey": "pl_min_interval",
+          "label": "Interval (ms)",
+          "descriptor": "t:1",
+          "extraInt1": 1,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2096,
+      "nameResourceId": "0x7f131879",
+      "nameKey": "sn_sleeping",
+      "nameLabel": "Sleeping",
+      "categoryCode": 50,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "sleeping",
+      "sourceMethod": "xu.l.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 0,
+          "labelResourceId": "0x7f1312c2",
+          "labelKey": "pl_min_confidence",
+          "label": "Minimum Confidence",
+          "descriptor": "0:100:85",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 0,
+          "labelResourceId": "0x7f1312af",
+          "labelKey": "pl_max_light",
+          "label": "Maximum Light",
+          "descriptor": "1:6:2",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 3,
+          "rawType": 0,
+          "labelResourceId": "0x7f1312b1",
+          "labelKey": "pl_max_motion",
+          "label": "Maximum Motion",
+          "descriptor": "1:6:2",
+          "extraInt1": 1,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2097,
+      "nameResourceId": "0x7f1307b8",
+      "nameKey": "en_clipboard_changed",
+      "nameLabel": "Clipboard Changed",
+      "categoryCode": 90,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "clipboard_changed",
+      "sourceMethod": "yu.b.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 3,
+          "labelResourceId": "0x7f131252",
+          "labelKey": "pl_ignore_set_by_tasker",
+          "label": "Ignore Set By Tasker",
+          "descriptor": "true",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2098,
+      "nameResourceId": "0x7f1307a6",
+      "nameKey": "en_accessibility_services_changed",
+      "nameLabel": "Accessibility Services Changed",
+      "categoryCode": 90,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "accessibility_services_changed",
+      "sourceMethod": "yu.a.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2099,
+      "nameResourceId": "0x7f1307bd",
+      "nameKey": "en_device_unlock_failed",
+      "nameLabel": "Device Unlock Failed",
+      "categoryCode": 90,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "device_unlock_failed",
+      "sourceMethod": "yu.c.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2105,
+      "nameResourceId": "0x7f130802",
+      "nameKey": "en_wifi_changed",
+      "nameLabel": "Wifi Changed",
+      "categoryCode": 45,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        "android.net.conn.CONNECTIVITY_CHANGE",
+        null
+      ],
+      "helpToken": "wifi_changed",
+      "sourceMethod": "uu.s.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 3,
+          "labelResourceId": "0x7f131235",
+          "labelKey": "pl_get_wifi_ssid",
+          "label": "Get SSID",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 1,
+          "labelResourceId": "0x7f13139a",
+          "labelKey": "pl_ssid",
+          "label": "SSID",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 3,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312a1",
+          "labelKey": "pl_mac",
+          "label": "MAC",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 4,
+          "rawType": 1,
+          "labelResourceId": "0x7f131d07",
+          "labelKey": "word_state",
+          "label": "State",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2100,
+      "nameResourceId": "0x7f1307ec",
+      "nameKey": "en_remote_action_token_changed",
+      "nameLabel": "Remote Action Token Changed",
+      "categoryCode": 95,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "remote_action_token_changed",
+      "sourceMethod": "pu.v.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2101,
+      "nameResourceId": "0x7f1307e9",
+      "nameKey": "en_received_share",
+      "nameLabel": "Received Share",
+      "categoryCode": 120,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "received_share",
+      "sourceMethod": "pu.i.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1310ef",
+          "labelKey": "package_name",
+          "label": "Package Name",
+          "descriptor": "apppakc",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 1,
+          "labelResourceId": "0x7f131809",
+          "labelKey": "share_trigger",
+          "label": "Share Trigger",
+          "descriptor": "t:1:?",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 3,
+          "rawType": 1,
+          "labelResourceId": "0x7f1313b2",
+          "labelKey": "pl_subject",
+          "label": "Subject",
+          "descriptor": "t:1:?",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 4,
+          "rawType": 1,
+          "labelResourceId": "0x7f1313c0",
+          "labelKey": "pl_text",
+          "label": "Text",
+          "descriptor": "t:1:?",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 5,
+          "rawType": 1,
+          "labelResourceId": "0x7f131218",
+          "labelKey": "pl_files",
+          "label": "Files",
+          "descriptor": "t:1:?",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 6,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312bd",
+          "labelKey": "pl_mime_type",
+          "label": "Mime Type",
+          "descriptor": "t:1:?",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 7,
+          "rawType": 1,
+          "labelResourceId": "0x7f131141",
+          "labelKey": "pl_action",
+          "label": "Action",
+          "descriptor": "t:1:?",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 8,
+          "rawType": 1,
+          "labelResourceId": "0x7f131c93",
+          "labelKey": "word_categories",
+          "label": "Categories",
+          "descriptor": "t:1:?",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2102,
+      "nameResourceId": "0x7f1307b6",
+      "nameKey": "en_calendar_changed",
+      "nameLabel": "Calendar Changed",
+      "categoryCode": 140,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "calendar_changed",
+      "sourceMethod": "qu.a.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 3,
+          "labelResourceId": "0x7f1300e3",
+          "labelKey": "added",
+          "label": "Added",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 3,
+          "labelResourceId": "0x7f131c01",
+          "labelKey": "updated",
+          "label": "Updated",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 3,
+          "rawType": 3,
+          "labelResourceId": "0x7f130e25",
+          "labelKey": "message_deleted",
+          "label": "Deleted",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 4,
+          "rawType": 3,
+          "labelResourceId": "0x7f1310de",
+          "labelKey": "other",
+          "label": "Other",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2103,
+      "nameResourceId": "0x7f1307bf",
+      "nameKey": "en_extra_trigger",
+      "nameLabel": "Extra Trigger",
+      "categoryCode": 95,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "extra_trigger",
+      "sourceMethod": "pu.g.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2104,
+      "nameResourceId": "0x7f1304f9",
+      "nameKey": "cn_scene_v2",
+      "nameLabel": "Scene V2",
+      "categoryCode": 105,
+      "flags": [
+        false,
+        false
+      ],
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "scene_v2_event",
+      "sourceMethod": "wu.a.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f131364",
+          "labelKey": "pl_scene_name",
+          "label": "Scene Name",
+          "descriptor": "t:1:?",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 1,
+          "labelResourceId": "0x7f1311f3",
+          "labelKey": "pl_element_id",
+          "label": "Element ID",
+          "descriptor": "t:1:?",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 3,
+          "rawType": 1,
+          "labelResourceId": "0x7f131269",
+          "labelKey": "pl_interaction_type",
+          "label": "Interaction Type",
+          "descriptor": "t:1:?",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "code": 154,
+      "nameResourceId": "0x7f13184e",
+      "nameKey": "sn_active_user",
+      "nameLabel": "Active User",
+      "categoryCode": 72,
+      "flags": null,
+      "constructorStrings": [
+        "android.intent.action.USER_FOREGROUND",
+        "android.intent.action.USER_BACKGROUND"
+      ],
+      "helpToken": "active_user",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f131aca",
+          "labelKey": "test_system_userid",
+          "label": "User ID",
+          "descriptor": "0:999999:?",
+          "extraInt1": 0,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 100,
+      "nameResourceId": "0x7f13184f",
+      "nameKey": "sn_airplane_mode",
+      "nameLabel": "Airplane Mode",
+      "categoryCode": 30,
+      "flags": null,
+      "constructorStrings": [
+        "android.intent.action.AIRPLANE_MODE",
+        "android.intent.action.AIRPLANE_MODE"
+      ],
+      "helpToken": null,
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 135,
+      "nameResourceId": "0x7f1301b6",
+      "nameKey": "an_auto_sync",
+      "nameLabel": "Auto-Sync",
+      "categoryCode": 30,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": null,
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 140,
+      "nameResourceId": "0x7f131850",
+      "nameKey": "sn_battery_level",
+      "nameLabel": "Battery Level",
+      "categoryCode": 60,
+      "flags": null,
+      "constructorStrings": [
+        "android.intent.action.BATTERY_CHANGED",
+        "android.intent.action.BATTERY_CHANGED"
+      ],
+      "helpToken": "battery_level",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f131228",
+          "labelKey": "pl_from",
+          "label": "From",
+          "descriptor": "0:100",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 1,
+          "rawType": 0,
+          "labelResourceId": "0x7f1313da",
+          "labelKey": "pl_to",
+          "label": "To",
+          "descriptor": "0:100",
+          "extraInt1": 0,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 141,
+      "nameResourceId": "0x7f131851",
+      "nameKey": "sn_battery_temperature",
+      "nameLabel": "Battery Temperature",
+      "categoryCode": 60,
+      "flags": null,
+      "constructorStrings": [
+        "android.intent.action.BATTERY_CHANGED",
+        "android.intent.action.BATTERY_CHANGED"
+      ],
+      "helpToken": "battery_temperature",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f131228",
+          "labelKey": "pl_from",
+          "label": "From",
+          "descriptor": "0:2000",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 1,
+          "rawType": 0,
+          "labelResourceId": "0x7f1313da",
+          "labelKey": "pl_to",
+          "label": "To",
+          "descriptor": "0:2000",
+          "extraInt1": 0,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 3,
+      "nameResourceId": "0x7f131852",
+      "nameKey": "sn_bt_connect",
+      "nameLabel": "BT Connected",
+      "categoryCode": 30,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "bt_connect",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312d4",
+          "labelKey": "pl_name",
+          "label": "Name",
+          "descriptor": "btn:1:?",
+          "extraInt1": 1,
+          "extraInt2": 1
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f131147",
+          "labelKey": "pl_address",
+          "label": "Address",
+          "descriptor": "bta:1:?",
+          "extraInt1": 1,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 2,
+      "nameResourceId": "0x7f131854",
+      "nameKey": "sn_bt_status",
+      "nameLabel": "BT Status",
+      "categoryCode": 30,
+      "flags": null,
+      "constructorStrings": [
+        "android.bluetooth.adapter.action.STATE_CHANGED",
+        "android.bluetooth.adapter.action.STATE_CHANGED"
+      ],
+      "helpToken": "bt_status",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f1313a2",
+          "labelKey": "pl_status",
+          "label": "Status",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 4,
+      "nameResourceId": "0x7f131853",
+      "nameKey": "sn_bt_near",
+      "nameLabel": "BT Near",
+      "categoryCode": 30,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "bt_near",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312d4",
+          "labelKey": "pl_name",
+          "label": "Name",
+          "descriptor": "btn:1:?",
+          "extraInt1": 1,
+          "extraInt2": 1
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f131147",
+          "labelKey": "pl_address",
+          "label": "Address",
+          "descriptor": "bta:1:?",
+          "extraInt1": 1,
+          "extraInt2": 1
+        },
+        {
+          "index": 2,
+          "rawType": 0,
+          "labelResourceId": "0x7f1312a2",
+          "labelKey": "pl_major_device_class",
+          "label": "Major Device Class",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 3,
+          "rawType": 3,
+          "labelResourceId": "0x7f13139b",
+          "labelKey": "pl_standard_devices",
+          "label": "Standard Devices",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 4,
+          "rawType": 3,
+          "labelResourceId": "0x7f131287",
+          "labelKey": "pl_le_devices",
+          "label": "Low-Energy (LE) Devices",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 5,
+          "rawType": 3,
+          "labelResourceId": "0x7f1312e6",
+          "labelKey": "pl_non_paired_devices",
+          "label": "Unpaired Devices",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 6,
+          "rawType": 3,
+          "labelResourceId": "0x7f1313dc",
+          "labelKey": "pl_toggle_bt",
+          "label": "Toggle BlueTooth",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 5,
+      "nameResourceId": "0x7f131855",
+      "nameKey": "sn_calendar_entry",
+      "nameLabel": "Calendar Entry",
+      "categoryCode": 10,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "calendar_entry",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f1313d9",
+          "labelKey": "pl_title",
+          "label": "Title",
+          "descriptor": "ctit:1:?",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f131298",
+          "labelKey": "pl_location",
+          "label": "Location",
+          "descriptor": "cloc:1:?",
+          "extraInt1": 1,
+          "extraInt2": 1
+        },
+        {
+          "index": 2,
+          "rawType": 1,
+          "labelResourceId": "0x7f1311d2",
+          "labelKey": "pl_description",
+          "label": "Description",
+          "descriptor": "t:1:?",
+          "extraInt1": 1,
+          "extraInt2": 1
+        },
+        {
+          "index": 3,
+          "rawType": 0,
+          "labelResourceId": "0x7f13116a",
+          "labelKey": "pl_available",
+          "label": "Available",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 4,
+          "rawType": 1,
+          "labelResourceId": "0x7f131179",
+          "labelKey": "pl_calendar",
+          "label": "Calendar",
+          "descriptor": "ccal:2:?",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 5,
+          "rawType": 1,
+          "labelResourceId": "0x7f13139e",
+          "labelKey": "pl_start_early_minutes",
+          "label": "Start Early (Minutes)",
+          "descriptor": "t:1:?",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 6,
+          "rawType": 1,
+          "labelResourceId": "0x7f1311fb",
+          "labelKey": "pl_end_later_minutes",
+          "label": "End Later (Minutes)",
+          "descriptor": "t:1:?",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 40,
+      "nameResourceId": "0x7f131856",
+      "nameKey": "sn_call",
+      "nameLabel": "Call",
+      "categoryCode": 40,
+      "flags": null,
+      "constructorStrings": [
+        "android.intent.action.PHONE_STATE",
+        "android.intent.action.PHONE_STATE"
+      ],
+      "helpToken": "call",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f131d19",
+          "labelKey": "word_type",
+          "label": "Type",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312e9",
+          "labelKey": "pl_number",
+          "label": "Number",
+          "descriptor": "p:3:?",
+          "extraInt1": 1,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 7,
+      "nameResourceId": "0x7f131857",
+      "nameKey": "sn_cells_near",
+      "nameLabel": "Cell Near",
+      "categoryCode": 40,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "cells_near",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f131186",
+          "labelKey": "pl_cell_tower_last_signal",
+          "label": "Cell Tower / Last Signal",
+          "descriptor": "t:8",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f13124e",
+          "labelKey": "pl_ignore_cells",
+          "label": "Ignore Cells",
+          "descriptor": "t:4:?",
+          "extraInt1": 1,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 16,
+      "nameResourceId": "0x7f13185b",
+      "nameKey": "sn_device_idle",
+      "nameLabel": "Device Idle",
+      "categoryCode": 60,
+      "flags": null,
+      "constructorStrings": [
+        "android.os.action.DEVICE_IDLE_MODE_CHANGED",
+        "android.os.action.DEVICE_IDLE_MODE_CHANGED"
+      ],
+      "helpToken": "device_idle",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 122,
+      "nameResourceId": "0x7f13185c",
+      "nameKey": "sn_display_orientation",
+      "nameLabel": "Display Orientation",
+      "categoryCode": 15,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "display_orientation",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f13126b",
+          "labelKey": "pl_is",
+          "label": "Is",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 123,
+      "nameResourceId": "0x7f13185d",
+      "nameKey": "sn_display_state",
+      "nameLabel": "Display State",
+      "categoryCode": 15,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "display_state",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f13126b",
+          "labelKey": "pl_is",
+          "label": "Is",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 80,
+      "nameResourceId": "0x7f13185e",
+      "nameKey": "sn_docked",
+      "nameLabel": "Docked",
+      "categoryCode": 20,
+      "flags": null,
+      "constructorStrings": [
+        "android.intent.action.DOCK_EVENT",
+        "android.intent.action.DOCK_EVENT"
+      ],
+      "helpToken": "docked",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f1313e7",
+          "labelKey": "pl_type",
+          "label": "Type",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 175,
+      "nameResourceId": "0x7f13185f",
+      "nameKey": "sn_dreaming",
+      "nameLabel": "Dreaming",
+      "categoryCode": 15,
+      "flags": null,
+      "constructorStrings": [
+        "android.intent.action.DREAMING_STARTED",
+        "android.intent.action.DREAMING_STOPPED"
+      ],
+      "helpToken": "dreaming",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 161,
+      "nameResourceId": "0x7f131860",
+      "nameKey": "sn_ethernet_connect",
+      "nameLabel": "Ethernet Connect",
+      "categoryCode": 30,
+      "flags": null,
+      "constructorStrings": [
+        "android.net.conn.CONNECTIVITY_CHANGE",
+        "android.net.conn.CONNECTIVITY_CHANGE"
+      ],
+      "helpToken": "ethernet_connect",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f131c80",
+          "labelKey": "word_active",
+          "label": "Active",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 30,
+      "nameResourceId": "0x7f131862",
+      "nameKey": "sn_headset",
+      "nameLabel": "Headset Plugged",
+      "categoryCode": 20,
+      "flags": null,
+      "constructorStrings": [
+        "android.intent.action.HEADSET_PLUG",
+        "android.intent.action.HEADSET_PLUG"
+      ],
+      "helpToken": "headset",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f1313e7",
+          "labelKey": "pl_type",
+          "label": "Type",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 12,
+      "nameResourceId": "0x7f131861",
+      "nameKey": "sn_hdmi_plugged",
+      "nameLabel": "HDMI Plugged",
+      "categoryCode": 20,
+      "flags": null,
+      "constructorStrings": [
+        "android.intent.action.HDMI_PLUGGED",
+        "android.intent.action.HDMI_PLUGGED"
+      ],
+      "helpToken": null,
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 50,
+      "nameResourceId": "0x7f131866",
+      "nameKey": "sn_keyboard_out",
+      "nameLabel": "Keyboard Out",
+      "categoryCode": 20,
+      "flags": null,
+      "constructorStrings": [
+        "android.intent.action.CONFIGURATION_CHANGED",
+        "android.intent.action.CONFIGURATION_CHANGED"
+      ],
+      "helpToken": "keyboard_out",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 182,
+      "nameResourceId": "0x7f131863",
+      "nameKey": "sn_heart_rate",
+      "nameLabel": "Heart Rate",
+      "categoryCode": 70,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "heart_rate",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f131228",
+          "labelKey": "pl_from",
+          "label": "From",
+          "descriptor": "0:20",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 1,
+          "rawType": 0,
+          "labelResourceId": "0x7f1313da",
+          "labelKey": "pl_to",
+          "label": "To",
+          "descriptor": "0:250",
+          "extraInt1": 0,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 185,
+      "nameResourceId": "0x7f131864",
+      "nameKey": "sn_humidity",
+      "nameLabel": "Humidity",
+      "categoryCode": 70,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "humidity",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f131228",
+          "labelKey": "pl_from",
+          "label": "From",
+          "descriptor": "0:100",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 1,
+          "rawType": 0,
+          "labelResourceId": "0x7f1313da",
+          "labelKey": "pl_to",
+          "label": "To",
+          "descriptor": "0:100",
+          "extraInt1": 0,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 103,
+      "nameResourceId": "0x7f131867",
+      "nameKey": "sn_light_level",
+      "nameLabel": "Light Level",
+      "categoryCode": 70,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "light_level",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f131228",
+          "labelKey": "pl_from",
+          "label": "From",
+          "descriptor": "0:100",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 1,
+          "rawType": 0,
+          "labelResourceId": "0x7f1313da",
+          "labelKey": "pl_to",
+          "label": "To",
+          "descriptor": "0:100",
+          "extraInt1": 0,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 106,
+      "nameResourceId": "0x7f131868",
+      "nameKey": "sn_magnetic_field",
+      "nameLabel": "Magnetic Field",
+      "categoryCode": 70,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "magnetic_field",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f13116d",
+          "labelKey": "pl_axis",
+          "label": "Axis",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 1,
+          "rawType": 0,
+          "labelResourceId": "0x7f131228",
+          "labelKey": "pl_from",
+          "label": "From",
+          "descriptor": "0:1000",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 2,
+          "rawType": 0,
+          "labelResourceId": "0x7f1313da",
+          "labelKey": "pl_to",
+          "label": "To",
+          "descriptor": "0:1000",
+          "extraInt1": 0,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 105,
+      "nameResourceId": "0x7f131869",
+      "nameKey": "sn_media_button",
+      "nameLabel": "Media Button",
+      "categoryCode": 20,
+      "flags": null,
+      "constructorStrings": [
+        "android.intent.action.MEDIA_BUTTON",
+        "android.intent.action.MEDIA_BUTTON"
+      ],
+      "helpToken": "media_button",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f131177",
+          "labelKey": "pl_button",
+          "label": "Button",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 1,
+          "rawType": 3,
+          "labelResourceId": "0x7f131240",
+          "labelKey": "pl_held_down",
+          "label": "Held Down",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 2,
+          "rawType": 3,
+          "labelResourceId": "0x7f131239",
+          "labelKey": "pl_grab",
+          "label": "Grab",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 3,
+          "rawType": 3,
+          "labelResourceId": "0x7f1313a6",
+          "labelKey": "pl_stop_event",
+          "label": "Stop Event",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 107,
+      "nameResourceId": "0x7f13186a",
+      "nameKey": "sn_missed_call",
+      "nameLabel": "Missed Call",
+      "categoryCode": 40,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "missed_call",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f13117a",
+          "labelKey": "pl_caller",
+          "label": "Caller",
+          "descriptor": "p:3:?",
+          "extraInt1": 1,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 110,
+      "nameResourceId": "0x7f13186b",
+      "nameKey": "sn_mobile_connect",
+      "nameLabel": "Mobile Network",
+      "categoryCode": 30,
+      "flags": null,
+      "constructorStrings": [
+        "android.net.conn.CONNECTIVITY_CHANGE",
+        "android.net.conn.CONNECTIVITY_CHANGE"
+      ],
+      "helpToken": "mobile_connect",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 3,
+          "labelResourceId": "0x7f13113b",
+          "labelKey": "pl_2g",
+          "label": "2G",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 1,
+          "rawType": 3,
+          "labelResourceId": "0x7f13113c",
+          "labelKey": "pl_3g",
+          "label": "3G",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 2,
+          "rawType": 3,
+          "labelResourceId": "0x7f13113d",
+          "labelKey": "pl_3g_hspa",
+          "label": "3G - HSPA",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 3,
+          "rawType": 3,
+          "labelResourceId": "0x7f13113e",
+          "labelKey": "pl_4g",
+          "label": "4G",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 4,
+          "rawType": 3,
+          "labelResourceId": "0x7f13113f",
+          "labelKey": "pl_5g",
+          "label": "5G",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 5,
+          "rawType": 0,
+          "labelResourceId": "0x7f131c80",
+          "labelKey": "word_active",
+          "label": "Active",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 195,
+      "nameResourceId": "0x7f13186c",
+      "nameKey": "sn_nfc_status",
+      "nameLabel": "NFC Status",
+      "categoryCode": 30,
+      "flags": null,
+      "constructorStrings": [
+        "android.nfc.action.ADAPTER_STATE_CHANGED",
+        "android.nfc.action.ADAPTER_STATE_CHANGED"
+      ],
+      "helpToken": "nfc_status",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f1313a2",
+          "labelKey": "pl_status",
+          "label": "Status",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 120,
+      "nameResourceId": "0x7f13186d",
+      "nameKey": "sn_orientation",
+      "nameLabel": "Orientation",
+      "categoryCode": 70,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "orientation",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f13126b",
+          "labelKey": "pl_is",
+          "label": "Is",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 148,
+      "nameResourceId": "0x7f13186f",
+      "nameKey": "sn_pen_out",
+      "nameLabel": "Pen Out",
+      "categoryCode": 20,
+      "flags": null,
+      "constructorStrings": [
+        "com.samsung.pen.INSERT",
+        "com.samsung.pen.INSERT"
+      ],
+      "helpToken": "pen_out",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 149,
+      "nameResourceId": "0x7f13186e",
+      "nameKey": "sn_pen_menu",
+      "nameLabel": "Pen Menu",
+      "categoryCode": 20,
+      "flags": null,
+      "constructorStrings": [
+        "com.samsung.pen.INSERT",
+        "com.sec.android.intent.action.AIR_BUTTON"
+      ],
+      "helpToken": "pen_menu",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 10,
+      "nameResourceId": "0x7f131870",
+      "nameKey": "sn_power",
+      "nameLabel": "Power",
+      "categoryCode": 60,
+      "flags": null,
+      "constructorStrings": [
+        "android.intent.action.ACTION_POWER_CONNECTED",
+        "android.intent.action.ACTION_POWER_DISCONNECTED"
+      ],
+      "helpToken": "power",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f131393",
+          "labelKey": "pl_source",
+          "label": "Source",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 14,
+      "nameResourceId": "0x7f131871",
+      "nameKey": "sn_power_save_mode",
+      "nameLabel": "Power Save Mode",
+      "categoryCode": 60,
+      "flags": null,
+      "constructorStrings": [
+        "android.os.action.POWER_SAVE_MODE_CHANGED",
+        "android.os.action.POWER_SAVE_MODE_CHANGED"
+      ],
+      "helpToken": "power_save_mode",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 3,
+          "labelResourceId": "0x7f131cac",
+          "labelKey": "word_enabled",
+          "label": "Enabled",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 104,
+      "nameResourceId": "0x7f131872",
+      "nameKey": "sn_pressure",
+      "nameLabel": "Pressure",
+      "categoryCode": 70,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "pressure",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f131228",
+          "labelKey": "pl_from",
+          "label": "From",
+          "descriptor": "0:2000",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 1,
+          "rawType": 0,
+          "labelResourceId": "0x7f1313da",
+          "labelKey": "pl_to",
+          "label": "To",
+          "descriptor": "0:2000",
+          "extraInt1": 0,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 125,
+      "nameResourceId": "0x7f131874",
+      "nameKey": "sn_proximity",
+      "nameLabel": "Proximity Sensor",
+      "categoryCode": 70,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "proximity",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 142,
+      "nameResourceId": "0x7f131873",
+      "nameKey": "sn_profile_active",
+      "nameLabel": "Profile Active",
+      "categoryCode": 75,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "profile_active",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312d4",
+          "labelKey": "pl_name",
+          "label": "Name",
+          "descriptor": "prof:1",
+          "extraInt1": 0,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 143,
+      "nameResourceId": "0x7f13187a",
+      "nameKey": "sn_task_running",
+      "nameLabel": "Task Running",
+      "categoryCode": 75,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "task_running",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312d4",
+          "labelKey": "pl_name",
+          "label": "Name",
+          "descriptor": "m:1",
+          "extraInt1": 0,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 145,
+      "nameResourceId": "0x7f131878",
+      "nameKey": "sn_signal_strength",
+      "nameLabel": "Signal Strength",
+      "categoryCode": 40,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "signal_strength",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f131228",
+          "labelKey": "pl_from",
+          "label": "From",
+          "descriptor": "0:8",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 1,
+          "rawType": 0,
+          "labelResourceId": "0x7f1313da",
+          "labelKey": "pl_to",
+          "label": "To",
+          "descriptor": "0:8",
+          "extraInt1": 0,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 180,
+      "nameResourceId": "0x7f13187b",
+      "nameKey": "sn_temperature",
+      "nameLabel": "Temperature",
+      "categoryCode": 70,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "temperature",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f131228",
+          "labelKey": "pl_from",
+          "label": "From",
+          "descriptor": "0:50",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 1,
+          "rawType": 0,
+          "labelResourceId": "0x7f1313da",
+          "labelKey": "pl_to",
+          "label": "To",
+          "descriptor": "0:50",
+          "extraInt1": 0,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 147,
+      "nameResourceId": "0x7f13187c",
+      "nameKey": "sn_unread_ms",
+      "nameLabel": "Unread Text",
+      "categoryCode": 10,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "unread_ms",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f1313e7",
+          "labelKey": "pl_type",
+          "label": "Type",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f131374",
+          "labelKey": "pl_sender",
+          "label": "Sender",
+          "descriptor": "sms:2:?",
+          "extraInt1": 1,
+          "extraInt2": 1
+        },
+        {
+          "index": 2,
+          "rawType": 1,
+          "labelResourceId": "0x7f1311af",
+          "labelKey": "pl_content",
+          "label": "Content",
+          "descriptor": "t:2:?",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 150,
+      "nameResourceId": "0x7f13187d",
+      "nameKey": "sn_usb_connect",
+      "nameLabel": "USB Connected",
+      "categoryCode": 20,
+      "flags": null,
+      "constructorStrings": [
+        "android.intent.action.UMS_CONNECTED",
+        "android.intent.action.UMS_DISCONNECTED"
+      ],
+      "helpToken": "usb_connect",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f131191",
+          "labelKey": "pl_class",
+          "label": "Class",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 165,
+      "nameResourceId": "0x7f13187e",
+      "nameKey": "sn_variable_value",
+      "nameLabel": "Variable Value",
+      "categoryCode": 80,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "variable_value",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 136,
+      "nameResourceId": "0x7f13187f",
+      "nameKey": "sn_vpn_connect",
+      "nameLabel": "VPN Connected",
+      "categoryCode": 30,
+      "flags": null,
+      "constructorStrings": [
+        "android.net.conn.CONNECTIVITY_CHANGE",
+        "android.net.conn.CONNECTIVITY_CHANGE"
+      ],
+      "helpToken": "vpn_connect",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f131c80",
+          "labelKey": "word_active",
+          "label": "Active",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 3,
+          "labelResourceId": "0x7f13118c",
+          "labelKey": "pl_check_after_screen_unlock",
+          "label": "Check After Screen Unlock",
+          "descriptor": "true",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 160,
+      "nameResourceId": "0x7f131880",
+      "nameKey": "sn_wifi_connect",
+      "nameLabel": "Wifi Connected",
+      "categoryCode": 30,
+      "flags": null,
+      "constructorStrings": [
+        "android.net.conn.CONNECTIVITY_CHANGE",
+        "android.net.conn.CONNECTIVITY_CHANGE"
+      ],
+      "helpToken": "wifi_connect",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f13139a",
+          "labelKey": "pl_ssid",
+          "label": "SSID",
+          "descriptor": "ssid:3:?",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312a1",
+          "labelKey": "pl_mac",
+          "label": "MAC",
+          "descriptor": "mac:1:?",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 1,
+          "labelResourceId": "0x7f13126a",
+          "labelKey": "pl_ip",
+          "label": "IP",
+          "descriptor": "t:1:?",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 3,
+          "rawType": 0,
+          "labelResourceId": "0x7f131c80",
+          "labelKey": "word_active",
+          "label": "Active",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 4,
+          "rawType": 3,
+          "labelResourceId": "0x7f13118c",
+          "labelKey": "pl_check_after_screen_unlock",
+          "label": "Check After Screen Unlock",
+          "descriptor": "true",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 186,
+      "nameResourceId": "0x7f131859",
+      "nameKey": "sn_custom_setting",
+      "nameLabel": "Custom Setting",
+      "categoryCode": 72,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "custom_setting",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 0,
+          "labelResourceId": "0x7f1313e7",
+          "labelKey": "pl_type",
+          "label": "Type",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312d4",
+          "labelKey": "pl_name",
+          "label": "Name",
+          "descriptor": "sset:1",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 1,
+          "labelResourceId": "0x7f1313f9",
+          "labelKey": "pl_value",
+          "label": "Value",
+          "descriptor": "t:1",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 170,
+      "nameResourceId": "0x7f131881",
+      "nameKey": "sn_wifi_near",
+      "nameLabel": "Wifi Near",
+      "categoryCode": 30,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "wifi_near",
+      "sourceMethod": "fn.C()[Lnet/dinglisch/android/taskerm/en;",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 1,
+          "labelResourceId": "0x7f13139a",
+          "labelKey": "pl_ssid",
+          "label": "SSID",
+          "descriptor": "ssid:1:?",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1312a1",
+          "labelKey": "pl_mac",
+          "label": "MAC",
+          "descriptor": "mac:1:?",
+          "extraInt1": 1,
+          "extraInt2": 0
+        },
+        {
+          "index": 2,
+          "rawType": 1,
+          "labelResourceId": "0x7f13117e",
+          "labelKey": "pl_capabilities",
+          "label": "Capabilities",
+          "descriptor": "let:1:?",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 3,
+          "rawType": 0,
+          "labelResourceId": "0x7f1312c0",
+          "labelKey": "pl_min_activate_signal_level",
+          "label": "Min. Activate Signal Level",
+          "descriptor": "0:9",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 4,
+          "rawType": 0,
+          "labelResourceId": "0x7f13118b",
+          "labelKey": "pl_channel",
+          "label": "Channel",
+          "descriptor": "0:196:?",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 5,
+          "rawType": 3,
+          "labelResourceId": "0x7f1313de",
+          "labelKey": "pl_toggle_wifi",
+          "label": "Toggle Wifi",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 188,
+      "nameResourceId": "0x7f1301df",
+      "nameKey": "an_dark_mode",
+      "nameLabel": "Dark Mode",
+      "categoryCode": 15,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "dark_mode",
+      "sourceMethod": "zx.f.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 190,
+      "nameResourceId": "0x7f1307aa",
+      "nameKey": "en_any_sensor",
+      "nameLabel": "Any Sensor",
+      "categoryCode": 70,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "any_sensor",
+      "sourceMethod": "ey.p.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1313e7",
+          "labelKey": "pl_type",
+          "label": "Type",
+          "descriptor": "t:1",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 2,
+          "rawType": 0,
+          "labelResourceId": "0x7f1312c5",
+          "labelKey": "pl_min_interval",
+          "label": "Interval (ms)",
+          "descriptor": "100:15000:1000",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 3,
+          "rawType": 0,
+          "labelResourceId": "0x7f1312c6",
+          "labelKey": "pl_min_interval_type",
+          "label": "Interval Type (Check Help)",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 1
+        },
+        {
+          "index": 4,
+          "rawType": 3,
+          "labelResourceId": "0x7f130572",
+          "labelKey": "convert_orientation",
+          "label": "Convert Orientation",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        }
+      ]
+    },
+    {
+      "code": 192,
+      "nameResourceId": "0x7f131879",
+      "nameKey": "sn_sleeping",
+      "nameLabel": "Sleeping",
+      "categoryCode": 70,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "sleeping",
+      "sourceMethod": "ey.x.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 0,
+          "labelResourceId": "0x7f1312c2",
+          "labelKey": "pl_min_confidence",
+          "label": "Minimum Confidence",
+          "descriptor": "0:100:85",
+          "extraInt1": 1,
+          "extraInt2": 1
+        },
+        {
+          "index": 2,
+          "rawType": 0,
+          "labelResourceId": "0x7f1312af",
+          "labelKey": "pl_max_light",
+          "label": "Maximum Light",
+          "descriptor": "1:6:2",
+          "extraInt1": 1,
+          "extraInt2": 1
+        },
+        {
+          "index": 3,
+          "rawType": 0,
+          "labelResourceId": "0x7f1312b1",
+          "labelKey": "pl_max_motion",
+          "label": "Maximum Motion",
+          "descriptor": "1:6:2",
+          "extraInt1": 1,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 193,
+      "nameResourceId": "0x7f130277",
+      "nameKey": "an_matter_light",
+      "nameLabel": "Matter Light (Experimental)",
+      "categoryCode": 81,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "matter_light",
+      "sourceMethod": "ay.i.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": [
+        {
+          "index": 0,
+          "rawType": 5,
+          "labelResourceId": "0x7f13130a",
+          "labelKey": "pl_output_variables",
+          "label": "Output Variables",
+          "descriptor": "",
+          "extraInt1": 0,
+          "extraInt2": 0
+        },
+        {
+          "index": 1,
+          "rawType": 1,
+          "labelResourceId": "0x7f1306b3",
+          "labelKey": "device_ids_or_names",
+          "label": "Device IDs/Names",
+          "descriptor": "mattdevi:1",
+          "extraInt1": 0,
+          "extraInt2": 1
+        }
+      ]
+    },
+    {
+      "code": 194,
+      "nameResourceId": "0x7f13034d",
+      "nameKey": "an_work_profile",
+      "nameLabel": "Work Profile",
+      "categoryCode": 72,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "work_profile",
+      "sourceMethod": "fy.m.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    },
+    {
+      "code": 198,
+      "nameResourceId": "0x7f131877",
+      "nameKey": "sn_shizuku_available",
+      "nameLabel": "Shizuku Available",
+      "categoryCode": 72,
+      "flags": null,
+      "constructorStrings": [
+        null,
+        null
+      ],
+      "helpToken": "shizuku_available",
+      "sourceMethod": "fy.j.<init>()V",
+      "ignoredTrailingArgumentValues": [],
+      "fields": []
+    }
+  ],
+  "privateArtifactHashes": {
+    "resources-full.txt": "7bd1d82c6ee20fa88d9e715c030bcacf8e0b6a2db56ac716e56c6def272f315f",
+    "j2.P.states.dex.txt": "88a1770ecb75958c961cfcce78e619924123e5bb51ee9254084b4e8f091d784b",
+    "event-extension-pu_a.dex.txt": "e90115dd4b6fe392799ac49a2aec9feb2f9613f5fcfa1e2edb0ac8a04e629214",
+    "event-extension-uu_a.dex.txt": "1e40d6eca0fa98bae53847a339c53162e4e9a7f08541b4ca1c710f20034a2a9a",
+    "event-extension-tu_b.dex.txt": "b4f0c154759ec7a41fefbfb76534655e839759dd1cfcfc1b027800bfb6825a3e",
+    "event-extension-pu_w.dex.txt": "187a5a9ba08e1b9426cd27c67a1b665be1d27424d6e26704c50e883fb5d2e226",
+    "event-extension-xu_j.dex.txt": "17a783848faf817dc3eb987aabbee5d5f71d980399479cdd4768d4901a70307a",
+    "event-extension-ru_b.dex.txt": "2b243d8e742af5fceaf251d3127856a9d95349810e7de6085f03972547133075",
+    "event-extension-yu_e.dex.txt": "1ef2f1eff08f79bbd939238329b673034219292456013bae432ea63007d9ac1a",
+    "event-extension-xu_c.dex.txt": "8e1cd5b038cc7bc59815d96639478cdc5986eed2b926b05a73682f3aef36d110",
+    "event-extension-uu_e.dex.txt": "d471e5cddb0d0fc596d589d045b560c8ecc40abc31888c02555f8a2833f2e246",
+    "event-extension-pu_e.dex.txt": "aa70c58de40446a9ccf99c2c384f24078a6720864b7e0bbc94c6721521dca2ef",
+    "event-extension-uu_p.dex.txt": "565cb11ea943d54f2937529362ba8f0c2997d17b6b41322d578a875916d68c35",
+    "event-extension-pu_b.dex.txt": "ca45c165dfe21859feec2fc1fd07151f153d8c9e4a63a989ed10d40ce7615a77",
+    "event-extension-vu_a.dex.txt": "1a814efe28dd561462b8b39f1a6123a727a8495a1dac92cfc04553795854c3be",
+    "event-extension-yu_r.dex.txt": "f3d3b431eb4e6ed1953684829f9941523be609655c83d734f399a2c86415a603",
+    "event-extension-xu_l.dex.txt": "843b70a7926d9ab4f3fc1302f5b68359cda1ad9124987aeb64266b271259bc15",
+    "event-extension-yu_b.dex.txt": "79f351e49accb9d40882297861337d37793e603de0efaa85cf56058f326c656b",
+    "event-extension-yu_a.dex.txt": "daea23e92e7ff3ae454a513e190fdffcd7a6e48b95a369f6757c8d483fd9d434",
+    "event-extension-yu_c.dex.txt": "4168da9a977af17aa98bb135aa68b205dd1383af1b59a8a55c6e2e3802b60fda",
+    "event-extension-uu_s.dex.txt": "d6d53c5f293bfcdef64c8862d5031d674e9d72ada3f95ebf47cb378ddb9a4b12",
+    "event-extension-pu_v.dex.txt": "ee78f7cf8d27fa77c130304fa6427af6c17eda77067711d97557823cf3d32bfc",
+    "event-extension-pu_i.dex.txt": "2661ff13d85fcfdb1c0fef7ab900df9bcf7573f168f627561470dcdbcc4c9f8d",
+    "event-extension-qu_a.dex.txt": "aa0a19c36b5545d90d5ec6f66c0aa852f88a21cde4d8a9896b18abde6d910b18",
+    "event-extension-pu_g.dex.txt": "936eb18ecf351f4cece471fa321e1f0e2543c4c54abd1f0447a60fb90640f07c",
+    "event-extension-wu_a.dex.txt": "f74b61997978ad6788196741319f069559101c5ec58d95fe024f5cdb884f0078",
+    "fn.C.events.dex.txt": "659e09daedf35114ff537f9a739eaeb74fca394c4951f725fb8ac542eab8f575",
+    "state-extension-zx_f.dex.txt": "aab87b3b362d06c42206ffad6bc9ecfecdff1eda543e9c52fb3fbed5aec1b4f2",
+    "state-extension-ey_p.dex.txt": "e4932ed963df5e20c0eb71bacd21a2ade35f462936ad8a9e02df6d4be8df0e02",
+    "state-extension-ey_x.dex.txt": "87f50bef14c9d7573663f4cf3fda716b934e559a503d3a858b0b9d00402f65f1",
+    "state-extension-ay_i.dex.txt": "6995cba1a8cde0da32980c152daae82ddd9535859fe1d94953435ab3479759d7",
+    "state-extension-fy_m.dex.txt": "044700def6a774e521245af9de54983c56c21edaa6410c38bde4a01fb9473ddf",
+    "state-extension-fy_j.dex.txt": "cacc6b5136a041629bdbe1595d9d0bdc74292e05d4e612c2c4080e531d914145",
+    "catalog-before-action-schema.json": "2d85f6ad87b74302ecaf5fd81e537a41b919f91f496ba033c58653c9a0673c37",
+    "catalog-event-state-identity-sets.json": "b5ef7a9b9f58145314c5f1c725c48fba8e3fef070aa27a953972fb5bdb118c5c",
+    "an.record-base.dex.txt": "0a6bad30ffc52b20eb2293586917f31fb469c5a3589cddf677578bf543594180",
+    "en.record-class.dex.txt": "a665011641047c22667af14763548018c81d87bfe597b113632d6e70e1b1ef4c",
+    "i2.record-class.dex.txt": "7cb210a2721f67d246244cd0cc1003866a839f654dc72e94376f987c3dd4a0b5",
+    "c6o.static-string.dex.txt": "10f7b7eabaf627abcddc58174f5c5d9ecb088a471ba1ce9ca5f1e9257a0b6679",
+    "nu.n.f.events.dex.txt": "4d3596f65b00d126c0d345098307bb4e58a9f79268e38b29a54cbf41dd5ce0ce",
+    "yx.p.f.states.dex.txt": "b79a6be10395b0f7da6fbc1d9a9992a2fbf12e169f093a0b2d10f6b5e8755b6e",
+    "nu.n.static-provider.dex.txt": "2176fbbffdb06d54db5befc8221e6be3d3c25b31ff0e74a4e03023574546b1a8",
+    "yx.p.static-provider.dex.txt": "ed135a0431364e5cf71b3cd047d7317ddc25072400e3dab807ff3cac284d20fe",
+    "event-extension-classes.txt": "3b99080e8776010d35b218b4e38f0d54ca02f4b65213c207e946bc3626f74b22",
+    "state-extension-classes.txt": "11a3e77ceb10649d4a399740d0f8b18a69a0a8cf6868c56fe0b0698869c64a50",
+    "zm.tuple-constructor.dex.txt": "04763547f3151dab4db62f421e48960c157d7bf76d95dbccddc221c7eb475536",
+    "all-defined-classes.txt": "cca9a396c9fb6a793b9217f5ffffdba6d2dcff2fda6e1089ca8ae01c630d083d",
+    "parse-legacy-event-state-registry.py": "490ef546f07c80b70f289367150d02d7257e4dc52af5112341249c0f9e8b6fa0",
+    "legacy-event-state-registry.json": "e9737de9e577e9e48f028bce93c98ce7ce10a54e94f4eb7669ba4220b7961a02"
+  },
+  "nativeTasksExecuted": [],
+  "nativeUiOrDeviceChanges": [],
+  "parseValidation": {
+    "batteryChangedEvent": {
+      "publicConstant": "BATTERY_CHANGED",
+      "publicCode": 203,
+      "registryRecordFound": true,
+      "registryNameKey": "en_battery_changed",
+      "registryNameLabel": "Battery Changed",
+      "expectedResourceKey": "en_battery_changed",
+      "matches": true
+    },
+    "activeUserState": {
+      "publicConstant": "ACTIVE_USER",
+      "publicCode": 154,
+      "registryRecordFound": true,
+      "registryNameKey": "sn_active_user",
+      "registryNameLabel": "Active User",
+      "expectedResourceKey": "sn_active_user",
+      "matches": true
+    },
+    "eventBaseArrayMatchesConstructedRecords": true,
+    "stateBaseArrayMatchesConstructedRecords": true,
+    "eventExtensionRows": 24,
+    "stateExtensionRows": 6,
+    "allEventRegistryRowsAccountedFor": true,
+    "allStateRegistryRowsAccountedFor": true,
+    "ignoredIncompleteTupleRows": [
+      {
+        "code": 2088,
+        "values": [
+          0
+        ]
+      },
+      {
+        "code": 2091,
+        "values": [
+          0
+        ]
+      }
+    ],
+    "screeblStaticStringResolvedFromClinit": true,
+    "incompleteTupleHandling": "zm.<init>(I[Ljava/lang/Object;)V divides array length by tuple width using integer division; rows 2088 and 2091 each have one trailing zero ignored by the native constructor.",
+    "eventFieldTupleWidth": 4,
+    "stateFieldTupleWidth": 5,
+    "stateNameResourcePrefixExceptions": [
+      {
+        "code": 135,
+        "nameKey": "an_auto_sync"
+      },
+      {
+        "code": 188,
+        "nameKey": "an_dark_mode"
+      },
+      {
+        "code": 190,
+        "nameKey": "en_any_sensor"
+      },
+      {
+        "code": 193,
+        "nameKey": "an_matter_light"
+      },
+      {
+        "code": 194,
+        "nameKey": "an_work_profile"
+      }
+    ],
+    "eventNameResourcePrefixExceptions": [
+      {
+        "code": 2096,
+        "nameKey": "sn_sleeping"
+      },
+      {
+        "code": 2104,
+        "nameKey": "cn_scene_v2"
+      }
+    ]
+  },
+  "coverage": {
+    "events": {
+      "catalogPublicCodeMappings": {
+        "identityType": "numeric code",
+        "expectedCount": 91,
+        "coveredCount": 87,
+        "missingCount": 4,
+        "covered": [
+          2,
+          4,
+          6,
+          7,
+          8,
+          134,
+          135,
+          136,
+          201,
+          203,
+          205,
+          206,
+          208,
+          210,
+          215,
+          216,
+          220,
+          222,
+          224,
+          226,
+          228,
+          230,
+          300,
+          302,
+          303,
+          304,
+          305,
+          306,
+          307,
+          309,
+          411,
+          413,
+          422,
+          424,
+          425,
+          426,
+          427,
+          428,
+          429,
+          444,
+          445,
+          446,
+          447,
+          448,
+          450,
+          451,
+          453,
+          460,
+          461,
+          462,
+          463,
+          464,
+          599,
+          1000,
+          2000,
+          2003,
+          2005,
+          2010,
+          2050,
+          2075,
+          2076,
+          2077,
+          2078,
+          2079,
+          2080,
+          2081,
+          2083,
+          2084,
+          2085,
+          2088,
+          2089,
+          2091,
+          2092,
+          2093,
+          2094,
+          2095,
+          2096,
+          2097,
+          2098,
+          2099,
+          2100,
+          2101,
+          3000,
+          3001,
+          3050,
+          3060,
+          3071
+        ],
+        "missing": [
+          2082,
+          2086,
+          2087,
+          2090
+        ],
+        "tableOnly": [
+          2102,
+          2103,
+          2104,
+          2105
+        ]
+      },
+      "pinnedApkNameResources": {
+        "identityType": "resource key",
+        "expectedCount": 95,
+        "coveredCount": 89,
+        "missingCount": 6,
+        "covered": [
+          "en_accelerometer_gesture",
+          "en_accessibility_services_changed",
+          "en_alarm_alert",
+          "en_alarm_changed",
+          "en_alarm_done",
+          "en_any_sensor",
+          "en_app_changed",
+          "en_assist",
+          "en_assistant_action",
+          "en_battery_changed",
+          "en_battery_full",
+          "en_battery_overheating",
+          "en_boot_completed",
+          "en_bt_connect_disconnect",
+          "en_button_camera",
+          "en_button_search_long",
+          "en_button_view_clicked",
+          "en_calendar_changed",
+          "en_call_screened",
+          "en_clipboard_changed",
+          "en_command",
+          "en_custom_setting",
+          "en_date_set",
+          "en_device_storage_low",
+          "en_device_unlock_failed",
+          "en_email_received",
+          "en_extra_trigger",
+          "en_file_attrib_change",
+          "en_file_closed",
+          "en_file_deleted",
+          "en_file_modified",
+          "en_file_moved",
+          "en_file_opened",
+          "en_gentlealarm",
+          "en_http_request",
+          "en_intent_received",
+          "en_kaloer_clock",
+          "en_locale_changed",
+          "en_logcat_entry",
+          "en_media_mounted",
+          "en_media_removed",
+          "en_media_unmounted",
+          "en_missed_call",
+          "en_monitor_start",
+          "en_music_track_changed",
+          "en_new_notification",
+          "en_new_package",
+          "en_new_window",
+          "en_nfc_tag",
+          "en_notification_clicked",
+          "en_notification_removed",
+          "en_notifymyandroid",
+          "en_openwatch",
+          "en_package_removed",
+          "en_package_updated",
+          "en_phone_idle",
+          "en_phone_offhook",
+          "en_phone_ringing",
+          "en_pomodroido",
+          "en_power_menu_shown",
+          "en_quick_setting_clicked",
+          "en_radardroid",
+          "en_received_data_sms",
+          "en_received_share",
+          "en_received_sms",
+          "en_redditnotify",
+          "en_remote_action_token_changed",
+          "en_screebl",
+          "en_screen_off",
+          "en_screen_on",
+          "en_secondary_app_opened",
+          "en_shake",
+          "en_shutdown",
+          "en_significant_motion",
+          "en_sms_failure",
+          "en_sms_success",
+          "en_steps",
+          "en_tick",
+          "en_time_set",
+          "en_timer_change",
+          "en_timezone_set",
+          "en_user_present",
+          "en_variable_cleared",
+          "en_variable_set",
+          "en_volume_long_press",
+          "en_wallpaper_changed",
+          "en_widgetlocker",
+          "en_wifi_changed",
+          "en_zoom_click"
+        ],
+        "missing": [
+          "en_fingerprint_gesture",
+          "en_java_code",
+          "en_network_changed",
+          "en_physical_activity",
+          "en_pick_up_gesture",
+          "en_scene_v2_event"
+        ],
+        "tableOnly": [
+          "cn_scene_v2",
+          "sn_sleeping"
+        ]
+      },
+      "catalogPublicNameResources": {
+        "identityType": "resource key",
+        "expectedCount": 78,
+        "coveredCount": 74,
+        "missingCount": 4,
+        "covered": [
+          "en_accelerometer_gesture",
+          "en_accessibility_services_changed",
+          "en_alarm_alert",
+          "en_alarm_changed",
+          "en_alarm_done",
+          "en_any_sensor",
+          "en_app_changed",
+          "en_assist",
+          "en_assistant_action",
+          "en_battery_changed",
+          "en_battery_full",
+          "en_battery_overheating",
+          "en_boot_completed",
+          "en_bt_connect_disconnect",
+          "en_button_camera",
+          "en_button_search_long",
+          "en_button_view_clicked",
+          "en_call_screened",
+          "en_clipboard_changed",
+          "en_command",
+          "en_custom_setting",
+          "en_date_set",
+          "en_device_storage_low",
+          "en_device_unlock_failed",
+          "en_file_attrib_change",
+          "en_file_closed",
+          "en_file_deleted",
+          "en_file_modified",
+          "en_file_moved",
+          "en_file_opened",
+          "en_http_request",
+          "en_intent_received",
+          "en_locale_changed",
+          "en_logcat_entry",
+          "en_media_mounted",
+          "en_media_removed",
+          "en_media_unmounted",
+          "en_missed_call",
+          "en_monitor_start",
+          "en_music_track_changed",
+          "en_new_notification",
+          "en_new_package",
+          "en_new_window",
+          "en_nfc_tag",
+          "en_notification_clicked",
+          "en_notification_removed",
+          "en_package_removed",
+          "en_package_updated",
+          "en_phone_idle",
+          "en_phone_offhook",
+          "en_phone_ringing",
+          "en_power_menu_shown",
+          "en_quick_setting_clicked",
+          "en_received_data_sms",
+          "en_received_sms",
+          "en_screen_off",
+          "en_screen_on",
+          "en_secondary_app_opened",
+          "en_shake",
+          "en_shutdown",
+          "en_significant_motion",
+          "en_sms_failure",
+          "en_sms_success",
+          "en_steps",
+          "en_tick",
+          "en_time_set",
+          "en_timer_change",
+          "en_timezone_set",
+          "en_user_present",
+          "en_variable_cleared",
+          "en_variable_set",
+          "en_volume_long_press",
+          "en_wallpaper_changed",
+          "en_zoom_click"
+        ],
+        "missing": [
+          "en_fingerprint_gesture",
+          "en_network_changed",
+          "en_physical_activity",
+          "en_pick_up_gesture"
+        ],
+        "tableOnly": [
+          "cn_scene_v2",
+          "en_calendar_changed",
+          "en_email_received",
+          "en_extra_trigger",
+          "en_gentlealarm",
+          "en_kaloer_clock",
+          "en_notifymyandroid",
+          "en_openwatch",
+          "en_pomodroido",
+          "en_radardroid",
+          "en_received_share",
+          "en_redditnotify",
+          "en_remote_action_token_changed",
+          "en_screebl",
+          "en_widgetlocker",
+          "en_wifi_changed",
+          "sn_sleeping"
+        ]
+      }
+    },
+    "states": {
+      "catalogPublicCodeMappings": {
+        "identityType": "numeric code",
+        "expectedCount": 56,
+        "coveredCount": 51,
+        "missingCount": 5,
+        "covered": [
+          2,
+          3,
+          4,
+          5,
+          7,
+          10,
+          12,
+          14,
+          16,
+          30,
+          40,
+          50,
+          80,
+          100,
+          103,
+          104,
+          105,
+          106,
+          107,
+          110,
+          120,
+          122,
+          123,
+          125,
+          135,
+          136,
+          140,
+          141,
+          142,
+          143,
+          145,
+          147,
+          148,
+          149,
+          150,
+          154,
+          160,
+          161,
+          165,
+          170,
+          175,
+          180,
+          182,
+          185,
+          186,
+          188,
+          190,
+          192,
+          193,
+          194,
+          195
+        ],
+        "missing": [
+          187,
+          189,
+          191,
+          196,
+          197
+        ],
+        "tableOnly": [
+          198
+        ]
+      },
+      "pinnedApkNameResources": {
+        "identityType": "resource key",
+        "expectedCount": 52,
+        "coveredCount": 47,
+        "missingCount": 5,
+        "covered": [
+          "sn_active_user",
+          "sn_airplane_mode",
+          "sn_battery_level",
+          "sn_battery_temperature",
+          "sn_bt_connect",
+          "sn_bt_near",
+          "sn_bt_status",
+          "sn_calendar_entry",
+          "sn_call",
+          "sn_cells_near",
+          "sn_custom_setting",
+          "sn_device_idle",
+          "sn_display_orientation",
+          "sn_display_state",
+          "sn_docked",
+          "sn_dreaming",
+          "sn_ethernet_connect",
+          "sn_hdmi_plugged",
+          "sn_headset",
+          "sn_heart_rate",
+          "sn_humidity",
+          "sn_keyboard_out",
+          "sn_light_level",
+          "sn_magnetic_field",
+          "sn_media_button",
+          "sn_missed_call",
+          "sn_mobile_connect",
+          "sn_nfc_status",
+          "sn_orientation",
+          "sn_pen_menu",
+          "sn_pen_out",
+          "sn_power",
+          "sn_power_save_mode",
+          "sn_pressure",
+          "sn_profile_active",
+          "sn_proximity",
+          "sn_shizuku_available",
+          "sn_signal_strength",
+          "sn_sleeping",
+          "sn_task_running",
+          "sn_temperature",
+          "sn_unread_ms",
+          "sn_usb_connect",
+          "sn_variable_value",
+          "sn_vpn_connect",
+          "sn_wifi_connect",
+          "sn_wifi_near"
+        ],
+        "missing": [
+          "sn_compass_orientation",
+          "sn_data_usage",
+          "sn_java_code",
+          "sn_reaching",
+          "sn_room"
+        ],
+        "tableOnly": [
+          "an_auto_sync",
+          "an_dark_mode",
+          "an_matter_light",
+          "an_work_profile",
+          "en_any_sensor"
+        ]
+      },
+      "catalogPublicNameResources": {
+        "identityType": "resource key",
+        "expectedCount": 48,
+        "coveredCount": 46,
+        "missingCount": 2,
+        "covered": [
+          "sn_active_user",
+          "sn_airplane_mode",
+          "sn_battery_level",
+          "sn_battery_temperature",
+          "sn_bt_connect",
+          "sn_bt_near",
+          "sn_bt_status",
+          "sn_calendar_entry",
+          "sn_call",
+          "sn_cells_near",
+          "sn_custom_setting",
+          "sn_device_idle",
+          "sn_display_orientation",
+          "sn_display_state",
+          "sn_docked",
+          "sn_dreaming",
+          "sn_ethernet_connect",
+          "sn_hdmi_plugged",
+          "sn_headset",
+          "sn_heart_rate",
+          "sn_humidity",
+          "sn_keyboard_out",
+          "sn_light_level",
+          "sn_magnetic_field",
+          "sn_media_button",
+          "sn_missed_call",
+          "sn_mobile_connect",
+          "sn_nfc_status",
+          "sn_orientation",
+          "sn_pen_menu",
+          "sn_pen_out",
+          "sn_power",
+          "sn_power_save_mode",
+          "sn_pressure",
+          "sn_profile_active",
+          "sn_proximity",
+          "sn_signal_strength",
+          "sn_sleeping",
+          "sn_task_running",
+          "sn_temperature",
+          "sn_unread_ms",
+          "sn_usb_connect",
+          "sn_variable_value",
+          "sn_vpn_connect",
+          "sn_wifi_connect",
+          "sn_wifi_near"
+        ],
+        "missing": [
+          "sn_reaching",
+          "sn_room"
+        ],
+        "tableOnly": [
+          "an_auto_sync",
+          "an_dark_mode",
+          "an_matter_light",
+          "an_work_profile",
+          "en_any_sensor",
+          "sn_shizuku_available"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion":2,"automations":[{"id":"absent-defaults","name":"Absent optional strings","updatedAt":6,"trigger":{"type":"dev.neo.autoflow.core.Trigger.Manual"},"actions":[
+    {"type":"dev.neo.autoflow.core.Action.Notify"},
+    {"type":"dev.neo.autoflow.core.Action.HttpRequest","url":"https://example.invalid/default"},
+    {"type":"dev.neo.autoflow.core.Action.SetVariable"},
+    {"type":"dev.neo.autoflow.core.Action.Branch","ifTrue":[],"ifFalse":[]}
+  ]}]
+}

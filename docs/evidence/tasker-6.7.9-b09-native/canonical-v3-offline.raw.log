@@ -1,0 +1,9 @@
+2026-12-03T16:25:53+08:00
+List of devices attached
+emulator-5562          offline transport_id:3
+
+Filesystem        1B-blocks         Used    Available Use% Mounted on
+tmpfs           33250168832  26600161280   6650007552  81% /tmp
+/dev/nvme0n1p3 997426462720 426263846912 495699288064  47% /home
+   PID STAT COMMAND
+837211 Sl+  /home/neo/Android/Sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64-headless -avd Tasker_679_API30_5562 -sysdir /tmp/takt-tasker-api30-5562.2EvHFT/sdk/system-images/android-30/google_apis/x86_64 -port 5562 -grpc 8562 -grpc-use-jwt -no-metrics -no-window -no-audio -no-boot-anim -gpu software -feature -Vulkan -no-snapshot-load -no-snapshot-save -cores 2 -memory 2048

@@ -1,0 +1,65 @@
+{
+  "evidenceVersion": "tasker-6.7.9",
+  "schemaVersion": 1,
+  "blocker": "B05",
+  "status": "partially_advanced_not_closed",
+  "pinnedArtifact": {"product": "Tasker", "version": "6.7.9", "sha256": "4b8122b77b2ab5ce2476764f28b5778fd452ddd28a4331ce646e7649ce35aa06", "evidenceMode": "Static APK control-flow only; no UI/task execution."},
+  "waitCode30": {
+    "fieldCount": 5,
+    "fieldFacts": [
+      {"index": 0, "label": "MS", "rawType": 0, "min": 0, "max": 999, "descriptorDefault": 0},
+      {"index": 1, "label": "Seconds", "rawType": 0, "min": 0, "max": 59, "descriptorDefault": 0},
+      {"index": 2, "label": "Minutes", "rawType": 0, "min": 0, "max": 59, "descriptorDefault": 0},
+      {"index": 3, "label": "Hours", "rawType": 0, "min": 0, "max": 23, "descriptorDefault": 0},
+      {"index": 4, "label": "Days", "rawType": 0, "min": 0, "max": 60, "descriptorDefault": 0}
+    ],
+    "actualVisibility": "unknown",
+    "actualVisibilityMask": null,
+    "visibilityPipeline": {
+      "entry": "yq.g.c(code, action) makes an index list 0..I()-1, obtains conditional results, initializes an I()-length boolean mask true, then applies returned index/boolean pairs.",
+      "dependencySource": "The yq.c provider looks up metadata by (actionCode,fieldIndex); missing/empty dependencies leave the generic result true.",
+      "uiEffect": "gv.w0.v2 consumes false mask entries by setting the corresponding HasArgsEdit row GONE; it does not force true entries visible.",
+      "specificGap": "The concrete dependency metadata for code 30 and each index 0..4 was not resolved; the default-true array is not proof of five visible Wait fields.",
+      "anchors": ["yq.g.c(ILnet/dinglisch/android/taskerm/c;)[Z", "yq.h.b(ILjava/util/List;Ld10/l;Ld10/l;)Ljava/util/List;", "yq.c.a(II)Ljava/util/List;", "cw.u$b.k(II)Lcw.y;", "gv.w0.v2(ILnet/dinglisch/android/taskerm/c;)V"]
+    },
+    "enablement": {
+      "genericPath": "helper.k.X3(index) delegates to the selected helper's t1(index); with no helper selected it returns false. helper.k.j3(actionCode,index) uses a nullable helper override before its code/index fallback rules.",
+      "editorConsumption": "ActionEdit obtains both callbacks while constructing argument rows; at least one visible Spinner path calls setEnabled with a computed value.",
+      "waitSpecificResult": null,
+      "conclusion": "Provider-derived enabled/disabled behavior is evidenced as a mechanism, but neither the Wait helper selection nor the meaning/value of every Wait control's enablement input is closed."
+    },
+    "hiddenValueSave": {
+      "trace": "ActionEdit.Q4 iterates model field indices from 0 to c.I()-1 and switches on each raw type, reading the current EditText, SeekBar, Spinner, Boolean control or helper-backed model value. The observed per-index save loop does not test the visibility mask before writing.",
+      "assessment": "Static evidence supports preservation of a bound value for a hidden row rather than dropping the field solely because its row is GONE. This is an inference from the save path, not a save/reopen fixture; helper mutations, initial binding and every provider-specific control remain open.",
+      "roundTripObserved": false
+    },
+    "helperPostBinding": {
+      "caller": "ActionEdit.V3 changes/rebinds action: X4(-1), gv.c0.W4, then A3/u3 lifecycle work. This is not established as a post-save hook.",
+      "directWaitBranch": "W4 calls N4; N4 performs direct action-specific work only for code 130, so its direct branch returns for Wait code 30.",
+      "delegatedPath": "W4 also calls helper.k.u3; the base helper's K0 obtains configuration indices and starts the delegated Z0/J/Single callback path when selected.",
+      "waitHelper": null,
+      "asynchronousCallbackEffects": null,
+      "commonFieldsPreserved": null,
+      "assessment": "The direct Wait-specific hook is bounded, but the actual retained/selected Wait helper, override, callback effects and common-field mutations are unknown. Do not treat the N4 guard as proof of complete helper non-mutation."
+    }
+  },
+  "statusDetails": {
+    "confirmed": ["Wait has five indexed controls and native integer descriptors/defaults.", "The generic visibility, enablement and action-type helper pathways are identified.", "The save path visits all schema indices and has no visibility-mask gate in the observed loop."],
+    "remaining": ["Wait-specific dependency mask and final rendered visibility", "disabled state for each Wait control", "hidden-value edit/save/reopen fixture", "actual Wait helper and asynchronous post-binding mutations", "Wait outputs and complete acceptance contract"],
+    "fullyClosed": false
+  },
+  "sourceAnchors": [
+    {"file": "/tmp/takt-action-schema-static/wait-code30-facts.json", "jsonPointer": "/action/fields"},
+    {"file": "/tmp/takt-action-schema-static/wait-code30-boundaries.facts.json", "jsonPointer": "/action/visibility"},
+    {"file": "/tmp/takt-action-schema-static/wait-code30-boundaries.facts.json", "jsonPointer": "/action/saveValidation"},
+    {"file": "/tmp/takt-action-schema-static/wait-code30-boundaries.facts.json", "jsonPointer": "/action/helperPostProcessing"},
+    {"file": "/tmp/takt-action-schema-static/ActionEdit.smali.txt", "methods": ["ActionEdit.V3(ILjava/lang/String;)V", "ActionEdit.Q4()V", "ActionEdit.D5()Z"], "lines": [[5268, 5281], [7171, 7183], [8367, 8408], [16765, 17398], [1460, 1500], [4395, 4422]]},
+    {"file": "/tmp/takt-action-schema-static/yqg.waitVisibility.smali.txt", "method": "yq.g.c(ILnet/dinglisch/android/taskerm/c;)[Z", "lines": [1, 94]},
+    {"file": "/tmp/takt-action-schema-static/k.fieldEnabled.smali.txt", "method": "helper.k.X3(I)Z"},
+    {"file": "/tmp/takt-action-schema-static/k.fieldVisibility.smali.txt", "method": "helper.k.j3(II)Z"},
+    {"file": "/tmp/takt-action-schema-static/k.bindAction.smali.txt", "method": "helper.k.l3(I)V"},
+    {"file": "/tmp/takt-action-schema-static/p.postBindBase.smali.txt", "method": "helper.p.K0(Lnet/dinglisch/android/taskerm/u4;Ljava/lang/String;)V"},
+    {"file": "/tmp/takt-action-schema-static/p.postBindDelegated.smali.txt", "method": "helper.p.Z0(Ljava/util/List;Ljava/lang/String;)V"},
+    {"file": "/tmp/takt-action-schema-static/common-fields.facts.json", "jsonPointer": "/wait"}
+  ]
+}

@@ -1,0 +1,246 @@
+.method private static k4(Landroid/content/Context;Lnet/dinglisch/android/taskerm/c;IZZLandroid/os/Bundle;)I
+    .registers 15
+
+    invoke-virtual {p1, p2}, Lnet/dinglisch/android/taskerm/c;->U(I)Lnet/dinglisch/android/taskerm/i;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lnet/dinglisch/android/taskerm/i;->H()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_103
+
+    invoke-virtual {v0, p0, p5}, Lnet/dinglisch/android/taskerm/i;->F(Landroid/content/Context;Landroid/os/Bundle;)I
+
+    move-result v1
+
+    const v2, 0x7fffffff
+
+    const-string v3, "E"
+
+    if-ne v1, v2, :cond_78
+
+    invoke-virtual {p1}, Lnet/dinglisch/android/taskerm/c;->a()I
+
+    move-result p3
+
+    invoke-static {p0}, Lcom/joaomgcd/taskerm/util/ExtensionsContextKt;->H1(Landroid/content/Context;)Landroid/content/Context;
+
+    move-result-object p4
+
+    invoke-virtual {p4}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
+
+    move-result-object p4
+
+    invoke-static {p4, p3, p2, p1}, Lnet/dinglisch/android/taskerm/a1;->P0(Landroid/content/res/Resources;IILnet/dinglisch/android/taskerm/c;)[Ljava/lang/String;
+
+    move-result-object p2
+
+    const-string p3, "var "
+
+    if-nez p2, :cond_45
+
+    new-instance p0, Ljava/lang/StringBuilder;
+
+    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p0, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Lnet/dinglisch/android/taskerm/i;->D()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p1, ": non-numeric or extreme value"
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {v3, p0}, Lnet/dinglisch/android/taskerm/l7;->I(Ljava/lang/String;Ljava/lang/String;)V
+
+    return v1
+
+    :cond_45
+    invoke-virtual {v0, p0, p5}, Lnet/dinglisch/android/taskerm/i;->G(Landroid/content/Context;Landroid/os/Bundle;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p2}, Ljava/util/Arrays;->asList([Ljava/lang/Object;)Ljava/util/List;
+
+    move-result-object p2
+
+    invoke-interface {p2, p0}, Ljava/util/List;->indexOf(Ljava/lang/Object;)I
+
+    move-result p0
+
+    const/4 p2, -0x1
+
+    if-ne p0, p2, :cond_77
+
+    new-instance p0, Ljava/lang/StringBuilder;
+
+    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p0, p3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Lnet/dinglisch/android/taskerm/i;->D()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string p2, ": not valid option for "
+
+    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1}, Lnet/dinglisch/android/taskerm/c;->getName()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {v3, p0}, Lnet/dinglisch/android/taskerm/l7;->I(Ljava/lang/String;Ljava/lang/String;)V
+
+    return v1
+
+    :cond_77
+    return p0
+
+    :cond_78
+    invoke-virtual {p1}, Lnet/dinglisch/android/taskerm/c;->a()I
+
+    move-result p0
+
+    const-string p5, ": value "
+
+    const-string v4, "var: "
+
+    const-string v5, ": param "
+
+    const-string v6, "action "
+
+    if-eqz p3, :cond_c1
+
+    invoke-static {p0, p2}, Lnet/dinglisch/android/taskerm/a1;->d0(II)I
+
+    move-result p3
+
+    if-ge v1, p3, :cond_c1
+
+    new-instance v7, Ljava/lang/StringBuilder;
+
+    invoke-direct {v7}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v7, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1}, Lnet/dinglisch/android/taskerm/c;->getName()Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v7, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v7, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v7, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Lnet/dinglisch/android/taskerm/i;->D()Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-virtual {v7, v8}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v7, p5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v7, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string v1, " too small, min is "
+
+    invoke-virtual {v7, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v7, p3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v7}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p3
+
+    invoke-static {v3, p3}, Lnet/dinglisch/android/taskerm/l7;->I(Ljava/lang/String;Ljava/lang/String;)V
+
+    move v1, v2
+
+    :cond_c1
+    if-eqz p4, :cond_102
+
+    invoke-static {p0, p2}, Lnet/dinglisch/android/taskerm/a1;->c0(II)I
+
+    move-result p3
+
+    if-le v1, p3, :cond_102
+
+    const/16 p4, 0x32a
+
+    if-eq p0, p4, :cond_102
+
+    new-instance p0, Ljava/lang/StringBuilder;
+
+    invoke-direct {p0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {p0, v6}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p1}, Lnet/dinglisch/android/taskerm/c;->getName()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0, p2}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Lnet/dinglisch/android/taskerm/i;->D()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0, p5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    const-string p1, " too large, max is "
+
+    invoke-virtual {p0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0, p3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {v3, p0}, Lnet/dinglisch/android/taskerm/l7;->I(Ljava/lang/String;Ljava/lang/String;)V
+
+    return v2
+
+    :cond_102
+    return v1
+
+    :cond_103
+    invoke-virtual {v0}, Lnet/dinglisch/android/taskerm/i;->w()I
+
+    move-result p0
+
+    return p0
+.end method
+

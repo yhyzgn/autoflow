@@ -1,0 +1,3 @@
+{
+  "schemaVersion":2,"automations":[{"id":"regex","name":"Unsupported regex pattern","updatedAt":1,"trigger":{"type":"dev.neo.autoflow.core.Trigger.Manual"},"actions":[{"type":"dev.neo.autoflow.core.Action.Wait","guard":{"version":2,"predicates":[{"operator":"matches","left":"SECRET","right":"~RSECRET.*"}],"connectors":[]}}]}]
+}

@@ -1,0 +1,131 @@
+.method public O3(JLnet/dinglisch/android/taskerm/kn;)Z
+    .registers 8
+
+    const/4 v0, 0x1
+
+    :try_start_1
+    monitor-enter p0
+    :try_end_2
+    .catch Ljava/lang/InterruptedException; {:try_start_1 .. :try_end_2} :catch_5f
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_2} :catch_52
+
+    const-wide/16 v1, 0x0
+
+    cmp-long v1, p1, v1
+
+    if-lez v1, :cond_35
+
+    const-wide/16 v1, 0x64
+
+    cmp-long v1, p1, v1
+
+    if-ltz v1, :cond_2a
+
+    :try_start_e
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v3, "wait for "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2, p1, p2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    const-string v3, "ms"
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-direct {p0, v2, p3}, Lnet/dinglisch/android/taskerm/ExecuteService;->d6(Ljava/lang/String;Lnet/dinglisch/android/taskerm/kn;)V
+
+    goto :goto_2a
+
+    :catchall_28
+    move-exception p1
+
+    goto :goto_50
+
+    :cond_2a
+    :goto_2a
+    invoke-virtual {p0, p1, p2}, Ljava/lang/Object;->wait(J)V
+
+    if-ltz v1, :cond_4e
+
+    const-string p1, "wait finished"
+
+    invoke-direct {p0, p1, p3}, Lnet/dinglisch/android/taskerm/ExecuteService;->d6(Ljava/lang/String;Lnet/dinglisch/android/taskerm/kn;)V
+
+    goto :goto_4e
+
+    :cond_35
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "No need to wait for "
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1, p1, p2}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
+
+    const-string p1, "ms"
+
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-direct {p0, p1, p3}, Lnet/dinglisch/android/taskerm/ExecuteService;->d6(Ljava/lang/String;Lnet/dinglisch/android/taskerm/kn;)V
+
+    :cond_4e
+    :goto_4e
+    monitor-exit p0
+
+    return v0
+
+    :goto_50
+    monitor-exit p0
+    :try_end_51
+    .catchall {:try_start_e .. :try_end_51} :catchall_28
+
+    :try_start_51
+    throw p1
+    :try_end_52
+    .catch Ljava/lang/InterruptedException; {:try_start_51 .. :try_end_52} :catch_5f
+    .catch Ljava/lang/Exception; {:try_start_51 .. :try_end_52} :catch_52
+
+    :catch_52
+    const-string p1, "wait e"
+
+    invoke-direct {p0, p1, p3}, Lnet/dinglisch/android/taskerm/ExecuteService;->d6(Ljava/lang/String;Lnet/dinglisch/android/taskerm/kn;)V
+
+    iget-object p1, p0, Lnet/dinglisch/android/taskerm/ExecuteService;->O:Ljava/lang/Boolean;
+
+    invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result p1
+
+    :goto_5d
+    xor-int/2addr p1, v0
+
+    return p1
+
+    :catch_5f
+    const-string p1, "wait int"
+
+    invoke-direct {p0, p1, p3}, Lnet/dinglisch/android/taskerm/ExecuteService;->d6(Ljava/lang/String;Lnet/dinglisch/android/taskerm/kn;)V
+
+    iget-object p1, p0, Lnet/dinglisch/android/taskerm/ExecuteService;->O:Ljava/lang/Boolean;
+
+    invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result p1
+
+    goto :goto_5d
+.end method
+
