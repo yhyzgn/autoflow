@@ -8,6 +8,7 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2.21-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
 [![Release](https://img.shields.io/github/v/release/yhyzgn/autoflow?include_prereleases&label=Release)](https://github.com/yhyzgn/autoflow/releases)
+[![CI](https://github.com/yhyzgn/autoflow/actions/workflows/ci.yml/badge.svg)](https://github.com/yhyzgn/autoflow/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 
 > **当前状态说明**：`0.1.0` 为可运行、持续迭代的研发基线版本；完整首版目标（Tasker 6.7.9 全量对等）尚未全部达成，详见[全量方案](docs/TASKER_PARITY.md)。

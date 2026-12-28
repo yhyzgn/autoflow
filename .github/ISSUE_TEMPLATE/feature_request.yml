@@ -1,0 +1,19 @@
+name: 功能建议 / Feature Request
+description: 建议新增动作、触发器、模板或交互优化 / Suggest a new action, trigger, template, or UX improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: 使用场景与目标 / Use Case & Goal
+      description: 你想自动化完成什么场景？ / What workflow do you want to automate?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望方案 / Proposed Solution
+      description: 如涉及系统高权限操作，请说明是否需要无线调试 ADB / Root / 特定 Android 版本
+    validations:
+      required: false

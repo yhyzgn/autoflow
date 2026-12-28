@@ -108,6 +108,7 @@ jobs:
           python3 .github/scripts/generate_release_notes.py \
             --tag "${{ steps.meta.outputs.tag }}" \
             --repo "${{ github.repository }}" \
+            --version-code "${{ steps.meta.outputs.version_code }}" \
             --dist-dir dist \
             --output dist/RELEASE_NOTES.md \
             $PRERELEASE_FLAG

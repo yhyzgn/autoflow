@@ -4,10 +4,10 @@
 from __future__ import annotations
 
 import argparse
-import os
 import re
 import subprocess
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 CATEGORIES: list[tuple[str, str, str, tuple[str, ...]]] = [
@@ -21,6 +21,8 @@ CATEGORIES: list[tuple[str, str, str, tuple[str, ...]]] = [
 ]
 
 COMMIT_PREFIX_RE = re.compile(r"^([a-zA-Z]+)(?:\(([^)]+)\))?(!)?:\s*(.+)$")
+
+ABI_ORDER = ("arm64-v8a", "armeabi-v7a", "x86_64", "x86", "universal")
 
 ABI_DESCRIPTIONS: dict[str, tuple[str, str]] = {
     "arm64-v8a": ("主流 64 位 Android 手机/平板（推荐）", "Modern 64-bit ARM devices (recommended)"),
@@ -62,25 +64,24 @@ def load_commits(prev_tag: str) -> list[tuple[str, str]]:
     return commits
 
 
-def classify_commit(subject: str) -> tuple[str, str, str]:
+def classify_commit(subject: str) -> tuple[str, str, str, bool]:
     match = COMMIT_PREFIX_RE.match(subject)
     if not match:
-        return "other", "", subject
+        return "other", "", subject, False
     ctype = match.group(1).lower()
     scope = (match.group(2) or "").strip()
     breaking = bool(match.group(3))
     desc = match.group(4).strip()
-    if breaking:
-        desc = f"[BREAKING] {desc}"
     for key, _zh, _en, prefixes in CATEGORIES:
         if ctype in prefixes:
-            return key, scope, desc
-    return "other", scope, subject
+            return key, scope, desc, breaking
+    return "other", scope, subject, breaking
 
 
-def format_bullet(short_hash: str, scope: str, desc: str) -> str:
+def format_bullet(short_hash: str, scope: str, desc: str, breaking: bool) -> str:
     prefix = f"**{scope}**: " if scope else ""
-    return f"- {prefix}{desc} (`{short_hash}`)"
+    mark = "**[BREAKING]** " if breaking else ""
+    return f"- {mark}{prefix}{desc} (`{short_hash}`)"
 
 
 def format_size(size_bytes: int) -> str:
@@ -90,10 +91,16 @@ def format_size(size_bytes: int) -> str:
 
 def detect_abi_label(filename: str) -> str:
     low = filename.lower()
-    for abi in ("arm64-v8a", "armeabi-v7a", "x86_64", "x86", "universal"):
+    for abi in ABI_ORDER:
         if abi in low:
             return abi
     return "other"
+
+
+def abi_sort_key(path: Path) -> tuple[int, str]:
+    abi = detect_abi_label(path.name)
+    idx = ABI_ORDER.index(abi) if abi in ABI_ORDER else len(ABI_ORDER)
+    return (idx, path.name)
 
 
 def main() -> int:
@@ -104,18 +111,25 @@ def main() -> int:
     parser.add_argument("--output", required=True)
     parser.add_argument("--prerelease", action="store_true")
     parser.add_argument("--prev-tag", default="")
+    parser.add_argument("--version-code", default="")
     args = parser.parse_args()
 
     prev_tag = args.prev_tag.strip() or find_previous_tag(args.tag)
     commits = load_commits(prev_tag)
+    head_sha = git("rev-parse", "--short", "HEAD") or "unknown"
+    built_at = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
     grouped: dict[str, list[str]] = {key: [] for key, *_ in CATEGORIES}
+    breaking_items: list[str] = []
     for short_hash, subject in commits:
-        key, scope, desc = classify_commit(subject)
-        grouped[key].append(format_bullet(short_hash, scope, desc))
+        key, scope, desc, breaking = classify_commit(subject)
+        bullet = format_bullet(short_hash, scope, desc, breaking)
+        grouped[key].append(bullet)
+        if breaking:
+            breaking_items.append(bullet)
 
     dist_path = Path(args.dist_dir)
-    apks = sorted(p for p in dist_path.glob("*.apk") if p.is_file())
+    apks = sorted((p for p in dist_path.glob("*.apk") if p.is_file()), key=abi_sort_key)
 
     channel_zh = "预发布版（抢先版 / 开发版渠道）" if args.prerelease else "正式稳定版（稳定版渠道）"
     channel_en = "Pre-release (Pre-release / Dev channel)" if args.prerelease else "Stable Release (Stable channel)"
@@ -125,11 +139,34 @@ def main() -> int:
         "",
         f"> **发布渠道 / Channel**：{channel_zh} · {channel_en}",
         "",
+    ]
+
+    if breaking_items:
+        lines.extend([
+            "> **⚠️ 破坏性变更 / Breaking Changes**",
+            *[f"> {item}" for item in breaking_items],
+            "",
+        ])
+
+    curated_path = Path(".github") / "release-notes" / f"{args.tag}.md"
+    if curated_path.is_file():
+        curated = curated_path.read_text(encoding="utf-8").strip()
+        if curated:
+            lines.extend([
+                "---",
+                "",
+                "## 版本亮点 / Highlights",
+                "",
+                curated,
+                "",
+            ])
+
+    lines.extend([
         "---",
         "",
         "## 中文更新内容",
         "",
-    ]
+    ])
 
     if not commits:
         lines.append("- 维护性发布，无新增代码提交。")
@@ -180,13 +217,33 @@ def main() -> int:
         "| `SHA256SUMS.txt` | — | — | 全部 APK 的 SHA-256 汇总校验文件 / Combined SHA-256 checksums |",
         "| `*.apk.sha256` | — | — | 对应单个 APK 的 SHA-256 校验文件 / Per-APK SHA-256 sidecar |",
         "",
-        "校验命令 / Verify checksums:",
+        "### 校验命令 / Verify Checksums",
         "",
         "```sh",
+        "# Linux / macOS",
         "sha256sum -c SHA256SUMS.txt",
         "```",
         "",
-        "> **提示 / Note**：应用内更新会自动选择匹配当前设备 ABI 的安装包并校验 SHA-256。正式包与开发包（`dev.neo.autoflow.debug`）可双包并存。 / In-app updates automatically pick the matching ABI APK and verify SHA-256. Release (`dev.neo.autoflow`) and Debug (`dev.neo.autoflow.debug`) can be installed side by side.",
+        "```powershell",
+        "# Windows PowerShell",
+        "Get-FileHash .\\app-arm64-v8a-release.apk -Algorithm SHA256",
+        "```",
+        "",
+        "### 构建信息 / Build Metadata",
+        "",
+        "| 项目 / Field | 值 / Value |",
+        "| --- | --- |",
+        f"| Tag / Version | `{args.tag}`" + (f" (`versionCode {args.version_code}`)" if args.version_code else "") + " |",
+        "| Android 兼容性 | `minSdk 26` (Android 8.0) – `targetSdk 36` (Android 16) |",
+        f"| Commit | `{head_sha}` |",
+        f"| 构建时间 / Built At | `{built_at}` |",
+        "| 优化 / Optimization | R8 代码混淆与资源压缩 (`isMinifyEnabled` + `isShrinkResources`) |",
+        "",
+        "> **安装与更新提示 / Install & Update Notes**",
+        "> - 应用内自动更新会自动选择匹配当前设备 ABI 的安装包并校验 SHA-256。",
+        "> - 正式包（`dev.neo.autoflow`）与开发包（`dev.neo.autoflow.debug`）可同时安装在同一台设备上。",
+        "> - In-app updates automatically pick the matching ABI APK and verify SHA-256.",
+        "> - Release (`dev.neo.autoflow`) and Debug (`dev.neo.autoflow.debug`) can coexist on the same device.",
         "",
     ])
 
