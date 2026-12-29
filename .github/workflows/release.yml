@@ -39,13 +39,13 @@ jobs:
           git checkout --force FETCH_HEAD
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "21"
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v5
 
       - name: Resolve release metadata
         id: meta
@@ -126,7 +126,7 @@ jobs:
           cat dist/RELEASE_NOTES.md
 
       - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.meta.outputs.tag }}
           name: "默行 AutoFlow ${{ steps.meta.outputs.tag }}"
