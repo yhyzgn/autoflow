@@ -6,23 +6,31 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.CheckCircle
@@ -33,6 +41,7 @@ import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.InstallMobile
 import androidx.compose.material.icons.filled.Policy
+import androidx.compose.material.icons.filled.RocketLaunch
 import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material3.Button
@@ -40,6 +49,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -59,18 +69,27 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.neo.autoflow.BuildConfig
+import dev.neo.autoflow.core.AppReleaseInfo
 import dev.neo.autoflow.core.AppUpdateRules
 import dev.neo.autoflow.core.UpdateChannel
 import dev.neo.autoflow.runtime.AppUpdateManager
 import dev.neo.autoflow.runtime.Sha256Verification
 import dev.neo.autoflow.runtime.UpdatePhase
+import dev.neo.autoflow.runtime.UpdateSettingsState
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -212,12 +231,11 @@ internal fun UpdateSettingsCard(
                             StatusPill(phase.release.effectiveChannel.label, PillTone.ACCENT)
                         }
                         if (phase.release.changelog.isNotBlank()) {
-                            Text(
-                                phase.release.changelog,
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 8,
-                                overflow = TextOverflow.Ellipsis,
+                            MarkdownText(
+                                markdown = phase.release.changelog,
+                                compact = true,
+                                maxBlocks = 6,
+                                onOpenUrl = { url -> openSettings(Intent(Intent.ACTION_VIEW, Uri.parse(url))) },
                             )
                         }
                         phase.asset?.let { apk ->
@@ -518,6 +536,103 @@ internal fun AboutSettingsCard(
     }
 }
 
+private fun UpdateSettingsState.activeRelease(): AppReleaseInfo? = when (val phase = phase) {
+    is UpdatePhase.Available -> phase.release
+    is UpdatePhase.Downloading -> phase.release
+    is UpdatePhase.ReadyToInstall -> phase.release
+    else -> null
+}
+
+@Composable
+internal fun UpdatePromptDialog(
+    permissionRevision: Int,
+    openSettings: (Intent) -> Unit,
+    onMessage: (String) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val context = LocalContext.current
+    val state by AppUpdateManager.state.collectAsStateWithLifecycle()
+    val canInstall = remember(context, permissionRevision) { AppUpdateManager.canRequestPackageInstalls(context) }
+    val release = state.activeRelease()
+    if (release == null) {
+        LaunchedEffect(Unit) { onDismiss() }
+        return
+    }
+    var visible by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { visible = true }
+    val scale by animateFloatAsState(
+        targetValue = if (visible) 1f else 0.90f,
+        animationSpec = AutoFlowMotion.PlayfulSpring,
+        label = "update-dialog-scale",
+    )
+    val alpha by animateFloatAsState(
+        targetValue = if (visible) 1f else 0f,
+        animationSpec = AutoFlowMotion.ListFadeSpring,
+        label = "update-dialog-alpha",
+    )
+    val dismissSafely = {
+        if (state.phase !is UpdatePhase.Downloading) {
+            AppUpdateManager.dismissPromptForSession(release.tagName)
+        }
+        onDismiss()
+    }
+    Dialog(
+        onDismissRequest = dismissSafely,
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+    ) {
+        Surface(
+            shape = RoundedCornerShape(28.dp),
+            color = MaterialTheme.colorScheme.surface,
+            tonalElevation = 6.dp,
+            shadowElevation = 18.dp,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)),
+            modifier = Modifier
+                .padding(horizontal = 20.dp, vertical = 24.dp)
+                .widthIn(max = 440.dp)
+                .heightIn(max = 660.dp)
+                .fillMaxWidth()
+                .graphicsLayer {
+                    scaleX = scale
+                    scaleY = scale
+                    this.alpha = alpha
+                },
+        ) {
+            Column(Modifier.fillMaxWidth()) {
+                UpdateReleaseHeroHeader(
+                    release = release,
+                    isReadyToInstall = state.phase is UpdatePhase.ReadyToInstall,
+                    onClose = dismissSafely,
+                )
+                Column(
+                    modifier = Modifier
+                        .weight(1f, fill = false)
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = 18.dp, vertical = 14.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    UpdateReleaseMetaPills(release = release, phase = state.phase)
+                    UpdateReleaseNotesCard(release = release, openSettings = openSettings)
+                    if (BuildConfig.DEBUG) {
+                        UpdateDebugNotice(context.packageName)
+                    }
+                }
+                AutoFlowDivider()
+                UpdateReleaseActionDock(
+                    context = context,
+                    release = release,
+                    phase = state.phase,
+                    canInstall = canInstall,
+                    dismissForSessionOnLater = true,
+                    openSettings = openSettings,
+                    onMessage = onMessage,
+                    onDismiss = onDismiss,
+                    modifier = Modifier.padding(horizontal = 18.dp, vertical = 14.dp),
+                )
+            }
+        }
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun UpdateReleaseBottomSheet(
@@ -530,221 +645,384 @@ internal fun UpdateReleaseBottomSheet(
     val state by AppUpdateManager.state.collectAsStateWithLifecycle()
     val canInstall = remember(context, permissionRevision) { AppUpdateManager.canRequestPackageInstalls(context) }
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val release = when (val phase = state.phase) {
-        is UpdatePhase.Available -> phase.release
-        is UpdatePhase.Downloading -> phase.release
-        is UpdatePhase.ReadyToInstall -> phase.release
-        else -> null
-    }
+    val release = state.activeRelease()
     if (release == null) {
         LaunchedEffect(Unit) { onDismiss() }
         return
-    }
-    val publishedDate = remember(release.publishedAt) {
-        runCatching {
-            Instant.parse(release.publishedAt).atZone(ZoneId.systemDefault()).format(updateTimeFormatter)
-        }.getOrElse { release.publishedAt.take(10) }
-    }
-    val cleanChangelog = remember(release.changelog) {
-        formatReleaseNotes(release.changelog)
     }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = MaterialTheme.colorScheme.background,
+        dragHandle = null,
+        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+        containerColor = MaterialTheme.colorScheme.surface,
     ) {
         Column(
-            Modifier
+            modifier = Modifier
                 .fillMaxWidth()
-                .navigationBarsPadding()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp)
-                .padding(bottom = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+                .heightIn(max = 680.dp)
+                .navigationBarsPadding(),
         ) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                IconBadge(
-                    icon = Icons.Default.SystemUpdate,
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                    size = 44.dp,
-                    iconSize = 22.dp,
-                )
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    Text(
-                        if (state.phase is UpdatePhase.ReadyToInstall) "更新已就绪" else "发现新版本",
-                        style = MaterialTheme.typography.titleLarge,
-                    )
-                    Text(
-                        "v${BuildConfig.VERSION_NAME} → ${release.tagName}",
-                        style = MaterialTheme.typography.bodySmall,
-                        fontFamily = FontFamily.Monospace,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
+            UpdateReleaseHeroHeader(
+                release = release,
+                isReadyToInstall = state.phase is UpdatePhase.ReadyToInstall,
+                onClose = onDismiss,
+            )
+            Column(
+                modifier = Modifier
+                    .weight(1f, fill = false)
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 18.dp, vertical = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                UpdateReleaseMetaPills(release = release, phase = state.phase)
+                UpdateReleaseNotesCard(release = release, openSettings = openSettings)
+                if (BuildConfig.DEBUG) {
+                    UpdateDebugNotice(context.packageName)
                 }
-                IconButton(onClick = onDismiss) { Icon(Icons.Default.Close, "关闭更新提示") }
             }
+            AutoFlowDivider()
+            UpdateReleaseActionDock(
+                context = context,
+                release = release,
+                phase = state.phase,
+                canInstall = canInstall,
+                dismissForSessionOnLater = false,
+                openSettings = openSettings,
+                onMessage = onMessage,
+                onDismiss = onDismiss,
+                modifier = Modifier.padding(horizontal = 18.dp, vertical = 14.dp),
+            )
+        }
+    }
+}
 
-            ChipFlowRow(horizontalSpacing = 6.dp, verticalSpacing = 6.dp) {
-                StatusPill(release.effectiveChannel.label, PillTone.ACCENT, showDot = true)
-                if (publishedDate.isNotBlank()) StatusPill("发布于 $publishedDate", PillTone.NEUTRAL)
-                when (val phase = state.phase) {
-                    is UpdatePhase.Available -> {
-                        phase.asset?.let { StatusPill(AppUpdateRules.formatBytes(it.sizeBytes), PillTone.NEUTRAL) }
-                        if (phase.expectedSha256 != null) StatusPill("SHA-256 校验", PillTone.POSITIVE)
-                    }
-                    is UpdatePhase.ReadyToInstall -> {
-                        StatusPill(AppUpdateRules.formatBytes(phase.asset.sizeBytes), PillTone.NEUTRAL)
-                        StatusPill(
-                            if (phase.verification == Sha256Verification.VERIFIED) "SHA-256 已校验" else "未提供校验和",
-                            if (phase.verification == Sha256Verification.VERIFIED) PillTone.POSITIVE else PillTone.NEUTRAL,
+@Composable
+private fun UpdateReleaseHeroHeader(
+    release: AppReleaseInfo,
+    isReadyToInstall: Boolean,
+    onClose: () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    val gradientColors = if (isReadyToInstall) {
+        listOf(colors.tertiaryContainer, colors.primaryContainer.copy(alpha = 0.72f))
+    } else {
+        listOf(colors.primaryContainer, colors.tertiaryContainer.copy(alpha = 0.65f))
+    }
+    val bubbleTint = if (isReadyToInstall) colors.tertiary else colors.primary
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Brush.linearGradient(colors = gradientColors)),
+    ) {
+        Canvas(modifier = Modifier.matchParentSize()) {
+            drawCircle(
+                color = bubbleTint.copy(alpha = 0.12f),
+                radius = size.height * 0.85f,
+                center = Offset(size.width * 0.94f, size.height * 0.15f),
+            )
+            drawCircle(
+                color = Color.White.copy(alpha = 0.16f),
+                radius = size.height * 0.42f,
+                center = Offset(size.width * 0.76f, size.height * 0.95f),
+            )
+            drawCircle(
+                color = bubbleTint.copy(alpha = 0.08f),
+                radius = size.height * 0.35f,
+                center = Offset(size.width * 0.10f, size.height * 0.05f),
+            )
+        }
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 12.dp, top = 16.dp, bottom = 18.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.Top,
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = colors.surface.copy(alpha = 0.88f),
+                    shadowElevation = 2.dp,
+                    modifier = Modifier.size(50.dp),
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(
+                            imageVector = if (isReadyToInstall) Icons.Default.VerifiedUser else Icons.Default.RocketLaunch,
+                            contentDescription = null,
+                            tint = bubbleTint,
+                            modifier = Modifier.size(26.dp),
                         )
                     }
-                    else -> Unit
+                }
+                IconButton(
+                    onClick = onClose,
+                    colors = IconButtonDefaults.iconButtonColors(
+                        containerColor = colors.surface.copy(alpha = 0.55f),
+                        contentColor = colors.onSurface,
+                    ),
+                ) {
+                    Icon(Icons.Default.Close, contentDescription = "关闭更新提示")
                 }
             }
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    text = if (isReadyToInstall) "新版本已就绪" else "发现新版本",
+                    style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                    color = colors.onPrimaryContainer,
+                )
+                Surface(
+                    shape = CircleShape,
+                    color = colors.surface.copy(alpha = 0.78f),
+                    border = BorderStroke(0.75.dp, bubbleTint.copy(alpha = 0.25f)),
+                ) {
+                    Row(
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Text(
+                            text = "v${BuildConfig.VERSION_NAME}",
+                            style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
+                            color = colors.onSurfaceVariant,
+                        )
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                            contentDescription = null,
+                            tint = bubbleTint,
+                            modifier = Modifier.size(14.dp),
+                        )
+                        Text(
+                            text = release.tagName,
+                            style = MaterialTheme.typography.labelMedium.copy(
+                                fontFamily = FontFamily.Monospace,
+                                fontWeight = FontWeight.Bold,
+                            ),
+                            color = bubbleTint,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
 
-            Surface(
-                shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.surfaceContainerLow,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
-                modifier = Modifier.fillMaxWidth(),
-            ) {
-                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text("更新内容", style = MaterialTheme.typography.titleSmall)
+@Composable
+private fun UpdateReleaseMetaPills(release: AppReleaseInfo, phase: UpdatePhase) {
+    val publishedDate = remember(release.publishedAt) {
+        runCatching {
+            Instant.parse(release.publishedAt).atZone(ZoneId.systemDefault()).format(updateTimeFormatter)
+        }.getOrElse { release.publishedAt.take(10) }
+    }
+    ChipFlowRow(horizontalSpacing = 6.dp, verticalSpacing = 6.dp) {
+        StatusPill(release.effectiveChannel.label, PillTone.ACCENT, showDot = true)
+        if (publishedDate.isNotBlank()) StatusPill("发布于 $publishedDate", PillTone.NEUTRAL)
+        when (phase) {
+            is UpdatePhase.Available -> {
+                phase.asset?.let { StatusPill(AppUpdateRules.formatBytes(it.sizeBytes), PillTone.NEUTRAL) }
+                if (phase.expectedSha256 != null) StatusPill("SHA-256 校验", PillTone.POSITIVE)
+            }
+            is UpdatePhase.ReadyToInstall -> {
+                StatusPill(AppUpdateRules.formatBytes(phase.asset.sizeBytes), PillTone.NEUTRAL)
+                StatusPill(
+                    if (phase.verification == Sha256Verification.VERIFIED) "SHA-256 已校验" else "未提供校验和",
+                    if (phase.verification == Sha256Verification.VERIFIED) PillTone.POSITIVE else PillTone.NEUTRAL,
+                )
+            }
+            else -> Unit
+        }
+    }
+}
+
+@Composable
+private fun UpdateReleaseNotesCard(
+    release: AppReleaseInfo,
+    openSettings: (Intent) -> Unit,
+) {
+    Surface(
+        shape = MaterialTheme.shapes.large,
+        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        border = BorderStroke(0.75.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = "更新内容",
+                style = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold),
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            if (release.changelog.isBlank()) {
+                Text(
+                    "此版本未附带更新说明，可前往 GitHub 发布页查看完整提交记录。",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            } else {
+                MarkdownText(
+                    markdown = release.changelog,
+                    compact = false,
+                    onOpenUrl = { url -> openSettings(Intent(Intent.ACTION_VIEW, Uri.parse(url))) },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun UpdateDebugNotice(packageName: String) {
+    Surface(
+        shape = MaterialTheme.shapes.small,
+        color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Text(
+            "当前运行的是开发版（$packageName），安装正式 Release 包时系统会作为独立应用并存。",
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSecondaryContainer,
+        )
+    }
+}
+
+@Composable
+private fun UpdateReleaseActionDock(
+    context: Context,
+    release: AppReleaseInfo,
+    phase: UpdatePhase,
+    canInstall: Boolean,
+    dismissForSessionOnLater: Boolean,
+    openSettings: (Intent) -> Unit,
+    onMessage: (String) -> Unit,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        when (phase) {
+            is UpdatePhase.Downloading -> {
+                val progress = if (phase.totalBytes > 0L) (phase.downloadedBytes.toFloat() / phase.totalBytes.toFloat()).coerceIn(0f, 1f) else -1f
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        cleanChangelog.ifBlank { "此版本未附带更新说明，可前往 GitHub 发布页查看完整提交记录。" },
+                        "正在下载 ${phase.asset.name}",
+                        style = MaterialTheme.typography.bodySmall,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
+                    Text(
+                        if (progress >= 0f) "${(progress * 100).toInt()}%" else AppUpdateRules.formatBytes(phase.downloadedBytes),
+                        style = MaterialTheme.typography.labelSmall.copy(fontFamily = FontFamily.Monospace),
+                    )
+                }
+                if (progress >= 0f) {
+                    LinearProgressIndicator(
+                        progress = { progress },
+                        modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)),
+                    )
+                } else {
+                    LinearProgressIndicator(
+                        modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)),
+                    )
+                }
+                Text(
+                    "关闭此窗口不会中断下载，完成后可在“设置 → 应用更新”中安装。",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    OutlinedButton(
+                        onClick = { AppUpdateManager.cancelDownload() },
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.weight(1f).sizeIn(minHeight = 46.dp),
+                    ) {
+                        Text("取消下载")
+                    }
+                    Button(
+                        onClick = onDismiss,
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.weight(1f).sizeIn(minHeight = 46.dp),
+                    ) {
+                        Text("后台下载")
+                    }
+                }
+            }
+            is UpdatePhase.ReadyToInstall -> {
+                if (!canInstall) {
+                    Text(
+                        "需要允许本应用“安装未知应用”权限后，才能拉起系统安装器完成更新。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    Button(
+                        onClick = { openSettings(AppUpdateManager.buildInstallPermissionIntent(context)) },
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp),
+                    ) {
+                        Text("去授权安装")
+                    }
+                } else {
+                    Button(
+                        onClick = {
+                            AppUpdateManager.launchInstaller(context, phase.filePath)
+                                .onFailure { onMessage(it.message ?: "无法拉起系统安装器") }
+                        },
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp),
+                    ) {
+                        Icon(Icons.Default.InstallMobile, null, Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text("立即安装")
+                    }
                 }
-            }
-
-            if (BuildConfig.DEBUG) {
-                Surface(
-                    shape = MaterialTheme.shapes.small,
-                    color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.45f),
-                    modifier = Modifier.fillMaxWidth(),
+                TextButton(
+                    onClick = {
+                        if (dismissForSessionOnLater) AppUpdateManager.dismissPromptForSession(release.tagName)
+                        onDismiss()
+                    },
+                    modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 42.dp),
                 ) {
-                    Text(
-                        "当前运行的是开发版（${context.packageName}），安装正式 Release 包时系统会作为独立应用并存。",
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer,
-                    )
+                    Text("稍后再说")
                 }
             }
-
-            when (val phase = state.phase) {
-                is UpdatePhase.Downloading -> {
-                    val progress = if (phase.totalBytes > 0L) (phase.downloadedBytes.toFloat() / phase.totalBytes.toFloat()).coerceIn(0f, 1f) else -1f
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                            Text("正在下载 ${phase.asset.name}", style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-                            Text(
-                                if (progress >= 0f) "${(progress * 100).toInt()}%" else AppUpdateRules.formatBytes(phase.downloadedBytes),
-                                style = MaterialTheme.typography.labelSmall,
-                                fontFamily = FontFamily.Monospace,
-                            )
-                        }
-                        if (progress >= 0f) {
-                            LinearProgressIndicator(
-                                progress = { progress },
-                                modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)),
-                            )
-                        } else {
-                            LinearProgressIndicator(
-                                modifier = Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)),
-                            )
-                        }
-                        Text(
-                            "关闭此面板不会中断下载；完成后可随时在“设置 → 应用更新”中安装。",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        ActionFlowRow {
-                            OutlinedButton(onClick = { AppUpdateManager.cancelDownload() }, modifier = Modifier.sizeIn(minHeight = 48.dp)) {
-                                Text("取消下载")
-                            }
-                            TextButton(onClick = onDismiss, modifier = Modifier.sizeIn(minHeight = 48.dp)) {
-                                Text("后台下载")
-                            }
-                        }
+            is UpdatePhase.Available -> {
+                phase.asset?.let { apk ->
+                    Button(
+                        onClick = { AppUpdateManager.startDownload(context, phase.release, apk, phase.expectedSha256) },
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp),
+                    ) {
+                        Icon(Icons.Default.Download, null, Modifier.size(18.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text("立即下载并安装")
                     }
                 }
-                is UpdatePhase.ReadyToInstall -> {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        if (!canInstall) {
-                            Text(
-                                "需要允许本应用“安装未知应用”权限后，才能拉起系统安装器完成更新。",
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        ActionFlowRow {
-                            if (!canInstall) {
-                                Button(
-                                    onClick = { openSettings(AppUpdateManager.buildInstallPermissionIntent(context)) },
-                                    modifier = Modifier.sizeIn(minHeight = 48.dp),
-                                ) {
-                                    Text("去授权安装")
-                                }
-                            } else {
-                                Button(
-                                    onClick = {
-                                        AppUpdateManager.launchInstaller(context, phase.filePath)
-                                            .onFailure { onMessage(it.message ?: "无法拉起系统安装器") }
-                                    },
-                                    modifier = Modifier.sizeIn(minHeight = 48.dp),
-                                ) {
-                                    Icon(Icons.Default.InstallMobile, null, Modifier.size(18.dp))
-                                    Spacer(Modifier.width(6.dp))
-                                    Text("立即安装")
-                                }
-                            }
-                            TextButton(
-                                onClick = {
-                                    AppUpdateManager.dismissPromptForSession(release.tagName)
-                                    onDismiss()
-                                },
-                                modifier = Modifier.sizeIn(minHeight = 48.dp),
-                            ) {
-                                Text("稍后")
-                            }
-                        }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    TextButton(
+                        onClick = {
+                            if (dismissForSessionOnLater) AppUpdateManager.dismissPromptForSession(release.tagName)
+                            onDismiss()
+                        },
+                        modifier = Modifier.sizeIn(minHeight = 42.dp),
+                    ) {
+                        Text("稍后提醒")
                     }
-                }
-                is UpdatePhase.Available -> {
-                    ActionFlowRow {
-                        phase.asset?.let { apk ->
-                            Button(
-                                onClick = { AppUpdateManager.startDownload(context, phase.release, apk, phase.expectedSha256) },
-                                modifier = Modifier.sizeIn(minHeight = 48.dp),
-                            ) {
-                                Icon(Icons.Default.Download, null, Modifier.size(18.dp))
-                                Spacer(Modifier.width(6.dp))
-                                Text("下载并安装")
-                            }
-                        }
+                    Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                         if (release.htmlUrl.startsWith("https://")) {
-                            OutlinedButton(
+                            TextButton(
                                 onClick = { openSettings(Intent(Intent.ACTION_VIEW, Uri.parse(release.htmlUrl))) },
-                                modifier = Modifier.sizeIn(minHeight = 48.dp),
+                                modifier = Modifier.sizeIn(minHeight = 42.dp),
                             ) {
-                                Icon(Icons.AutoMirrored.Filled.OpenInNew, null, Modifier.size(16.dp))
-                                Spacer(Modifier.width(4.dp))
                                 Text("发布页")
                             }
-                        }
-                        TextButton(
-                            onClick = {
-                                AppUpdateManager.dismissPromptForSession(release.tagName)
-                                onDismiss()
-                            },
-                            modifier = Modifier.sizeIn(minHeight = 48.dp),
-                        ) {
-                            Text("稍后")
                         }
                         TextButton(
                             onClick = {
@@ -752,33 +1030,17 @@ internal fun UpdateReleaseBottomSheet(
                                 onMessage("已忽略 ${release.tagName}（仍可在设置中手动检查）")
                                 onDismiss()
                             },
-                            modifier = Modifier.sizeIn(minHeight = 48.dp),
+                            modifier = Modifier.sizeIn(minHeight = 42.dp),
                         ) {
-                            Text("忽略此版本")
+                            Text("忽略版本")
                         }
                     }
                 }
-                else -> Unit
             }
+            else -> Unit
         }
     }
 }
-
-private fun formatReleaseNotes(raw: String): String =
-    raw.lineSequence()
-        .map { line ->
-            val trimmed = line.trim()
-            when {
-                trimmed.startsWith("### ") -> trimmed.removePrefix("### ")
-                trimmed.startsWith("## ") -> trimmed.removePrefix("## ")
-                trimmed.startsWith("# ") -> trimmed.removePrefix("# ")
-                trimmed.startsWith("- ") -> "• ${trimmed.removePrefix("- ")}"
-                trimmed.startsWith("* ") -> "• ${trimmed.removePrefix("* ")}"
-                else -> trimmed
-            }
-        }
-        .joinToString("\n")
-        .trim()
 
 private data class LicenseEntry(val name: String, val version: String, val license: String, val purpose: String)
 

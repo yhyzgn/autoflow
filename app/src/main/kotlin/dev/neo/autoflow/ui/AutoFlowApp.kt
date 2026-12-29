@@ -120,10 +120,7 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -184,7 +181,7 @@ private fun AutoFlowAppContent(vm: AutoFlowViewModel, appearance: AppearanceSett
     var discardDialog by rememberSaveable { mutableStateOf(false) }
     var importDialog by rememberSaveable { mutableStateOf(false) }
     var exportSheet by rememberSaveable { mutableStateOf(false) }
-    var updateSheetOpen by rememberSaveable { mutableStateOf(false) }
+    var updatePromptOpen by rememberSaveable { mutableStateOf(false) }
     var promptedUpdateTag by rememberSaveable { mutableStateOf<String?>(null) }
     var subPageName by rememberSaveable { mutableStateOf(SettingsSubPage.NONE.name) }
     var logFilterAutomationId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -217,16 +214,7 @@ private fun AutoFlowAppContent(vm: AutoFlowViewModel, appearance: AppearanceSett
         if (editor != null || subPage != SettingsSubPage.NONE || promptedUpdateTag == tag) return@LaunchedEffect
         if (tab == Tab.SETTINGS.name) return@LaunchedEffect
         promptedUpdateTag = tag
-        val result = snackbar.showSnackbar(
-            message = "发现新版本 $tag",
-            actionLabel = "查看更新",
-            withDismissAction = true,
-            duration = SnackbarDuration.Long,
-        )
-        when (result) {
-            SnackbarResult.ActionPerformed -> updateSheetOpen = true
-            SnackbarResult.Dismissed -> AppUpdateManager.dismissPromptForSession(tag)
-        }
+        updatePromptOpen = true
     }
     DisposableEffect(rootView, keepScreenOn) {
         rootView.keepScreenOn = keepScreenOn
@@ -332,10 +320,7 @@ private fun AutoFlowAppContent(vm: AutoFlowViewModel, appearance: AppearanceSett
                     containerColor = MaterialTheme.colorScheme.background,
                     snackbarHost = {
                         if (session == null) {
-                            SnackbarHost(
-                                hostState = snackbar,
-                                modifier = Modifier.padding(bottom = if (selectedTab == Tab.AUTOMATIONS) 80.dp else 0.dp),
-                            )
+                            AutoFlowSnackbarHost(hostState = snackbar)
                         }
                     },
                     bottomBar = {
@@ -532,8 +517,8 @@ private fun AutoFlowAppContent(vm: AutoFlowViewModel, appearance: AppearanceSett
     xmlReport?.let { report ->
         WorkflowXmlDiagnosticSheet(report = report, onDismiss = vm::clearXmlImportReport)
     }
-    if (updateSheetOpen) {
-        UpdateReleaseBottomSheet(
+    if (updatePromptOpen) {
+        UpdatePromptDialog(
             permissionRevision = permissionRevision,
             openSettings = { intent ->
                 try {
@@ -545,7 +530,7 @@ private fun AutoFlowAppContent(vm: AutoFlowViewModel, appearance: AppearanceSett
                 }
             },
             onMessage = vm::report,
-            onDismiss = { updateSheetOpen = false },
+            onDismiss = { updatePromptOpen = false },
         )
     }
 }
