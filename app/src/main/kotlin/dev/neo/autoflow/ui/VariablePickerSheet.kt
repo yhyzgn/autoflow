@@ -234,31 +234,26 @@ internal fun VariablePickerSheet(
                 .padding(horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(
-                        when (mode) {
-                            VariablePickerMode.INSERT_TOKEN -> "插入变量引用"
-                            VariablePickerMode.PICK_NAME -> "选择变量"
-                            VariablePickerMode.BROWSE -> "当前可用变量（${candidates.size}）"
-                        },
-                        style = MaterialTheme.typography.titleLarge,
-                    )
-                    Text(
-                        when (mode) {
-                            VariablePickerMode.INSERT_TOKEN -> "点选任意变量自动插入 \${变量名} 占位符"
-                            VariablePickerMode.PICK_NAME -> "点选变量自动填入变量名，避免手打拼写错误"
-                            VariablePickerMode.BROWSE -> "点选任意变量即可复制 \${变量名}；也可在输入框右侧图标直接插入"
-                        },
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    if (copiedToken != null) {
-                        StatusPill("已复制 $copiedToken", PillTone.POSITIVE)
-                    }
-                }
-                IconButton(onClick = onDismiss, modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)) {
-                    Icon(Icons.Default.Close, "关闭变量面板")
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    when (mode) {
+                        VariablePickerMode.INSERT_TOKEN -> "插入变量引用"
+                        VariablePickerMode.PICK_NAME -> "选择变量"
+                        VariablePickerMode.BROWSE -> "当前可用变量（${candidates.size}）"
+                    },
+                    style = MaterialTheme.typography.titleLarge,
+                )
+                Text(
+                    when (mode) {
+                        VariablePickerMode.INSERT_TOKEN -> "点选任意变量自动插入 \${变量名} 占位符"
+                        VariablePickerMode.PICK_NAME -> "点选变量自动填入变量名，避免手打拼写错误"
+                        VariablePickerMode.BROWSE -> "点选任意变量即可复制 \${变量名}；也可在输入框右侧图标直接插入"
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                if (copiedToken != null) {
+                    StatusPill("已复制 $copiedToken", PillTone.POSITIVE)
                 }
             }
             OutlinedTextField(

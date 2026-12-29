@@ -296,18 +296,13 @@ internal fun ActionLibraryDialog(
                 .padding(horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text("动作库（共 $totalCount 类）", style = MaterialTheme.typography.titleLarge)
-                    Text(
-                        if (query.isBlank() && selectedCategory == "全部") "已按场景划分为 ${actionCatalogCategories.size} 大分类，可点选分类或直接搜索" else "当前筛选命中 $matchedCount 项动作",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                IconButton(onClick = onDismiss, modifier = Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)) {
-                    Icon(Icons.Default.Close, "关闭动作库")
-                }
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text("动作库（共 $totalCount 类）", style = MaterialTheme.typography.titleLarge)
+                Text(
+                    if (query.isBlank() && selectedCategory == "全部") "已按场景划分为 ${actionCatalogCategories.size} 大分类，可点选分类或直接搜索" else "当前筛选命中 $matchedCount 项动作",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
             val focusManager = LocalFocusManager.current
             OutlinedTextField(

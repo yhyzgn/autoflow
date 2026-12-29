@@ -3,6 +3,7 @@ package dev.neo.autoflow.ui
 import android.content.Context
 import android.os.Build
 import android.provider.Settings
+import android.view.KeyEvent
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
 import androidx.compose.ui.geometry.Offset
@@ -27,6 +28,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import dev.neo.autoflow.MainActivity
 import dev.neo.autoflow.R
 import dev.neo.autoflow.core.Action
@@ -85,7 +87,7 @@ class UxPolishUiTest {
         compose.onNodeWithTag("editor-list").performScrollToNode(hasText("变量"))
         compose.onNodeWithText("变量").performClick()
         compose.onNodeWithText("当前可用变量", substring = true).assertIsDisplayed()
-        compose.onNodeWithContentDescription("关闭变量面板").performClick()
+        pressBackKey()
 
         compose.onNodeWithContentDescription("返回，未保存时确认放弃").performClick()
         compose.onNodeWithText("放弃修改").performClick()
@@ -356,7 +358,7 @@ class UxPolishUiTest {
         compose.onNodeWithText("6 位配对码").assertIsDisplayed()
         compose.onNodeWithText("直连 TCP 端口").performClick()
         compose.onNodeWithText("连接端口（如 5555 或无线调试端口）").assertIsDisplayed()
-        compose.onNodeWithContentDescription("关闭无线调试面板").performClick()
+        pressBackKey()
     }
 
     @Test fun updateAndAboutSettingsSectionWork() {
@@ -374,7 +376,7 @@ class UxPolishUiTest {
         compose.onNodeWithText("开源许可说明").performScrollTo().performClick()
         compose.waitUntil(5_000) { compose.onAllNodesWithText("libadb-android").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText("libadb-android").assertIsDisplayed()
-        compose.onNodeWithContentDescription("关闭许可说明").performClick()
+        pressBackKey()
         compose.waitUntil(5_000) { compose.onAllNodesWithText("libadb-android").fetchSemanticsNodes().isEmpty() }
 
         compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("复制诊断信息"))
@@ -415,5 +417,9 @@ class UxPolishUiTest {
         } finally {
             runBlocking { runCatching { graph.delete(taskId) } }
         }
+    }
+
+    private fun pressBackKey() {
+        InstrumentationRegistry.getInstrumentation().sendKeyDownUpSync(KeyEvent.KEYCODE_BACK)
     }
 }
