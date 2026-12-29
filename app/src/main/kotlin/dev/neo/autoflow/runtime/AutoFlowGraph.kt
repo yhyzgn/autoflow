@@ -330,14 +330,21 @@ class AutoFlowGraph internal constructor(context: Context, beforeFinishWrite: ()
     private fun syncPowerMonitor(restart: Boolean = false): String? {
         return try {
             val intent = Intent(context, PowerMonitorService::class.java)
-            if (!needsPowerMonitor()) {
+            val needsEvents = needsPowerMonitor()
+            val keepResident = PowerMonitorService.isResidentEnabled(context)
+            val canNotify = PowerMonitorService.notificationsVisible(context)
+            if (!needsEvents) {
                 mutablePowerMonitorStatus.value = PowerMonitorStatus.NOT_REQUIRED
-                if (!powerMonitorPendingStart) context.stopService(intent)
+                if (keepResident && canNotify) {
+                    context.startForegroundService(intent)
+                } else if (!powerMonitorPendingStart) {
+                    context.stopService(intent)
+                }
                 null
-            } else if (!PowerMonitorService.notificationsVisible(context)) {
+            } else if (!canNotify) {
                 mutablePowerMonitorStatus.value = PowerMonitorStatus.BLOCKED
                 if (!powerMonitorPendingStart) context.stopService(intent)
-                "设备事件监听未运行，请允许通知并开启设备事件监听通知通道"
+                "设备事件监听未运行，请允许通知并开启通知权限与后台守护通道"
             } else if (!restart && (powerMonitorPendingStart || mutablePowerMonitorStatus.value in setOf(PowerMonitorStatus.ACTIVE, PowerMonitorStatus.STARTING))) {
                 if (mutablePowerMonitorStatus.value != PowerMonitorStatus.ACTIVE) {
                     mutablePowerMonitorStatus.value = PowerMonitorStatus.STARTING
@@ -362,7 +369,10 @@ class AutoFlowGraph internal constructor(context: Context, beforeFinishWrite: ()
 
     internal suspend fun activatePowerMonitor(register: suspend () -> Unit): Boolean = access {
         powerMonitorPendingStart = false
-        if (!needsPowerMonitor()) return@access false
+        if (!needsPowerMonitor()) {
+            mutablePowerMonitorStatus.value = PowerMonitorStatus.NOT_REQUIRED
+            return@access false
+        }
         register()
         mutablePowerMonitorStatus.value = PowerMonitorStatus.ACTIVE
         true

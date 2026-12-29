@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -31,7 +30,6 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.InstallMobile
 import androidx.compose.material.icons.filled.Policy
@@ -46,7 +44,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -96,7 +93,6 @@ internal fun UpdateSettingsCard(
     LaunchedEffect(context, permissionRevision) { AppUpdateManager.ensureLoaded(context) }
     val state by AppUpdateManager.state.collectAsStateWithLifecycle()
     val canInstall = remember(context, permissionRevision) { AppUpdateManager.canRequestPackageInstalls(context) }
-    var repoSheetOpen by rememberSaveable { mutableStateOf(false) }
     var releaseSheetOpen by rememberSaveable { mutableStateOf(false) }
 
     val (statusLabel, statusTone) = when (state.phase) {
@@ -175,39 +171,6 @@ internal fun UpdateSettingsCard(
                 )
             }
             Switch(state.autoCheckEnabled, onCheckedChange = null, enabled = !busy)
-        }
-
-        Surface(
-            shape = MaterialTheme.shapes.small,
-            color = MaterialTheme.colorScheme.surfaceContainerLow,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            Row(
-                Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text("GitHub 发布源", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Text(
-                        state.repoSlug.ifBlank { "未配置（CI 自动注入或手动填写 owner/repo）" },
-                        style = MaterialTheme.typography.bodySmall,
-                        fontFamily = if (state.repoSlug.isNotBlank()) FontFamily.Monospace else FontFamily.Default,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                OutlinedButton(
-                    onClick = { repoSheetOpen = true },
-                    enabled = !busy && state.phase !is UpdatePhase.Downloading,
-                    modifier = Modifier.sizeIn(minHeight = 40.dp),
-                ) {
-                    Icon(Icons.Default.Edit, null, Modifier.size(16.dp))
-                    Spacer(Modifier.width(4.dp))
-                    Text("配置")
-                }
-            }
         }
 
         if (BuildConfig.DEBUG) {
@@ -437,22 +400,6 @@ internal fun UpdateSettingsCard(
             openSettings = openSettings,
             onMessage = onMessage,
             onDismiss = { releaseSheetOpen = false },
-        )
-    }
-
-    if (repoSheetOpen) {
-        RepoConfigBottomSheet(
-            currentSlug = state.repoSlug,
-            defaultSlug = BuildConfig.GITHUB_REPO,
-            onDismiss = { repoSheetOpen = false },
-            onSave = { next ->
-                AppUpdateManager.setCustomRepo(context, next)
-                    .onSuccess {
-                        repoSheetOpen = false
-                        onMessage(if (it.isBlank()) "已清除自定义仓库源" else "已更新发布源：$it")
-                    }
-                    .onFailure { onMessage(it.message ?: "仓库格式无效") }
-            },
         )
     }
 }
@@ -832,81 +779,6 @@ private fun formatReleaseNotes(raw: String): String =
         }
         .joinToString("\n")
         .trim()
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun RepoConfigBottomSheet(
-    currentSlug: String,
-    defaultSlug: String,
-    onDismiss: () -> Unit,
-    onSave: (String) -> Unit,
-) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var text by rememberSaveable { mutableStateOf(currentSlug) }
-    val preview = AppUpdateRules.validateRepoSlug(text)
-    val invalid = text.isNotBlank() && preview == null
-
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        containerColor = MaterialTheme.colorScheme.background,
-    ) {
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .navigationBarsPadding()
-                .imePadding()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 20.dp)
-                .padding(bottom = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text("配置 GitHub 发布源", style = MaterialTheme.typography.titleLarge)
-                    Text("仅支持从受信任的 GitHub HTTPS 地址拉取更新", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                IconButton(onClick = onDismiss) { Icon(Icons.Default.Close, "关闭发布源面板") }
-            }
-            OutlinedTextField(
-                value = text,
-                onValueChange = { text = it },
-                label = { Text("仓库路径（owner/repo）") },
-                placeholder = { Text("例如 yhyzgn/autoflow") },
-                singleLine = true,
-                isError = invalid,
-                supportingText = {
-                    Text(
-                        when {
-                            invalid -> "请输入有效的 owner/repo 或 GitHub 仓库链接"
-                            preview != null -> "将请求 https://api.github.com/repos/$preview/releases"
-                            defaultSlug.isNotBlank() -> "留空可恢复默认源：$defaultSlug"
-                            else -> "留空将关闭更新检查"
-                        },
-                    )
-                },
-                modifier = Modifier.fillMaxWidth().bringIntoViewOnIme(),
-            )
-            ActionFlowRow {
-                Button(
-                    onClick = { onSave(text) },
-                    enabled = !invalid,
-                    modifier = Modifier.sizeIn(minHeight = 48.dp),
-                ) {
-                    Text("保存发布源")
-                }
-                if (currentSlug.isNotBlank()) {
-                    OutlinedButton(
-                        onClick = { onSave("") },
-                        modifier = Modifier.sizeIn(minHeight = 48.dp),
-                    ) {
-                        Text(if (defaultSlug.isNotBlank()) "恢复默认" else "清空")
-                    }
-                }
-            }
-        }
-    }
-}
 
 private data class LicenseEntry(val name: String, val version: String, val license: String, val purpose: String)
 

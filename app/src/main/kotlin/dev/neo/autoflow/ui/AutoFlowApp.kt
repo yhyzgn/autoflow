@@ -203,7 +203,7 @@ private fun AutoFlowAppContent(vm: AutoFlowViewModel, appearance: AppearanceSett
     val exportLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri: Uri? ->
         uri?.let { vm.exportDocument(it, CanonicalWorkspaceExportMode.valueOf(pendingExportMode)) }
     }
-    val notificationLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { permissionRevision++ }
+    val notificationLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { permissionRevision++; vm.graph.refreshSchedules() }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val rootView = LocalView.current
     val appContext = LocalContext.current

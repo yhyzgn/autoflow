@@ -368,13 +368,7 @@ class UxPolishUiTest {
         compose.onNodeWithText("抢先版").performClick()
         compose.onNodeWithText("开发版").performClick()
         compose.onNodeWithText("稳定版").performClick()
-
-        compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("GitHub 发布源"))
-        compose.onNodeWithText("配置").performScrollTo().performClick()
-        compose.waitUntil(5_000) { compose.onAllNodesWithText("配置 GitHub 发布源").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText("配置 GitHub 发布源").assertIsDisplayed()
-        compose.onNodeWithContentDescription("关闭发布源面板").performClick()
-        compose.waitUntil(5_000) { compose.onAllNodesWithText("配置 GitHub 发布源").fetchSemanticsNodes().isEmpty() }
+        assertTrue("Update source configuration UI should stay removed", compose.onAllNodesWithText("GitHub 发布源").fetchSemanticsNodes().isEmpty())
 
         compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("开源许可说明"))
         compose.onNodeWithText("开源许可说明").performScrollTo().performClick()

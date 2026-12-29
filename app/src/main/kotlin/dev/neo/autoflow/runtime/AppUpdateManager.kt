@@ -76,7 +76,6 @@ data class UpdateSettingsState(
     val channel: UpdateChannel = UpdateChannel.STABLE,
     val autoCheckEnabled: Boolean = true,
     val repoSlug: String = "",
-    val usingCustomRepo: Boolean = false,
     val lastCheckedAt: Long = 0L,
     val skippedTag: String? = null,
     val sessionDismissedTag: String? = null,
@@ -104,7 +103,6 @@ object AppUpdateManager {
     private const val PREFS_NAME = "autoflow_updates"
     private const val KEY_CHANNEL = "channel"
     private const val KEY_AUTO_CHECK = "auto_check_enabled"
-    private const val KEY_CUSTOM_REPO = "custom_github_repo"
     private const val KEY_LAST_CHECKED = "last_checked_at"
     private const val KEY_SKIPPED_TAG = "skipped_tag"
     private const val AUTO_CHECK_INTERVAL_MS = 12L * 60L * 60L * 1000L
@@ -149,14 +147,10 @@ object AppUpdateManager {
             val savedChannel = p.getString(KEY_CHANNEL, null)
                 ?.let { runCatching { UpdateChannel.valueOf(it) }.getOrNull() }
                 ?: UpdateChannel.STABLE
-            val customRepo = p.getString(KEY_CUSTOM_REPO, null)
-                ?.let(AppUpdateRules::validateRepoSlug)
-            val effectiveRepo = customRepo ?: defaultRepo()
             _state.value = UpdateSettingsState(
                 channel = savedChannel,
                 autoCheckEnabled = p.getBoolean(KEY_AUTO_CHECK, true),
-                repoSlug = effectiveRepo,
-                usingCustomRepo = customRepo != null,
+                repoSlug = defaultRepo(),
                 lastCheckedAt = p.getLong(KEY_LAST_CHECKED, 0L),
                 skippedTag = p.getString(KEY_SKIPPED_TAG, null),
                 cacheBytes = cacheSizeBytes(context),
@@ -180,22 +174,6 @@ object AppUpdateManager {
         ensureLoaded(context)
         prefs(context).edit().putBoolean(KEY_AUTO_CHECK, enabled).apply()
         _state.update { it.copy(autoCheckEnabled = enabled) }
-    }
-
-    fun setCustomRepo(context: Context, rawInput: String): Result<String> {
-        ensureLoaded(context)
-        val trimmed = rawInput.trim()
-        if (trimmed.isEmpty()) {
-            prefs(context).edit().remove(KEY_CUSTOM_REPO).apply()
-            val fallback = defaultRepo()
-            _state.update { it.copy(repoSlug = fallback, usingCustomRepo = false, phase = UpdatePhase.Idle) }
-            return Result.success(fallback)
-        }
-        val validated = AppUpdateRules.validateRepoSlug(trimmed)
-            ?: return Result.failure(IllegalArgumentException("仓库格式应为 owner/repo（例如 yhyzgn/autoflow）"))
-        prefs(context).edit().putString(KEY_CUSTOM_REPO, validated).apply()
-        _state.update { it.copy(repoSlug = validated, usingCustomRepo = true, phase = UpdatePhase.Idle) }
-        return Result.success(validated)
     }
 
     fun skipVersion(context: Context, tagName: String) {
@@ -248,7 +226,7 @@ object AppUpdateManager {
         if (repo.isBlank()) {
             if (manual) {
                 _state.update {
-                    it.copy(phase = UpdatePhase.Error("尚未配置 GitHub 仓库源（owner/repo），请在下方填写或在 CI 构建时注入。"))
+                    it.copy(phase = UpdatePhase.Error("当前构建未内置 GitHub 仓库源，无法检查更新。"))
                 }
             }
             return

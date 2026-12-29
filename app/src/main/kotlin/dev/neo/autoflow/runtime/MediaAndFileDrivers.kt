@@ -62,23 +62,50 @@ internal suspend fun executeSay(context: Context, action: Action.Say): String {
     try {
         val ready = try {
             withTimeout(10_000L) {
-                suspendCancellableCoroutine<TextToSpeech> { continuation ->
-                    lateinit var tts: TextToSpeech
-                    tts = TextToSpeech(context.applicationContext) { status ->
-                        if (status == TextToSpeech.SUCCESS) {
-                            if (continuation.isActive) continuation.resume(tts)
-                            else tts.shutdown()
-                        } else {
-                            tts.shutdown()
-                            if (continuation.isActive) {
-                                continuation.resumeWithException(IllegalStateException("语音合成引擎不可用或未安装语音包"))
+                withContext(Dispatchers.Main.immediate) {
+                    suspendCancellableCoroutine<TextToSpeech> { continuation ->
+                        val lock = Any()
+                        var ttsInstance: TextToSpeech? = null
+                        var syncStatus: Int? = null
+                        fun complete(instance: TextToSpeech, status: Int) {
+                            if (status == TextToSpeech.SUCCESS) {
+                                if (continuation.isActive) {
+                                    continuation.resume(instance)
+                                } else {
+                                    runCatching { instance.stop() }
+                                    runCatching { instance.shutdown() }
+                                }
+                            } else {
+                                runCatching { instance.shutdown() }
+                                if (continuation.isActive) {
+                                    continuation.resumeWithException(IllegalStateException("语音合成引擎不可用或未安装语音包"))
+                                }
                             }
                         }
-                    }
-                    engine = tts
-                    continuation.invokeOnCancellation {
-                        tts.stop()
-                        tts.shutdown()
+                        val created = TextToSpeech(context.applicationContext) { status ->
+                            val readyInstance = synchronized(lock) {
+                                val current = ttsInstance
+                                if (current == null) {
+                                    syncStatus = status
+                                    null
+                                } else {
+                                    current
+                                }
+                            }
+                            if (readyInstance != null) complete(readyInstance, status)
+                        }
+                        val immediateStatus = synchronized(lock) {
+                            ttsInstance = created
+                            syncStatus
+                        }
+                        engine = created
+                        continuation.invokeOnCancellation {
+                            runCatching { created.stop() }
+                            runCatching { created.shutdown() }
+                        }
+                        if (immediateStatus != null) {
+                            complete(created, immediateStatus)
+                        }
                     }
                 }
             }

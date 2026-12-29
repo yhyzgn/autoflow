@@ -21,8 +21,10 @@ import java.security.cert.CertificateFactory
 import java.security.spec.PKCS8EncodedKeySpec
 import java.util.Date
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -63,12 +65,12 @@ internal object WirelessAdbManager {
     private const val PRIVATE_KEY_FILE = "adb_private_key.pk8"
     private const val CERT_FILE = "adb_cert.der"
     private const val MAX_SHELL_OUTPUT_BYTES = 65_536
+    private const val DONE_MARKER = "__AF_DONE__"
 
     private val safePackageRegex = Regex("^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+$")
     private val sixDigitCodeRegex = Regex("^\\d{6}$")
     private val mutex = Mutex()
 
-    @Volatile private var initialized = false
     @Volatile private var connectionManager: AutoFlowAdbConnectionManager? = null
 
     private val _status = MutableStateFlow(WirelessAdbSnapshot())
@@ -106,7 +108,6 @@ internal object WirelessAdbManager {
             paired = paired || connected,
             endpoint = endpoint,
         )
-        initialized = true
     }
 
     private fun ensureManager(context: Context): AutoFlowAdbConnectionManager {
@@ -209,6 +210,36 @@ internal object WirelessAdbManager {
         }
     }
 
+    private fun saveEndpoint(appContext: Context, host: String, port: Int) {
+        if (host.isBlank() || port !in 1..65535) return
+        prefs(appContext).edit().apply {
+            putBoolean(KEY_PAIRED, true)
+            putString(KEY_LAST_HOST, host)
+            putInt(KEY_LAST_PORT, port)
+        }.apply()
+    }
+
+    private fun savedEndpoint(appContext: Context): Pair<String, Int>? {
+        val p = prefs(appContext)
+        val host = p.getString(KEY_LAST_HOST, null)?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+        val port = p.getInt(KEY_LAST_PORT, -1).takeIf { it in 1..65535 } ?: return null
+        return host to port
+    }
+
+    private suspend fun tryDirectConnect(
+        manager: AutoFlowAdbConnectionManager,
+        host: String,
+        port: Int,
+    ): Boolean = withContext(Dispatchers.IO) {
+        runInterruptible {
+            runCatching {
+                manager.disconnectQuietly()
+                manager.setHostAddress(host)
+                manager.connect(host, port)
+            }.getOrDefault(false)
+        }
+    }
+
     suspend fun pair(
         context: Context,
         rawCode: String,
@@ -249,7 +280,10 @@ internal object WirelessAdbManager {
             )
             val manager = withContext(Dispatchers.IO) { ensureManager(appContext) }
             val paired = withContext(Dispatchers.IO) {
-                runInterruptible { manager.pair(targetHost, targetPort, code) }
+                runInterruptible {
+                    manager.setHostAddress(targetHost)
+                    manager.pair(targetHost, targetPort, code)
+                }
             }
             if (!paired) {
                 val msg = "配对失败：请核对 6 位配对码与端口（弹窗关闭后旧配对码会立即失效）"
@@ -262,13 +296,26 @@ internal object WirelessAdbManager {
                 paired = true,
                 lastMessage = "配对成功，正在自动建立连接…",
             )
-            val connectResult = connectLocked(appContext, manualHost = null, manualPort = null, timeoutMillis = 8_000L)
-            if (connectResult.isSuccess) {
+            // After pairing closes the pairing port, Android adbd can take ~0.5-1.5s to advertise the connect port.
+            var lastConnectResult: Result<String> = Result.failure(IllegalStateException("等待连接端口超时"))
+            for (attempt in 1..3) {
+                lastConnectResult = connectLocked(
+                    appContext = appContext,
+                    manualHost = null,
+                    manualPort = null,
+                    timeoutMillis = 6_000L,
+                    forceReconnect = true,
+                )
+                if (lastConnectResult.isSuccess) break
+                if (attempt < 3) delay(800L)
+            }
+            PowerMonitorService.refreshNotification(appContext)
+            if (lastConnectResult.isSuccess) {
                 Result.success("配对并连接成功（${_status.value.endpoint ?: targetHost}）")
             } else {
-                Result.success("配对成功，但暂未连上无线调试端口：${connectResult.exceptionOrNull()?.message ?: "请确认无线调试保持开启"}")
+                Result.success("配对成功，但暂未连上无线调试端口：${lastConnectResult.exceptionOrNull()?.message ?: "请确认无线调试保持开启"}")
             }
-        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+        } catch (cancelled: CancellationException) {
             _status.value = _status.value.copy(
                 state = if (isPaired(appContext)) WirelessAdbState.DISCONNECTED else WirelessAdbState.UNPAIRED,
                 lastMessage = "配对已取消",
@@ -288,7 +335,13 @@ internal object WirelessAdbManager {
         manualPort: Int? = null,
         timeoutMillis: Long = 6_000L,
     ): Result<String> = mutex.withLock {
-        connectLocked(context.applicationContext, manualHost, manualPort, timeoutMillis)
+        connectLocked(
+            appContext = context.applicationContext,
+            manualHost = manualHost,
+            manualPort = manualPort,
+            timeoutMillis = timeoutMillis,
+            forceReconnect = manualPort != null,
+        )
     }
 
     private suspend fun connectLocked(
@@ -296,9 +349,10 @@ internal object WirelessAdbManager {
         manualHost: String?,
         manualPort: Int?,
         timeoutMillis: Long,
+        forceReconnect: Boolean = false,
     ): Result<String> {
         val manager = withContext(Dispatchers.IO) { ensureManager(appContext) }
-        if (manualPort == null && runCatching { manager.isConnected }.getOrDefault(false)) {
+        if (!forceReconnect && manualPort == null && runCatching { manager.isConnected }.getOrDefault(false)) {
             _status.value = _status.value.copy(
                 state = WirelessAdbState.CONNECTED,
                 paired = true,
@@ -307,63 +361,101 @@ internal object WirelessAdbManager {
         }
         _status.value = _status.value.copy(
             state = WirelessAdbState.CONNECTING,
-            lastMessage = if (manualPort == null) "正在自动发现无线调试连接端口…" else "正在连接 ${manualHost ?: "127.0.0.1"}:$manualPort…",
+            lastMessage = if (manualPort == null) "正在连接无线调试…" else "正在连接 ${manualHost ?: "127.0.0.1"}:$manualPort…",
         )
         return try {
-            val endpointLabel: String
-            val connected = if (manualPort != null && manualPort in 1..65535) {
+            var connected = false
+            var endpointLabel = "自动发现"
+            var resolvedHost: String? = null
+            var resolvedPort: Int? = null
+
+            if (manualPort != null && manualPort in 1..65535) {
                 val host = manualHost?.trim().takeUnless { it.isNullOrEmpty() } ?: "127.0.0.1"
+                resolvedHost = host
+                resolvedPort = manualPort
                 endpointLabel = "$host:$manualPort"
-                withContext(Dispatchers.IO) {
-                    runInterruptible {
-                        manager.disconnectQuietly()
-                        manager.connect(host, manualPort)
+                connected = tryDirectConnect(manager, host, manualPort)
+            } else {
+                // 1) Fast path: retry last known connect endpoint before starting mDNS discovery.
+                val saved = savedEndpoint(appContext)
+                if (saved != null) {
+                    val (lastHost, lastPort) = saved
+                    if (tryDirectConnect(manager, lastHost, lastPort)) {
+                        connected = true
+                        resolvedHost = lastHost
+                        resolvedPort = lastPort
+                        endpointLabel = "$lastHost:$lastPort"
+                    } else if (lastHost != "127.0.0.1" && tryDirectConnect(manager, "127.0.0.1", lastPort)) {
+                        connected = true
+                        resolvedHost = "127.0.0.1"
+                        resolvedPort = lastPort
+                        endpointLabel = "127.0.0.1:$lastPort"
                     }
                 }
-            } else {
-                val discovered = discoverMdnsEndpoint(appContext, AdbMdns.SERVICE_TYPE_TLS_CONNECT, timeoutMillis)
-                if (discovered != null) {
-                    val host = discovered.first.hostAddress ?: "127.0.0.1"
-                    val port = discovered.second
-                    endpointLabel = "$host:$port"
-                    withContext(Dispatchers.IO) {
-                        runInterruptible { manager.connect(host, port) }
+                // 2) Fresh mDNS TLS connect port discovery (handles port rotation on Android 11+).
+                if (!connected) {
+                    val discovered = discoverMdnsEndpoint(appContext, AdbMdns.SERVICE_TYPE_TLS_CONNECT, timeoutMillis)
+                    if (discovered != null) {
+                        val host = discovered.first.hostAddress ?: "127.0.0.1"
+                        val port = discovered.second
+                        if (tryDirectConnect(manager, host, port)) {
+                            connected = true
+                            resolvedHost = host
+                            resolvedPort = port
+                            endpointLabel = "$host:$port"
+                        } else if (host != "127.0.0.1" && tryDirectConnect(manager, "127.0.0.1", port)) {
+                            connected = true
+                            resolvedHost = "127.0.0.1"
+                            resolvedPort = port
+                            endpointLabel = "127.0.0.1:$port"
+                        }
                     }
-                } else {
-                    endpointLabel = "自动发现"
-                    withContext(Dispatchers.IO) {
-                        runInterruptible { manager.autoConnect(appContext, timeoutMillis) }
+                }
+                // 3) Final fallback: libadb built-in autoConnect.
+                if (!connected) {
+                    connected = withContext(Dispatchers.IO) {
+                        runInterruptible {
+                            runCatching {
+                                manager.disconnectQuietly()
+                                manager.autoConnect(appContext, timeoutMillis)
+                            }.getOrElse { failure ->
+                                if (failure is AdbPairingRequiredException) throw failure
+                                false
+                            }
+                        }
+                    }
+                    if (connected) {
+                        endpointLabel = saved?.let { "${it.first}:${it.second}" } ?: "自动发现"
                     }
                 }
             }
+
             if (!connected) {
                 val msg = "未连上无线调试：请确认已连接 Wi-Fi 且「开发者选项 → 无线调试」已开启"
                 _status.value = _status.value.copy(
                     state = if (isPaired(appContext)) WirelessAdbState.DISCONNECTED else WirelessAdbState.ERROR,
                     lastMessage = msg,
                 )
+                PowerMonitorService.refreshNotification(appContext)
                 return Result.failure(IllegalStateException(msg))
             }
-            val parsedHost = endpointLabel.substringBefore(':', missingDelimiterValue = "")
-            val parsedPort = endpointLabel.substringAfter(':', missingDelimiterValue = "").toIntOrNull()
-            prefs(appContext).edit().apply {
-                putBoolean(KEY_PAIRED, true)
-                if (parsedHost.isNotEmpty() && parsedPort != null && parsedPort in 1..65535) {
-                    putString(KEY_LAST_HOST, parsedHost)
-                    putInt(KEY_LAST_PORT, parsedPort)
-                }
-            }.apply()
+            if (resolvedHost != null && resolvedPort != null) {
+                saveEndpoint(appContext, resolvedHost, resolvedPort)
+            } else {
+                prefs(appContext).edit().putBoolean(KEY_PAIRED, true).apply()
+            }
             val uidHint = runCatching { execShellLocked(manager, "id", 4_000L) }.getOrNull()
                 ?.lineSequence()?.firstOrNull()?.take(80)
             _status.value = _status.value.copy(
                 state = WirelessAdbState.CONNECTED,
                 paired = true,
                 endpoint = endpointLabel,
-                lastVerifiedUid = uidHint,
+                lastVerifiedUid = uidHint ?: _status.value.lastVerifiedUid,
                 lastMessage = if (uidHint != null) "已连接（$uidHint）" else "已连接无线调试",
             )
+            PowerMonitorService.refreshNotification(appContext)
             Result.success(_status.value.lastMessage ?: "已连接无线调试")
-        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+        } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: AdbPairingRequiredException) {
             prefs(appContext).edit().putBoolean(KEY_PAIRED, false).apply()
@@ -374,6 +466,7 @@ internal object WirelessAdbManager {
                 lastVerifiedUid = null,
                 lastMessage = msg,
             )
+            PowerMonitorService.refreshNotification(appContext)
             Result.failure(IllegalStateException(msg))
         } catch (failure: Exception) {
             val detail = failure.message?.take(120)?.ifBlank { failure.javaClass.simpleName } ?: "连接失败"
@@ -382,26 +475,76 @@ internal object WirelessAdbManager {
                 state = WirelessAdbState.ERROR,
                 lastMessage = msg,
             )
+            PowerMonitorService.refreshNotification(appContext)
             Result.failure(IllegalStateException(msg))
         }
     }
 
+    private suspend fun runShellWithReconnectLocked(
+        appContext: Context,
+        command: String,
+        timeoutMillis: Long,
+        requireMarker: Boolean = false,
+    ): Result<String> {
+        val wrappedCommand = if (requireMarker) "$command && echo $DONE_MARKER" else command
+        val firstConnect = connectLocked(appContext, null, null, 6_000L, forceReconnect = false)
+        if (firstConnect.isFailure) return firstConnect
+
+        var lastError: Throwable? = null
+        for (attempt in 1..2) {
+            val manager = withContext(Dispatchers.IO) { ensureManager(appContext) }
+            try {
+                val rawOutput = execShellLocked(manager, wrappedCommand, timeoutMillis).trim()
+                if (requireMarker && !rawOutput.contains(DONE_MARKER)) {
+                    // Empty / truncated stream likely indicates a stale TLS socket rather than command success.
+                    if (attempt == 1 && rawOutput.isEmpty()) {
+                        manager.disconnectQuietly()
+                        val reconnect = connectLocked(appContext, null, null, 6_000L, forceReconnect = true)
+                        if (reconnect.isFailure) return reconnect
+                        continue
+                    }
+                    return Result.failure(IllegalStateException(rawOutput.ifBlank { "命令未返回完成确认" }.take(160)))
+                }
+                val cleaned = rawOutput.replace(DONE_MARKER, "").trim()
+                _status.value = _status.value.copy(state = WirelessAdbState.CONNECTED, paired = true)
+                return Result.success(cleaned)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                lastError = failure
+                manager.disconnectQuietly()
+                if (attempt == 1) {
+                    val reconnect = connectLocked(appContext, null, null, 6_000L, forceReconnect = true)
+                    if (reconnect.isFailure) return reconnect
+                    continue
+                }
+            }
+        }
+        val msg = "无线调试通道已断开：${lastError?.message?.take(120) ?: "请确认无线调试保持开启"}"
+        _status.value = _status.value.copy(
+            state = if (isPaired(appContext)) WirelessAdbState.DISCONNECTED else WirelessAdbState.ERROR,
+            lastMessage = msg,
+        )
+        PowerMonitorService.refreshNotification(appContext)
+        return Result.failure(IllegalStateException(msg))
+    }
+
     suspend fun verifyIdentity(context: Context): Result<String> = mutex.withLock {
         val appContext = context.applicationContext
-        val conn = connectLocked(appContext, null, null, 6_000L)
-        if (conn.isFailure) return@withLock conn
-        val manager = ensureManager(appContext)
-        return@withLock try {
-            val output = execShellLocked(manager, "id", 5_000L).trim()
+        val result = runShellWithReconnectLocked(appContext, "id", 5_000L, requireMarker = false)
+        if (result.isSuccess) {
+            val output = result.getOrDefault("").trim()
             _status.value = _status.value.copy(
                 state = WirelessAdbState.CONNECTED,
                 lastVerifiedUid = output.take(80),
                 lastMessage = "权限测试成功：$output",
             )
+            PowerMonitorService.refreshNotification(appContext)
             Result.success(output)
-        } catch (failure: Exception) {
-            val msg = "权限测试失败：${failure.message ?: "无法打开 shell 通道"}"
+        } else {
+            val msg = "权限测试失败：${result.exceptionOrNull()?.message ?: "无法打开 shell 通道"}"
             _status.value = _status.value.copy(state = WirelessAdbState.ERROR, lastMessage = msg)
+            PowerMonitorService.refreshNotification(appContext)
             Result.failure(IllegalStateException(msg))
         }
     }
@@ -411,26 +554,15 @@ internal object WirelessAdbManager {
         command: String,
         timeoutMillis: Long = 8_000L,
     ): Result<String> = mutex.withLock {
-        val appContext = context.applicationContext
-        val conn = connectLocked(appContext, null, null, 6_000L)
-        if (conn.isFailure) return@withLock conn
-        val manager = ensureManager(appContext)
-        return@withLock try {
-            val output = execShellLocked(manager, command, timeoutMillis).trim()
-            val errorMarker = listOf("SecurityException", "Permission denied", "Error:", "Exception:", "Unknown command")
-                .firstOrNull { output.contains(it, ignoreCase = true) }
-            if (errorMarker != null) {
-                Result.failure(IllegalStateException(output.take(160)))
-            } else {
-                Result.success(output)
-            }
-        } catch (cancelled: kotlinx.coroutines.CancellationException) {
-            throw cancelled
-        } catch (failure: Exception) {
-            runCatching { manager.disconnect() }
-            val msg = "无线调试命令失败：${failure.message?.take(120) ?: "通道异常"}"
-            _status.value = _status.value.copy(state = WirelessAdbState.DISCONNECTED, lastMessage = msg)
-            Result.failure(IllegalStateException(msg))
+        val result = runShellWithReconnectLocked(context.applicationContext, command, timeoutMillis, requireMarker = false)
+        if (result.isFailure) return@withLock result
+        val output = result.getOrDefault("").trim()
+        val errorMarker = listOf("SecurityException", "Permission denied", "Error:", "Exception:", "Unknown command")
+            .firstOrNull { output.contains(it, ignoreCase = true) }
+        if (errorMarker != null) {
+            Result.failure(IllegalStateException(output.take(160)))
+        } else {
+            Result.success(output)
         }
     }
 
@@ -442,25 +574,22 @@ internal object WirelessAdbManager {
         if (packageName == appContext.packageName) {
             return@withLock Result.failure(IllegalArgumentException("不能强杀默行自身"))
         }
-        val conn = connectLocked(appContext, null, null, 6_000L)
-        if (conn.isFailure) return@withLock conn
-        val manager = ensureManager(appContext)
-        return@withLock try {
-            val output = execShellLocked(manager, "am force-stop $packageName", 8_000L).trim()
-            val errorMarker = listOf("SecurityException", "Permission denied", "Unknown package", "Error:", "Exception:")
-                .firstOrNull { output.contains(it, ignoreCase = true) }
-            if (errorMarker != null) {
-                Result.failure(IllegalStateException("am force-stop 执行异常：${output.take(160)}"))
-            } else {
-                Result.success(output)
-            }
-        } catch (cancelled: kotlinx.coroutines.CancellationException) {
-            throw cancelled
-        } catch (failure: Exception) {
-            runCatching { manager.disconnect() }
-            val msg = "无线调试强停失败：${failure.message?.take(120) ?: "通道异常"}"
-            _status.value = _status.value.copy(state = WirelessAdbState.DISCONNECTED, lastMessage = msg)
-            Result.failure(IllegalStateException(msg))
+        val result = runShellWithReconnectLocked(
+            appContext = appContext,
+            command = "am force-stop $packageName",
+            timeoutMillis = 8_000L,
+            requireMarker = true,
+        )
+        if (result.isFailure) {
+            return@withLock Result.failure(IllegalStateException("无线调试强停失败：${result.exceptionOrNull()?.message ?: "通道异常"}"))
+        }
+        val output = result.getOrDefault("").trim()
+        val errorMarker = listOf("SecurityException", "Permission denied", "Unknown package", "Error:", "Exception:")
+            .firstOrNull { output.contains(it, ignoreCase = true) }
+        if (errorMarker != null) {
+            Result.failure(IllegalStateException("am force-stop 执行异常：${output.take(160)}"))
+        } else {
+            Result.success(output)
         }
     }
 
@@ -505,6 +634,7 @@ internal object WirelessAdbManager {
             state = if (paired) WirelessAdbState.DISCONNECTED else WirelessAdbState.UNPAIRED,
             lastMessage = "已断开无线调试连接",
         )
+        PowerMonitorService.refreshNotification(appContext)
     }
 
     suspend fun resetPairing(context: Context) = mutex.withLock {
@@ -528,6 +658,7 @@ internal object WirelessAdbManager {
             lastMessage = "已重置配对凭据，可重新配对",
             lastVerifiedUid = null,
         )
+        PowerMonitorService.refreshNotification(appContext)
     }
 
     private fun AutoFlowAdbConnectionManager.disconnectQuietly() {

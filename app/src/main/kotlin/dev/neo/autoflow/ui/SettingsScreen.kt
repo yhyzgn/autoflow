@@ -65,7 +65,9 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -79,6 +81,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import dev.neo.autoflow.BuildConfig
 import dev.neo.autoflow.core.Workspace
+import dev.neo.autoflow.runtime.PowerMonitorService
 import dev.neo.autoflow.runtime.PowerMonitorStatus
 
 private data class PermissionSnapshot(
@@ -315,6 +318,50 @@ internal fun SettingsScreen(
                         Switch(workspace.keepScreenOn, onCheckedChange = null, enabled = !busy)
                     }
                     Text("仅在默行前台生效，不修改系统息屏超时。", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                AutoFlowDivider()
+                var residentEnabled by remember(context, revision) {
+                    mutableStateOf(PowerMonitorService.isResidentEnabled(context))
+                }
+                SettingsRowItem(
+                    icon = Icons.Default.Notifications,
+                    title = "常驻通知",
+                    status = when {
+                        !notificationsReady -> "需通知权限"
+                        residentEnabled -> "常驻显示"
+                        else -> "仅监听时"
+                    },
+                    tone = when {
+                        !notificationsReady -> PillTone.ERROR
+                        residentEnabled -> PillTone.POSITIVE
+                        else -> PillTone.NEUTRAL
+                    },
+                ) {
+                    Row(
+                        Modifier.fillMaxWidth().sizeIn(minHeight = 48.dp)
+                            .toggleable(
+                                value = residentEnabled,
+                                enabled = !busy,
+                                role = Role.Switch,
+                                onValueChange = { enabled ->
+                                    residentEnabled = enabled
+                                    PowerMonitorService.setResidentEnabled(context, enabled)
+                                    if (enabled && !notificationsReady && Build.VERSION.SDK_INT >= 33 && !permissions.notificationPermission) {
+                                        onRequestNotifications()
+                                    }
+                                    onRefresh()
+                                },
+                            ),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text("常驻通知栏", Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
+                        Switch(residentEnabled, onCheckedChange = null, enabled = !busy)
+                    }
+                    Text(
+                        "在通知栏持续显示运行与无线调试状态，并降低系统后台清理与无线调试断连概率（可点按通知内“暂停/恢复”）。",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
         }
