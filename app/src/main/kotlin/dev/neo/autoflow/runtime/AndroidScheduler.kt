@@ -60,10 +60,16 @@ internal class AndroidScheduler(private val context: Context) {
         operation.cancel()
     }
 
+    suspend fun isPendingWorkFinished(token: String): Boolean {
+        val requestId = runCatching { UUID.fromString(token) }.getOrNull() ?: return true
+        val existing = runInterruptible(Dispatchers.IO) { work.getWorkInfoById(requestId).get() }
+        return existing != null && existing.state.isFinished
+    }
+
     suspend fun enqueue(id: String, ticket: ExecutionTicket, replace: Boolean = false) {
         val requestId = UUID.fromString(ticket.token)
         val existing = runInterruptible(Dispatchers.IO) { work.getWorkInfoById(requestId).get() }
-        if (existing != null) return
+        if (existing != null && !existing.state.isFinished) return
         val builder = OneTimeWorkRequestBuilder<AutomationWorker>()
             .setId(requestId)
             .setInputData(workDataOf("automation" to id, "token" to ticket.token))

@@ -10,6 +10,7 @@ import dev.neo.autoflow.BuildConfig
 import dev.neo.autoflow.core.AppReleaseInfo
 import dev.neo.autoflow.core.AppUpdateRules
 import dev.neo.autoflow.core.ReleaseAsset
+import dev.neo.autoflow.core.SemanticVersion
 import dev.neo.autoflow.core.UpdateChannel
 import java.io.File
 import java.io.FileOutputStream
@@ -138,6 +139,7 @@ object AppUpdateManager {
 
     fun ensureLoaded(context: Context) {
         if (loaded) {
+            cleanupInstalledCache(context)
             refreshCacheSize(context)
             return
         }
@@ -156,6 +158,44 @@ object AppUpdateManager {
                 cacheBytes = cacheSizeBytes(context),
             )
             loaded = true
+        }
+        cleanupInstalledCache(context)
+    }
+
+    fun cleanupInstalledCache(context: Context) {
+        val dir = File(context.applicationContext.cacheDir, UPDATE_CACHE_DIR)
+        if (!dir.exists()) return
+        val currentVersion = SemanticVersion.parse(BuildConfig.VERSION_NAME) ?: return
+        val pm = context.applicationContext.packageManager
+        var removedAny = false
+        dir.listFiles()?.forEach { file ->
+            if (!file.isFile) return@forEach
+            if (file.name.endsWith(".part")) return@forEach
+            if (!file.name.endsWith(".apk")) return@forEach
+            val info = runCatching {
+                if (Build.VERSION.SDK_INT >= 33) {
+                    pm.getPackageArchiveInfo(file.absolutePath, PackageManager.PackageInfoFlags.of(0))
+                } else {
+                    legacyArchiveInfo(pm, file.absolutePath)
+                }
+            }.getOrNull() ?: return@forEach
+            if (info.packageName == context.packageName) {
+                val apkVersion = info.versionName?.let { SemanticVersion.parse(it) }
+                if (apkVersion != null && apkVersion <= currentVersion && file.delete()) {
+                    removedAny = true
+                }
+            }
+        }
+        if (removedAny) {
+            _state.update { current ->
+                val nextPhase = when (val phase = current.phase) {
+                    is UpdatePhase.ReadyToInstall -> {
+                        if (!File(phase.filePath).exists()) UpdatePhase.Idle else phase
+                    }
+                    else -> current.phase
+                }
+                current.copy(cacheBytes = cacheSizeBytes(context), phase = nextPhase)
+            }
         }
     }
 

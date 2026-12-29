@@ -199,6 +199,7 @@ class PowerMonitorService : Service() {
             }
         }
         val visible = notificationsVisible(this)
+        WirelessAdbManager.refreshStatus(this)
         try {
             val notification = buildStatusNotification()
             if (Build.VERSION.SDK_INT >= 34) {

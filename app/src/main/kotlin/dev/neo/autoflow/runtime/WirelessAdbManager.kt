@@ -332,6 +332,101 @@ internal object WirelessAdbManager {
         }
     }
 
+    suspend fun autoReconnectIfPaired(context: Context) {
+        val appContext = context.applicationContext
+        refreshStatus(appContext)
+        if (!isPaired(appContext)) return
+        if (connectionManager?.let { runCatching { it.isConnected }.getOrDefault(false) } == true) {
+            PowerMonitorService.refreshNotification(appContext)
+            return
+        }
+        if (!mutex.tryLock()) return
+        try {
+            if (!isPaired(appContext)) return
+            val manager = withContext(Dispatchers.IO) { ensureManager(appContext) }
+            if (runCatching { manager.isConnected }.getOrDefault(false)) {
+                _status.value = _status.value.copy(state = WirelessAdbState.CONNECTED, paired = true)
+                PowerMonitorService.refreshNotification(appContext)
+                return
+            }
+            val saved = savedEndpoint(appContext)
+            var connected = false
+            var endpointLabel: String? = saved?.let { "${it.first}:${it.second}" }
+            var resolvedHost: String? = null
+            var resolvedPort: Int? = null
+            if (saved != null) {
+                val (lastHost, lastPort) = saved
+                if (tryDirectConnect(manager, lastHost, lastPort)) {
+                    connected = true
+                    resolvedHost = lastHost
+                    resolvedPort = lastPort
+                    endpointLabel = "$lastHost:$lastPort"
+                } else if (lastHost != "127.0.0.1" && tryDirectConnect(manager, "127.0.0.1", lastPort)) {
+                    connected = true
+                    resolvedHost = "127.0.0.1"
+                    resolvedPort = lastPort
+                    endpointLabel = "127.0.0.1:$lastPort"
+                }
+            }
+            if (!connected) {
+                val discovered = discoverMdnsEndpoint(appContext, AdbMdns.SERVICE_TYPE_TLS_CONNECT, 3_000L)
+                if (discovered != null) {
+                    val host = discovered.first.hostAddress ?: "127.0.0.1"
+                    val port = discovered.second
+                    if (tryDirectConnect(manager, host, port)) {
+                        connected = true
+                        resolvedHost = host
+                        resolvedPort = port
+                        endpointLabel = "$host:$port"
+                    } else if (host != "127.0.0.1" && tryDirectConnect(manager, "127.0.0.1", port)) {
+                        connected = true
+                        resolvedHost = "127.0.0.1"
+                        resolvedPort = port
+                        endpointLabel = "127.0.0.1:$port"
+                    }
+                }
+            }
+            if (connected) {
+                if (resolvedHost != null && resolvedPort != null) saveEndpoint(appContext, resolvedHost, resolvedPort)
+                val uidHint = runCatching { execShellLocked(manager, "id", 4_000L) }.getOrNull()
+                    ?.lineSequence()?.firstOrNull()?.take(80)
+                _status.value = _status.value.copy(
+                    state = WirelessAdbState.CONNECTED,
+                    paired = true,
+                    endpoint = endpointLabel,
+                    lastVerifiedUid = uidHint ?: _status.value.lastVerifiedUid,
+                    lastMessage = if (uidHint != null) "已自动重连（$uidHint）" else "已自动重连无线调试",
+                )
+            } else {
+                _status.value = _status.value.copy(
+                    state = WirelessAdbState.DISCONNECTED,
+                    paired = true,
+                    endpoint = endpointLabel ?: _status.value.endpoint,
+                )
+            }
+            PowerMonitorService.refreshNotification(appContext)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: AdbPairingRequiredException) {
+            prefs(appContext).edit().putBoolean(KEY_PAIRED, false).apply()
+            _status.value = _status.value.copy(
+                state = WirelessAdbState.UNPAIRED,
+                paired = false,
+                lastVerifiedUid = null,
+                lastMessage = "配对凭据已失效，请重新配对",
+            )
+            PowerMonitorService.refreshNotification(appContext)
+        } catch (_: Exception) {
+            // Silent background reconnect must not disturb normal app startup.
+            _status.value = _status.value.copy(
+                state = if (isPaired(appContext)) WirelessAdbState.DISCONNECTED else WirelessAdbState.UNPAIRED,
+            )
+            PowerMonitorService.refreshNotification(appContext)
+        } finally {
+            mutex.unlock()
+        }
+    }
+
     suspend fun connect(
         context: Context,
         manualHost: String? = null,

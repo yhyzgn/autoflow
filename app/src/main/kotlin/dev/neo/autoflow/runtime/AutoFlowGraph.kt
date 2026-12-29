@@ -74,6 +74,8 @@ class AutoFlowGraph internal constructor(context: Context, beforeFinishWrite: ()
     val importHoldIds: StateFlow<Set<String>> = mutableImportHoldIds.asStateFlow()
 
     init {
+        WirelessAdbManager.refreshStatus(this.context)
+        AppUpdateManager.cleanupInstalledCache(this.context)
         scope.launch {
             try {
                 access { Unit }
@@ -85,9 +87,10 @@ class AutoFlowGraph internal constructor(context: Context, beforeFinishWrite: ()
             guarded { access { reconcile() } }
             guarded {
                 access {
-                    syncPowerMonitor()?.let { mutableError.value = it }
+                    syncPowerMonitor(quietOnBackgroundBlock = true)?.let { mutableError.value = it }
                 }
             }
+            WirelessAdbManager.autoReconnectIfPaired(this@AutoFlowGraph.context)
         }
     }
 
@@ -313,7 +316,9 @@ class AutoFlowGraph internal constructor(context: Context, beforeFinishWrite: ()
     }
 
     fun refreshSchedules() {
+        WirelessAdbManager.refreshStatus(context)
         scope.launch { guarded { access { refreshAfterCommit(current()) } } }
+        scope.launch { WirelessAdbManager.autoReconnectIfPaired(context) }
     }
 
     suspend fun restartPowerMonitor() = access {
@@ -327,7 +332,7 @@ class AutoFlowGraph internal constructor(context: Context, beforeFinishWrite: ()
         }
     } == true
 
-    private fun syncPowerMonitor(restart: Boolean = false): String? {
+    private fun syncPowerMonitor(restart: Boolean = false, quietOnBackgroundBlock: Boolean = false): String? {
         return try {
             val intent = Intent(context, PowerMonitorService::class.java)
             val needsEvents = needsPowerMonitor()
@@ -358,8 +363,10 @@ class AutoFlowGraph internal constructor(context: Context, beforeFinishWrite: ()
             }
         } catch (_: Exception) {
             powerMonitorPendingStart = false
-            mutablePowerMonitorStatus.value = if (needsPowerMonitor()) PowerMonitorStatus.BLOCKED else PowerMonitorStatus.NOT_REQUIRED
-            "设备事件监听启动被系统阻止，请打开应用后在设置中重新启动"
+            val needsEvents = needsPowerMonitor()
+            mutablePowerMonitorStatus.value = if (needsEvents) PowerMonitorStatus.BLOCKED else PowerMonitorStatus.NOT_REQUIRED
+            if (!needsEvents && quietOnBackgroundBlock) null
+            else "设备事件监听启动被系统阻止，请打开应用后在设置中重新启动"
         }
     }
 
@@ -553,7 +560,18 @@ class AutoFlowGraph internal constructor(context: Context, beforeFinishWrite: ()
             }
         }
         val old = current()
-        commit(old.copy(alarms = next))
+        val stalePendingIds = mutableSetOf<String>()
+        if (!before.workspace.paused) {
+            old.pending.forEach { (id, ticket) ->
+                val automation = old.workspace.automations.firstOrNull { it.id == id }
+                val invalid = automation == null || (!ticket.manual && !automation.enabled) || ticket.revision != old.revisions[id]
+                if (invalid || scheduler.isPendingWorkFinished(ticket.token)) {
+                    stalePendingIds += id
+                }
+            }
+        }
+        val activePending = if (stalePendingIds.isEmpty()) old.pending else old.pending - stalePendingIds
+        commit(old.copy(alarms = next, pending = activePending))
         before.alarms.forEach { (id, ticket) ->
             if (before.workspace.paused || id in blockedIds || next[id] != ticket) scheduler.cancelAlarm(id, ticket)
         }

@@ -42,9 +42,14 @@ class SystemEventReceiver : BroadcastReceiver() {
                 AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED,
             )) return
         val pending = goAsync()
-        val graph = (context.applicationContext as AutoFlowApplication).graph
+        val appContext = context.applicationContext
+        val graph = (appContext as AutoFlowApplication).graph
         graph.scope.launch {
             try {
+                WirelessAdbManager.refreshStatus(appContext)
+                if (action == Intent.ACTION_MY_PACKAGE_REPLACED) {
+                    AppUpdateManager.cleanupInstalledCache(appContext)
+                }
                 graph.guarded {
                     withTimeout(8_000) {
                         if (event == EventKind.BOOT_COMPLETED) graph.rescheduleClock()
@@ -54,6 +59,11 @@ class SystemEventReceiver : BroadcastReceiver() {
                 }
             } finally {
                 pending.finish()
+            }
+        }
+        if (action == Intent.ACTION_BOOT_COMPLETED || action == Intent.ACTION_MY_PACKAGE_REPLACED) {
+            graph.scope.launch {
+                WirelessAdbManager.autoReconnectIfPaired(appContext)
             }
         }
     }

@@ -63,9 +63,14 @@ private data class DraftWrite(val token: String, val session: EditorSession?)
 class AutoFlowViewModel(application: Application, private val savedState: SavedStateHandle) : AndroidViewModel(application) {
     val graph = (application as AutoFlowApplication).graph
     private val json = Json { encodeDefaults = true }
+    private fun hasPersistedDraftFile(): Boolean {
+        val file = draftFile()
+        return file.baseFile.exists() || File(file.baseFile.path + ".bak").exists()
+    }
+
     private val _editor = MutableStateFlow<EditorSession?>(null)
     internal val editor = _editor.asStateFlow()
-    private val _restoring = MutableStateFlow(savedState.get<String>("draftToken") != null)
+    private val _restoring = MutableStateFlow(savedState.get<String>("draftToken") != null || hasPersistedDraftFile())
     internal val restoring = _restoring.asStateFlow()
     private val _operation = MutableStateFlow(UiOperation())
     internal val operation = _operation.asStateFlow()
@@ -78,17 +83,30 @@ class AutoFlowViewModel(application: Application, private val savedState: SavedS
     init {
         viewModelScope.launch {
             val token = savedState.get<String>("draftToken")
-            if (token != null) {
+            if (token != null || hasPersistedDraftFile()) {
                 try {
-                    _editor.value = withContext(Dispatchers.IO) {
+                    val restored = withContext(Dispatchers.IO) {
                         val stored = draftFile().openRead().use(::readBoundedPrivateJson).let { json.decodeFromString<DraftWrite>(it) }
-                        require(stored.token == token) { "草稿标识不匹配" }
-                        requireNotNull(stored.session)
+                        if (token != null) {
+                            require(stored.token == token) { "草稿标识不匹配" }
+                            stored
+                        } else {
+                            // Cold reopen or post-update install: restore only genuinely unsaved drafts.
+                            stored.takeIf { it.session?.dirty == true }
+                        }
+                    }
+                    if (restored?.session != null) {
+                        savedState["draftToken"] = restored.token
+                        _editor.value = restored.session
+                        if (token == null) report("已恢复上次未保存的草稿")
+                    } else if (token == null) {
+                        withContext(Dispatchers.IO) { runCatching { draftFile().delete() } }
                     }
                 } catch (cancelled: CancellationException) {
                     throw cancelled
                 } catch (_: Exception) {
-                    report("草稿恢复失败；已保存的自动化没有变化。")
+                    if (token != null) report("草稿恢复失败；已保存的自动化没有变化。")
+                    else withContext(Dispatchers.IO) { runCatching { draftFile().delete() } }
                     savedState.remove<String>("draftToken")
                 } finally {
                     _restoring.value = false

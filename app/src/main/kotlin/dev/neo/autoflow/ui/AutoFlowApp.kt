@@ -173,7 +173,20 @@ private fun AutoFlowAppContent(vm: AutoFlowViewModel, appearance: AppearanceSett
     val powerStatus by vm.graph.powerMonitorStatus.collectAsStateWithLifecycle()
     val importHoldIds by vm.graph.importHoldIds.collectAsStateWithLifecycle()
     val xmlReport by vm.xmlImportReport.collectAsStateWithLifecycle()
-    var tab by rememberSaveable { mutableStateOf(Tab.AUTOMATIONS.name) }
+    val appContext = LocalContext.current
+    val uiPrefs = remember(appContext) {
+        appContext.applicationContext.getSharedPreferences("autoflow_ui_state", Context.MODE_PRIVATE)
+    }
+    var tab by rememberSaveable {
+        val saved = uiPrefs.getString("last_tab", null)
+        val initial = Tab.entries.firstOrNull { it.name == saved } ?: Tab.AUTOMATIONS
+        mutableStateOf(initial.name)
+    }
+    LaunchedEffect(tab) {
+        if (uiPrefs.getString("last_tab", null) != tab) {
+            uiPrefs.edit().putString("last_tab", tab).apply()
+        }
+    }
     var query by rememberSaveable { mutableStateOf("") }
     var deleteId by rememberSaveable { mutableStateOf<String?>(null) }
     var discardDialog by rememberSaveable { mutableStateOf(false) }
@@ -201,7 +214,6 @@ private fun AutoFlowAppContent(vm: AutoFlowViewModel, appearance: AppearanceSett
     val notificationLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { permissionRevision++; vm.graph.refreshSchedules() }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val rootView = LocalView.current
-    val appContext = LocalContext.current
     val updateState by AppUpdateManager.state.collectAsStateWithLifecycle()
     val keepScreenOn = workspace?.keepScreenOn != false
     LaunchedEffect(appContext) {
