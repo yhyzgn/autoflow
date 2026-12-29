@@ -5,7 +5,6 @@ import android.os.Build
 import android.util.AtomicFile
 import io.github.muntashirakon.adb.AbsAdbConnectionManager
 import io.github.muntashirakon.adb.AdbPairingRequiredException
-import io.github.muntashirakon.adb.LocalServices
 import io.github.muntashirakon.adb.android.AdbMdns
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
@@ -65,7 +64,10 @@ internal object WirelessAdbManager {
     private const val PRIVATE_KEY_FILE = "adb_private_key.pk8"
     private const val CERT_FILE = "adb_cert.der"
     private const val MAX_SHELL_OUTPUT_BYTES = 65_536
-    private const val DONE_MARKER = "__AF_DONE__"
+    private const val RC_MARKER_PREFIX = "__AF_RC__:"
+    private const val ALIVE_MARKER_PREFIX = "__AF_ALIVE__:"
+    private val rcMarkerRegex = Regex("""__AF_RC__:(\d+)""")
+    private val aliveMarkerRegex = Regex("""__AF_ALIVE__:([^\r\n]+)""")
 
     private val safePackageRegex = Regex("^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+$")
     private val sixDigitCodeRegex = Regex("^\\d{6}$")
@@ -484,9 +486,8 @@ internal object WirelessAdbManager {
         appContext: Context,
         command: String,
         timeoutMillis: Long,
-        requireMarker: Boolean = false,
+        requireResultMarker: Boolean = false,
     ): Result<String> {
-        val wrappedCommand = if (requireMarker) "$command && echo $DONE_MARKER" else command
         val firstConnect = connectLocked(appContext, null, null, 6_000L, forceReconnect = false)
         if (firstConnect.isFailure) return firstConnect
 
@@ -494,8 +495,9 @@ internal object WirelessAdbManager {
         for (attempt in 1..2) {
             val manager = withContext(Dispatchers.IO) { ensureManager(appContext) }
             try {
-                val rawOutput = execShellLocked(manager, wrappedCommand, timeoutMillis).trim()
-                if (requireMarker && !rawOutput.contains(DONE_MARKER)) {
+                val rawOutput = execShellLocked(manager, command, timeoutMillis).trim()
+                val hasMarker = rawOutput.contains(RC_MARKER_PREFIX) || rawOutput.contains(ALIVE_MARKER_PREFIX)
+                if (requireResultMarker && !hasMarker) {
                     // Empty / truncated stream likely indicates a stale TLS socket rather than command success.
                     if (attempt == 1 && rawOutput.isEmpty()) {
                         manager.disconnectQuietly()
@@ -503,11 +505,10 @@ internal object WirelessAdbManager {
                         if (reconnect.isFailure) return reconnect
                         continue
                     }
-                    return Result.failure(IllegalStateException(rawOutput.ifBlank { "命令未返回完成确认" }.take(160)))
+                    return Result.failure(IllegalStateException(rawOutput.ifBlank { "命令未返回执行状态" }.take(160)))
                 }
-                val cleaned = rawOutput.replace(DONE_MARKER, "").trim()
                 _status.value = _status.value.copy(state = WirelessAdbState.CONNECTED, paired = true)
-                return Result.success(cleaned)
+                return Result.success(rawOutput)
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (failure: Exception) {
@@ -531,7 +532,7 @@ internal object WirelessAdbManager {
 
     suspend fun verifyIdentity(context: Context): Result<String> = mutex.withLock {
         val appContext = context.applicationContext
-        val result = runShellWithReconnectLocked(appContext, "id", 5_000L, requireMarker = false)
+        val result = runShellWithReconnectLocked(appContext, "id", 5_000L, requireResultMarker = false)
         if (result.isSuccess) {
             val output = result.getOrDefault("").trim()
             _status.value = _status.value.copy(
@@ -554,10 +555,19 @@ internal object WirelessAdbManager {
         command: String,
         timeoutMillis: Long = 8_000L,
     ): Result<String> = mutex.withLock {
-        val result = runShellWithReconnectLocked(context.applicationContext, command, timeoutMillis, requireMarker = false)
+        val trimmed = command.trim().trimEnd(';').trim()
+        val wrapped = "$trimmed 2>&1; echo $RC_MARKER_PREFIX${'$'}?"
+        val result = runShellWithReconnectLocked(context.applicationContext, wrapped, timeoutMillis, requireResultMarker = true)
         if (result.isFailure) return@withLock result
-        val output = result.getOrDefault("").trim()
-        val errorMarker = listOf("SecurityException", "Permission denied", "Error:", "Exception:", "Unknown command")
+        val raw = result.getOrDefault("")
+        val rcMatch = rcMarkerRegex.findAll(raw).lastOrNull()
+        val exitCode = rcMatch?.groupValues?.get(1)?.toIntOrNull()
+        val output = raw.replace(rcMarkerRegex, "").trim()
+        if (exitCode != null && exitCode != 0) {
+            val detail = output.ifBlank { "退出码 $exitCode" }.take(160)
+            return@withLock Result.failure(IllegalStateException(detail))
+        }
+        val errorMarker = listOf("SecurityException", "Permission denied", "Error:", "Exception:", "Unknown command", "inaccessible or not found")
             .firstOrNull { output.contains(it, ignoreCase = true) }
         if (errorMarker != null) {
             Result.failure(IllegalStateException(output.take(160)))
@@ -574,22 +584,50 @@ internal object WirelessAdbManager {
         if (packageName == appContext.packageName) {
             return@withLock Result.failure(IllegalArgumentException("不能强杀默行自身"))
         }
+        val command = buildString {
+            append("out=$(am force-stop ").append(packageName).append(" 2>&1); ")
+            append("rc=${'$'}?; ")
+            append("if [ -n \"${'$'}out\" ]; then printf '%s\\n' \"${'$'}out\"; fi; ")
+            append("if [ ${'$'}rc -ne 0 ]; then echo $RC_MARKER_PREFIX${'$'}rc; else ")
+            append("rem=$(pidof ").append(packageName).append(" 2>/dev/null); ")
+            append("if [ -n \"${'$'}rem\" ]; then sleep 0.3; rem=$(pidof ").append(packageName).append(" 2>/dev/null); fi; ")
+            append("if [ -n \"${'$'}rem\" ]; then am force-stop --user all ").append(packageName).append(" >/dev/null 2>&1; sleep 0.3; rem=$(pidof ").append(packageName).append(" 2>/dev/null); fi; ")
+            append("if [ -n \"${'$'}rem\" ]; then echo $ALIVE_MARKER_PREFIX${'$'}rem; else echo ${RC_MARKER_PREFIX}0; fi; ")
+            append("fi")
+        }
         val result = runShellWithReconnectLocked(
             appContext = appContext,
-            command = "am force-stop $packageName",
-            timeoutMillis = 8_000L,
-            requireMarker = true,
+            command = command,
+            timeoutMillis = 10_000L,
+            requireResultMarker = true,
         )
         if (result.isFailure) {
             return@withLock Result.failure(IllegalStateException("无线调试强停失败：${result.exceptionOrNull()?.message ?: "通道异常"}"))
         }
-        val output = result.getOrDefault("").trim()
-        val errorMarker = listOf("SecurityException", "Permission denied", "Unknown package", "Error:", "Exception:")
-            .firstOrNull { output.contains(it, ignoreCase = true) }
+        val raw = result.getOrDefault("")
+        val aliveMatch = aliveMarkerRegex.findAll(raw).lastOrNull()
+        val rcMatch = rcMarkerRegex.findAll(raw).lastOrNull()
+        val cleaned = raw
+            .replace(rcMarkerRegex, "")
+            .replace(aliveMarkerRegex, "")
+            .trim()
+        if (aliveMatch != null) {
+            val pids = aliveMatch.groupValues[1].trim()
+            return@withLock Result.failure(
+                IllegalStateException("已执行 am force-stop，但目标进程仍在运行（PID: $pids），可能为系统受保护/常驻应用或被立即拉起"),
+            )
+        }
+        val exitCode = rcMatch?.groupValues?.get(1)?.toIntOrNull()
+        if (exitCode != null && exitCode != 0) {
+            val detail = cleaned.ifBlank { "退出码 $exitCode" }.take(160)
+            return@withLock Result.failure(IllegalStateException("am force-stop 执行失败：$detail"))
+        }
+        val errorMarker = listOf("SecurityException", "Permission denied", "Unknown package", "Error:", "Exception:", "inaccessible or not found")
+            .firstOrNull { cleaned.contains(it, ignoreCase = true) }
         if (errorMarker != null) {
-            Result.failure(IllegalStateException("am force-stop 执行异常：${output.take(160)}"))
+            Result.failure(IllegalStateException("am force-stop 执行异常：${cleaned.take(160)}"))
         } else {
-            Result.success(output)
+            Result.success(cleaned)
         }
     }
 
@@ -601,7 +639,9 @@ internal object WirelessAdbManager {
         val output = withTimeoutOrNull(timeoutMillis) {
             withContext(Dispatchers.IO) {
                 runInterruptible {
-                    val stream = manager.openStream(LocalServices.SHELL, command)
+                    // Use raw "shell:<cmd>" instead of openStream(LocalServices.SHELL, cmd):
+                    // libadb wraps any vararg containing spaces in double quotes, breaking shell commands.
+                    val stream = manager.openStream("shell:$command")
                     try {
                         val buffer = ByteArray(4096)
                         val collector = ByteArrayOutputStream()

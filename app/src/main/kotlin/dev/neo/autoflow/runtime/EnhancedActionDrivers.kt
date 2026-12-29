@@ -77,7 +77,7 @@ internal suspend fun executeCloseApp(context: Context, action: Action.CloseApp):
         CloseAppMethod.WIRELESS_ADB -> {
             val adb = WirelessAdbManager.forceStop(context, action.packageName)
             if (adb.isSuccess) {
-                "已通过无线调试 ADB 强制停止「$appLabel」"
+                "已通过无线调试 ADB 强制停止「$appLabel」（进程已结束）"
             } else {
                 error("无线调试强停「$appLabel」失败：${adb.exceptionOrNull()?.message ?: "请检查设置中的无线调试配对状态"}")
             }
@@ -95,10 +95,11 @@ internal suspend fun executeCloseApp(context: Context, action: Action.CloseApp):
             "已请求清理「$appLabel」的后台缓存进程（非强杀，无法关闭前台或受保护应用）"
         }
         CloseAppMethod.AUTO -> {
-            val adbFailureReason: String? = if (WirelessAdbManager.isPairedOrConnected(context)) {
+            val adbPaired = WirelessAdbManager.isPairedOrConnected(context)
+            val adbFailureReason: String? = if (adbPaired) {
                 val adb = WirelessAdbManager.forceStop(context, action.packageName)
                 if (adb.isSuccess) {
-                    return "已通过无线调试 ADB 强制停止「$appLabel」"
+                    return "已通过无线调试 ADB 强制停止「$appLabel」（进程已结束）"
                 }
                 adb.exceptionOrNull()?.message
             } else {
@@ -107,11 +108,13 @@ internal suspend fun executeCloseApp(context: Context, action: Action.CloseApp):
             when (val root = tryRootForceStop(action.packageName)) {
                 RootForceStopResult.Succeeded -> "已通过 Root 强制停止「$appLabel」"
                 is RootForceStopResult.Failed -> {
+                    if (adbPaired) {
+                        error("强制停止「$appLabel」失败：${adbFailureReason ?: "无线调试未返回成功"}（Root 不可用：${root.reason}）")
+                    }
                     val am = context.getSystemService(ActivityManager::class.java)
                         ?: error("此设备不支持后台进程管理服务")
                     am.killBackgroundProcesses(action.packageName)
-                    val reason = adbFailureReason ?: "尚未配对无线调试且无 Root（${root.reason}）"
-                    "未能真强杀（$reason），已降级清理「$appLabel」后台缓存；请在「设置 → 无线调试 ADB」完成一次配对"
+                    "未能真强杀（尚未配对无线调试且无 Root：${root.reason}），已降级清理「$appLabel」后台缓存；请在「设置 → 无线调试 ADB」完成一次配对"
                 }
             }
         }
