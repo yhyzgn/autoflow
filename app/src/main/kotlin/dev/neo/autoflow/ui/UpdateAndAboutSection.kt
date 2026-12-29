@@ -6,7 +6,6 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -23,7 +22,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
@@ -49,7 +47,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -72,15 +69,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.neo.autoflow.BuildConfig
 import dev.neo.autoflow.core.AppReleaseInfo
@@ -543,96 +537,6 @@ private fun UpdateSettingsState.activeRelease(): AppReleaseInfo? = when (val pha
     else -> null
 }
 
-@Composable
-internal fun UpdatePromptDialog(
-    permissionRevision: Int,
-    openSettings: (Intent) -> Unit,
-    onMessage: (String) -> Unit,
-    onDismiss: () -> Unit,
-) {
-    val context = LocalContext.current
-    val state by AppUpdateManager.state.collectAsStateWithLifecycle()
-    val canInstall = remember(context, permissionRevision) { AppUpdateManager.canRequestPackageInstalls(context) }
-    val release = state.activeRelease()
-    if (release == null) {
-        LaunchedEffect(Unit) { onDismiss() }
-        return
-    }
-    var visible by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { visible = true }
-    val scale by animateFloatAsState(
-        targetValue = if (visible) 1f else 0.90f,
-        animationSpec = AutoFlowMotion.PlayfulSpring,
-        label = "update-dialog-scale",
-    )
-    val alpha by animateFloatAsState(
-        targetValue = if (visible) 1f else 0f,
-        animationSpec = AutoFlowMotion.ListFadeSpring,
-        label = "update-dialog-alpha",
-    )
-    val dismissSafely = {
-        if (state.phase !is UpdatePhase.Downloading) {
-            AppUpdateManager.dismissPromptForSession(release.tagName)
-        }
-        onDismiss()
-    }
-    Dialog(
-        onDismissRequest = dismissSafely,
-        properties = DialogProperties(usePlatformDefaultWidth = false),
-    ) {
-        Surface(
-            shape = RoundedCornerShape(28.dp),
-            color = MaterialTheme.colorScheme.surface,
-            tonalElevation = 6.dp,
-            shadowElevation = 18.dp,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)),
-            modifier = Modifier
-                .padding(horizontal = 20.dp, vertical = 24.dp)
-                .widthIn(max = 440.dp)
-                .heightIn(max = 660.dp)
-                .fillMaxWidth()
-                .graphicsLayer {
-                    scaleX = scale
-                    scaleY = scale
-                    this.alpha = alpha
-                },
-        ) {
-            Column(Modifier.fillMaxWidth()) {
-                UpdateReleaseHeroHeader(
-                    release = release,
-                    isReadyToInstall = state.phase is UpdatePhase.ReadyToInstall,
-                    onClose = dismissSafely,
-                )
-                Column(
-                    modifier = Modifier
-                        .weight(1f, fill = false)
-                        .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 18.dp, vertical = 14.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    UpdateReleaseMetaPills(release = release, phase = state.phase)
-                    UpdateReleaseNotesCard(release = release, openSettings = openSettings)
-                    if (BuildConfig.DEBUG) {
-                        UpdateDebugNotice(context.packageName)
-                    }
-                }
-                AutoFlowDivider()
-                UpdateReleaseActionDock(
-                    context = context,
-                    release = release,
-                    phase = state.phase,
-                    canInstall = canInstall,
-                    dismissForSessionOnLater = true,
-                    openSettings = openSettings,
-                    onMessage = onMessage,
-                    onDismiss = onDismiss,
-                    modifier = Modifier.padding(horizontal = 18.dp, vertical = 14.dp),
-                )
-            }
-        }
-    }
-}
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun UpdateReleaseBottomSheet(
@@ -640,6 +544,7 @@ internal fun UpdateReleaseBottomSheet(
     openSettings: (Intent) -> Unit,
     onMessage: (String) -> Unit,
     onDismiss: () -> Unit,
+    dismissForSessionOnDismiss: Boolean = false,
 ) {
     val context = LocalContext.current
     val state by AppUpdateManager.state.collectAsStateWithLifecycle()
@@ -650,9 +555,15 @@ internal fun UpdateReleaseBottomSheet(
         LaunchedEffect(Unit) { onDismiss() }
         return
     }
+    val handleDismiss = {
+        if (dismissForSessionOnDismiss && state.phase !is UpdatePhase.Downloading) {
+            AppUpdateManager.dismissPromptForSession(release.tagName)
+        }
+        onDismiss()
+    }
 
     ModalBottomSheet(
-        onDismissRequest = onDismiss,
+        onDismissRequest = handleDismiss,
         sheetState = sheetState,
         dragHandle = null,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
@@ -667,7 +578,6 @@ internal fun UpdateReleaseBottomSheet(
             UpdateReleaseHeroHeader(
                 release = release,
                 isReadyToInstall = state.phase is UpdatePhase.ReadyToInstall,
-                onClose = onDismiss,
             )
             Column(
                 modifier = Modifier
@@ -688,7 +598,7 @@ internal fun UpdateReleaseBottomSheet(
                 release = release,
                 phase = state.phase,
                 canInstall = canInstall,
-                dismissForSessionOnLater = false,
+                dismissForSessionOnLater = dismissForSessionOnDismiss,
                 openSettings = openSettings,
                 onMessage = onMessage,
                 onDismiss = onDismiss,
@@ -702,7 +612,6 @@ internal fun UpdateReleaseBottomSheet(
 private fun UpdateReleaseHeroHeader(
     release: AppReleaseInfo,
     isReadyToInstall: Boolean,
-    onClose: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
     val gradientColors = if (isReadyToInstall) {
@@ -735,74 +644,74 @@ private fun UpdateReleaseHeroHeader(
             )
         }
         Column(
-            modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 12.dp, top = 16.dp, bottom = 18.dp),
+            modifier = Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 10.dp, bottom = 18.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                Box(
+                    modifier = Modifier
+                        .width(38.dp)
+                        .height(4.dp)
+                        .clip(CircleShape)
+                        .background(colors.onPrimaryContainer.copy(alpha = 0.24f)),
+                )
+            }
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.Top,
-                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 Surface(
                     shape = RoundedCornerShape(16.dp),
                     color = colors.surface.copy(alpha = 0.88f),
                     shadowElevation = 2.dp,
-                    modifier = Modifier.size(50.dp),
+                    modifier = Modifier.size(52.dp),
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
                             imageVector = if (isReadyToInstall) Icons.Default.VerifiedUser else Icons.Default.RocketLaunch,
                             contentDescription = null,
                             tint = bubbleTint,
-                            modifier = Modifier.size(26.dp),
+                            modifier = Modifier.size(27.dp),
                         )
                     }
                 }
-                IconButton(
-                    onClick = onClose,
-                    colors = IconButtonDefaults.iconButtonColors(
-                        containerColor = colors.surface.copy(alpha = 0.55f),
-                        contentColor = colors.onSurface,
-                    ),
-                ) {
-                    Icon(Icons.Default.Close, contentDescription = "关闭更新提示")
-                }
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(
-                    text = if (isReadyToInstall) "新版本已就绪" else "发现新版本",
-                    style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                    color = colors.onPrimaryContainer,
-                )
-                Surface(
-                    shape = CircleShape,
-                    color = colors.surface.copy(alpha = 0.78f),
-                    border = BorderStroke(0.75.dp, bubbleTint.copy(alpha = 0.25f)),
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(
+                        text = if (isReadyToInstall) "新版本已就绪" else "发现新版本",
+                        style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
+                        color = colors.onPrimaryContainer,
+                    )
+                    Surface(
+                        shape = CircleShape,
+                        color = colors.surface.copy(alpha = 0.78f),
+                        border = BorderStroke(0.75.dp, bubbleTint.copy(alpha = 0.25f)),
                     ) {
-                        Text(
-                            text = "v${BuildConfig.VERSION_NAME}",
-                            style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
-                            color = colors.onSurfaceVariant,
-                        )
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowForward,
-                            contentDescription = null,
-                            tint = bubbleTint,
-                            modifier = Modifier.size(14.dp),
-                        )
-                        Text(
-                            text = release.tagName,
-                            style = MaterialTheme.typography.labelMedium.copy(
-                                fontFamily = FontFamily.Monospace,
-                                fontWeight = FontWeight.Bold,
-                            ),
-                            color = bubbleTint,
-                        )
+                        Row(
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        ) {
+                            Text(
+                                text = "v${BuildConfig.VERSION_NAME}",
+                                style = MaterialTheme.typography.labelMedium.copy(fontFamily = FontFamily.Monospace),
+                                color = colors.onSurfaceVariant,
+                            )
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                                contentDescription = null,
+                                tint = bubbleTint,
+                                modifier = Modifier.size(14.dp),
+                            )
+                            Text(
+                                text = release.tagName,
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    fontFamily = FontFamily.Monospace,
+                                    fontWeight = FontWeight.Bold,
+                                ),
+                                color = bubbleTint,
+                            )
+                        }
                     }
                 }
             }

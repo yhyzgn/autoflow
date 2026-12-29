@@ -9,6 +9,7 @@ import io.github.muntashirakon.adb.android.AdbMdns
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.IOException
 import java.math.BigInteger
 import java.net.InetAddress
 import java.security.KeyFactory
@@ -647,7 +648,18 @@ internal object WirelessAdbManager {
                         val collector = ByteArrayOutputStream()
                         val input = stream.openInputStream()
                         while (true) {
-                            val count = input.read(buffer)
+                            val count = try {
+                                input.read(buffer)
+                            } catch (e: IOException) {
+                                // libadb-android AdbStream.read() throws IOException("Stream closed.") on normal CLSE EOF
+                                // once the read queue drains, instead of returning -1.
+                                val normalStreamClose = e.message?.contains("Stream closed", ignoreCase = true) == true
+                                val connectionAlive = runCatching { manager.isConnected }.getOrDefault(false)
+                                if (normalStreamClose && (collector.size() > 0 || connectionAlive)) {
+                                    break
+                                }
+                                throw e
+                            }
                             if (count < 0) break
                             if (collector.size() < MAX_SHELL_OUTPUT_BYTES) {
                                 val remaining = MAX_SHELL_OUTPUT_BYTES - collector.size()

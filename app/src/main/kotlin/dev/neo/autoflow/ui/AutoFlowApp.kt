@@ -518,8 +518,9 @@ private fun AutoFlowAppContent(vm: AutoFlowViewModel, appearance: AppearanceSett
         WorkflowXmlDiagnosticSheet(report = report, onDismiss = vm::clearXmlImportReport)
     }
     if (updatePromptOpen) {
-        UpdatePromptDialog(
+        UpdateReleaseBottomSheet(
             permissionRevision = permissionRevision,
+            dismissForSessionOnDismiss = true,
             openSettings = { intent ->
                 try {
                     appContext.startActivity(intent)
